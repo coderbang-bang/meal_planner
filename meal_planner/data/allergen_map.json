@@ -1,0 +1,277 @@
+{
+ "version": "2.1.0",
+ "updated_at": "2026-11-28",
+ "categories": [
+  "peanut",
+  "tree_nut",
+  "milk",
+  "egg",
+  "wheat",
+  "soy",
+  "fish",
+  "crustacean",
+  "sesame"
+ ],
+ "map": {
+  "peanut": [
+   {
+    "category": "peanut",
+    "level": "confirmed",
+    "evidence": "peanut is the allergen itself (mapping#A01)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "satay_sauce": [
+   {
+    "category": "peanut",
+    "level": "confirmed",
+    "evidence": "satay sauce contains peanut (mapping#A02)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "fried_shallot": [
+   {
+    "category": "peanut",
+    "level": "unconfirmed",
+    "evidence": "shared production line, unverified (mapping#A03)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "curry_paste": [
+   {
+    "category": "tree_nut",
+    "level": "unconfirmed",
+    "evidence": "some curry pastes contain cashew/almond, check label (mapping#A04)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "laksa_paste": [
+   {
+    "category": "crustacean",
+    "level": "confirmed",
+    "evidence": "laksa paste contains shrimp paste (belacan) (mapping#A05)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "shrimp_paste": [
+   {
+    "category": "crustacean",
+    "level": "confirmed",
+    "evidence": "shrimp paste is made from shrimp (mapping#A06)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "prawn": [
+   {
+    "category": "crustacean",
+    "level": "confirmed",
+    "evidence": "prawn is a crustacean (mapping#A07)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "dried_shrimp": [
+   {
+    "category": "crustacean",
+    "level": "confirmed",
+    "evidence": "dried shrimp is a crustacean (mapping#A08)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "fish_sauce": [
+   {
+    "category": "fish",
+    "level": "confirmed",
+    "evidence": "fish sauce is made from fish (mapping#A09)",
+    "source": "common product labelling; verify package"
+   },
+   {
+    "category": "crustacean",
+    "level": "unconfirmed",
+    "evidence": "may share production line with shrimp products (mapping#A10)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "oyster_sauce": [
+   {
+    "category": "wheat",
+    "level": "unconfirmed",
+    "evidence": "some brands use wheat as thickener (mapping#A11)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "soy_sauce": [
+   {
+    "category": "soy",
+    "level": "confirmed",
+    "evidence": "soy sauce is made from soybean (mapping#A12)",
+    "source": "common product labelling; verify package"
+   },
+   {
+    "category": "wheat",
+    "level": "confirmed",
+    "evidence": "soy sauce is brewed with wheat (mapping#A13)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "dark_soy": [
+   {
+    "category": "soy",
+    "level": "confirmed",
+    "evidence": "dark soy sauce is made from soybean (mapping#A14)",
+    "source": "common product labelling; verify package"
+   },
+   {
+    "category": "wheat",
+    "level": "confirmed",
+    "evidence": "dark soy sauce is brewed with wheat (mapping#A15)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "tofu": [
+   {
+    "category": "soy",
+    "level": "confirmed",
+    "evidence": "tofu is made from soybean (mapping#A16)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "tau_kwa": [
+   {
+    "category": "soy",
+    "level": "confirmed",
+    "evidence": "firm tofu is made from soybean (mapping#A17)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "noodles_egg": [
+   {
+    "category": "wheat",
+    "level": "confirmed",
+    "evidence": "egg noodles are wheat based (mapping#A18)",
+    "source": "common product labelling; verify package"
+   },
+   {
+    "category": "egg",
+    "level": "confirmed",
+    "evidence": "egg noodles contain egg (mapping#A19)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "spaghetti": [
+   {
+    "category": "wheat",
+    "level": "confirmed",
+    "evidence": "pasta is wheat based (mapping#A20)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "bread": [
+   {
+    "category": "wheat",
+    "level": "confirmed",
+    "evidence": "bread is wheat based (mapping#A21)",
+    "source": "common product labelling; verify package"
+   },
+   {
+    "category": "milk",
+    "level": "unconfirmed",
+    "evidence": "many breads contain milk powder (mapping#A22)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "flour": [
+   {
+    "category": "wheat",
+    "level": "confirmed",
+    "evidence": "wheat flour (mapping#A23)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "egg": [
+   {
+    "category": "egg",
+    "level": "confirmed",
+    "evidence": "egg is the allergen itself (mapping#A24)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "milk": [
+   {
+    "category": "milk",
+    "level": "confirmed",
+    "evidence": "milk is the allergen itself (mapping#A25)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "butter": [
+   {
+    "category": "milk",
+    "level": "confirmed",
+    "evidence": "butter is a dairy product (mapping#A26)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "cheese": [
+   {
+    "category": "milk",
+    "level": "confirmed",
+    "evidence": "cheese is a dairy product (mapping#A27)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "fish_fillet": [
+   {
+    "category": "fish",
+    "level": "confirmed",
+    "evidence": "fish (mapping#A28)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "salmon": [
+   {
+    "category": "fish",
+    "level": "confirmed",
+    "evidence": "fish (mapping#A29)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "anchovy": [
+   {
+    "category": "fish",
+    "level": "confirmed",
+    "evidence": "anchovy is a fish (mapping#A30)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "fish_cake": [
+   {
+    "category": "fish",
+    "level": "confirmed",
+    "evidence": "fish cake is made from fish (mapping#A31)",
+    "source": "common product labelling; verify package"
+   },
+   {
+    "category": "wheat",
+    "level": "unconfirmed",
+    "evidence": "fish cakes often contain wheat starch (mapping#A32)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "sesame_oil": [
+   {
+    "category": "sesame",
+    "level": "confirmed",
+    "evidence": "sesame oil (mapping#A33)",
+    "source": "common product labelling; verify package"
+   }
+  ],
+  "sesame_seed": [
+   {
+    "category": "sesame",
+    "level": "confirmed",
+    "evidence": "sesame seeds (mapping#A34)",
+    "source": "common product labelling; verify package"
+   }
+  ]
+ }
+}

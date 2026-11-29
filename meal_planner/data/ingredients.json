@@ -1,0 +1,839 @@
+{
+ "version": "2.1.0",
+ "updated_at": "2026-11-28",
+ "items": [
+  {
+   "id": "tomato",
+   "name_zh": "番茄",
+   "name_en": "tomato",
+   "aliases_zh": [
+    "西红柿",
+    "蕃茄"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "potato",
+   "name_zh": "土豆",
+   "name_en": "potato",
+   "aliases_zh": [
+    "马铃薯"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "onion",
+   "name_zh": "洋葱",
+   "name_en": "onion",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "garlic",
+   "name_zh": "大蒜",
+   "name_en": "garlic",
+   "aliases_zh": [
+    "蒜"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "ginger",
+   "name_zh": "姜",
+   "name_en": "ginger",
+   "aliases_zh": [
+    "生姜"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "spring_onion",
+   "name_zh": "葱",
+   "name_en": "spring onion",
+   "aliases_zh": [
+    "青葱"
+   ],
+   "aliases_en": [
+    "scallion"
+   ],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "chilli",
+   "name_zh": "辣椒",
+   "name_en": "chilli",
+   "aliases_zh": [
+    "红辣椒"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "cabbage",
+   "name_zh": "包菜",
+   "name_en": "cabbage",
+   "aliases_zh": [
+    "卷心菜"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "chinese_cabbage",
+   "name_zh": "白菜",
+   "name_en": "napa cabbage",
+   "aliases_zh": [
+    "大白菜"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "bok_choy",
+   "name_zh": "小白菜",
+   "name_en": "bok choy",
+   "aliases_zh": [
+    "上海青",
+    "青江菜"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "kailan",
+   "name_zh": "芥兰",
+   "name_en": "kai lan",
+   "aliases_zh": [
+    "芥蓝"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "choy_sum",
+   "name_zh": "菜心",
+   "name_en": "choy sum",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "kangkong",
+   "name_zh": "空心菜",
+   "name_en": "kangkong",
+   "aliases_zh": [],
+   "aliases_en": [
+    "water spinach"
+   ],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "spinach",
+   "name_zh": "菠菜",
+   "name_en": "spinach",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "broccoli",
+   "name_zh": "西兰花",
+   "name_en": "broccoli",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "carrot",
+   "name_zh": "胡萝卜",
+   "name_en": "carrot",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "cucumber",
+   "name_zh": "黄瓜",
+   "name_en": "cucumber",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "eggplant",
+   "name_zh": "茄子",
+   "name_en": "eggplant",
+   "aliases_zh": [],
+   "aliases_en": [
+    "brinjal"
+   ],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "long_bean",
+   "name_zh": "长豆",
+   "name_en": "long bean",
+   "aliases_zh": [
+    "四季豆"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "bean_sprout",
+   "name_zh": "豆芽",
+   "name_en": "bean sprouts",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "mushroom",
+   "name_zh": "蘑菇",
+   "name_en": "mushroom",
+   "aliases_zh": [
+    "香菇"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "corn",
+   "name_zh": "玉米",
+   "name_en": "corn",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "个"
+  },
+  {
+   "id": "lemon",
+   "name_zh": "柠檬",
+   "name_en": "lemon",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "个"
+  },
+  {
+   "id": "pumpkin",
+   "name_zh": "南瓜",
+   "name_en": "pumpkin",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "okra",
+   "name_zh": "秋葵",
+   "name_en": "okra",
+   "aliases_zh": [],
+   "aliases_en": [
+    "lady finger"
+   ],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "tofu",
+   "name_zh": "豆腐",
+   "name_en": "tofu",
+   "aliases_zh": [
+    "白豆腐"
+   ],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "tau_kwa",
+   "name_zh": "豆干",
+   "name_en": "firm tofu",
+   "aliases_zh": [],
+   "aliases_en": [
+    "tau kwa"
+   ],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "lemongrass",
+   "name_zh": "香茅",
+   "name_en": "lemongrass",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "coriander",
+   "name_zh": "香菜",
+   "name_en": "coriander",
+   "aliases_zh": [],
+   "aliases_en": [
+    "cilantro"
+   ],
+   "category": "produce",
+   "default_unit": "g"
+  },
+  {
+   "id": "chicken_breast",
+   "name_zh": "鸡胸肉",
+   "name_en": "chicken breast",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "chicken_thigh",
+   "name_zh": "鸡腿肉",
+   "name_en": "chicken thigh",
+   "aliases_zh": [
+    "鸡腿"
+   ],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "chicken_wings",
+   "name_zh": "鸡翅",
+   "name_en": "chicken wings",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "pork_loin",
+   "name_zh": "猪里脊",
+   "name_en": "pork loin",
+   "aliases_zh": [
+    "猪肉"
+   ],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "minced_pork",
+   "name_zh": "猪肉末",
+   "name_en": "minced pork",
+   "aliases_zh": [
+    "猪绞肉"
+   ],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "pork_belly",
+   "name_zh": "五花肉",
+   "name_en": "pork belly",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "beef_slices",
+   "name_zh": "牛肉片",
+   "name_en": "beef slices",
+   "aliases_zh": [
+    "牛肉"
+   ],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "minced_beef",
+   "name_zh": "牛肉末",
+   "name_en": "minced beef",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "meat",
+   "default_unit": "g"
+  },
+  {
+   "id": "prawn",
+   "name_zh": "虾",
+   "name_en": "prawn",
+   "aliases_zh": [
+    "大虾",
+    "虾仁"
+   ],
+   "aliases_en": [
+    "shrimp"
+   ],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "fish_fillet",
+   "name_zh": "鱼片",
+   "name_en": "fish fillet",
+   "aliases_zh": [
+    "鱼"
+   ],
+   "aliases_en": [],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "salmon",
+   "name_zh": "三文鱼",
+   "name_en": "salmon",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "squid",
+   "name_zh": "鱿鱼",
+   "name_en": "squid",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "dried_shrimp",
+   "name_zh": "虾米",
+   "name_en": "dried shrimp",
+   "aliases_zh": [],
+   "aliases_en": [
+    "hae bi"
+   ],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "anchovy",
+   "name_zh": "江鱼仔",
+   "name_en": "ikan bilis",
+   "aliases_zh": [
+    "小鱼干"
+   ],
+   "aliases_en": [
+    "anchovies"
+   ],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "fish_cake",
+   "name_zh": "鱼饼",
+   "name_en": "fish cake",
+   "aliases_zh": [
+    "鱼丸"
+   ],
+   "aliases_en": [],
+   "category": "seafood",
+   "default_unit": "g"
+  },
+  {
+   "id": "egg",
+   "name_zh": "鸡蛋",
+   "name_en": "egg",
+   "aliases_zh": [
+    "蛋"
+   ],
+   "aliases_en": [],
+   "category": "dairy_egg",
+   "default_unit": "个"
+  },
+  {
+   "id": "milk",
+   "name_zh": "牛奶",
+   "name_en": "milk",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "dairy_egg",
+   "default_unit": "ml",
+   "density": 1.03
+  },
+  {
+   "id": "butter",
+   "name_zh": "黄油",
+   "name_en": "butter",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "dairy_egg",
+   "default_unit": "g"
+  },
+  {
+   "id": "cheese",
+   "name_zh": "芝士",
+   "name_en": "cheese",
+   "aliases_zh": [
+    "奶酪"
+   ],
+   "aliases_en": [],
+   "category": "dairy_egg",
+   "default_unit": "g"
+  },
+  {
+   "id": "rice",
+   "name_zh": "白米",
+   "name_en": "rice",
+   "aliases_zh": [
+    "大米"
+   ],
+   "aliases_en": [],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "noodles_egg",
+   "name_zh": "鸡蛋面",
+   "name_en": "egg noodles",
+   "aliases_zh": [
+    "黄面"
+   ],
+   "aliases_en": [
+    "mee"
+   ],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "bee_hoon",
+   "name_zh": "米粉",
+   "name_en": "rice vermicelli",
+   "aliases_zh": [],
+   "aliases_en": [
+    "bee hoon",
+    "vermicelli"
+   ],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "kway_teow",
+   "name_zh": "河粉",
+   "name_en": "flat rice noodles",
+   "aliases_zh": [],
+   "aliases_en": [
+    "kway teow"
+   ],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "spaghetti",
+   "name_zh": "意面",
+   "name_en": "spaghetti",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "bread",
+   "name_zh": "面包",
+   "name_en": "bread",
+   "aliases_zh": [
+    "吐司"
+   ],
+   "aliases_en": [],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "flour",
+   "name_zh": "面粉",
+   "name_en": "flour",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "peanut",
+   "name_zh": "花生",
+   "name_en": "peanut",
+   "aliases_zh": [],
+   "aliases_en": [
+    "groundnut"
+   ],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "sesame_seed",
+   "name_zh": "白芝麻",
+   "name_en": "sesame seeds",
+   "aliases_zh": [
+    "芝麻"
+   ],
+   "aliases_en": [],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "lentil",
+   "name_zh": "扁豆",
+   "name_en": "lentils",
+   "aliases_zh": [
+    "红扁豆"
+   ],
+   "aliases_en": [
+    "dal"
+   ],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "chickpea",
+   "name_zh": "鹰嘴豆",
+   "name_en": "chickpeas",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "dry",
+   "default_unit": "g"
+  },
+  {
+   "id": "soy_sauce",
+   "name_zh": "酱油",
+   "name_en": "soy sauce",
+   "aliases_zh": [
+    "生抽"
+   ],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.2
+  },
+  {
+   "id": "dark_soy",
+   "name_zh": "老抽",
+   "name_en": "dark soy sauce",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.2
+  },
+  {
+   "id": "oyster_sauce",
+   "name_zh": "蚝油",
+   "name_en": "oyster sauce",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.2
+  },
+  {
+   "id": "fish_sauce",
+   "name_zh": "鱼露",
+   "name_en": "fish sauce",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.2
+  },
+  {
+   "id": "shrimp_paste",
+   "name_zh": "虾酱",
+   "name_en": "shrimp paste",
+   "aliases_zh": [
+    "峇拉煎"
+   ],
+   "aliases_en": [
+    "belacan"
+   ],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "sesame_oil",
+   "name_zh": "麻油",
+   "name_en": "sesame oil",
+   "aliases_zh": [
+    "香油"
+   ],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 0.92
+  },
+  {
+   "id": "cooking_oil",
+   "name_zh": "食用油",
+   "name_en": "cooking oil",
+   "aliases_zh": [
+    "油"
+   ],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 0.92
+  },
+  {
+   "id": "salt",
+   "name_zh": "盐",
+   "name_en": "salt",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "sugar",
+   "name_zh": "糖",
+   "name_en": "sugar",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "pepper",
+   "name_zh": "胡椒粉",
+   "name_en": "pepper",
+   "aliases_zh": [
+    "黑胡椒"
+   ],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "chilli_sauce",
+   "name_zh": "辣椒酱",
+   "name_en": "chilli sauce",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.1
+  },
+  {
+   "id": "satay_sauce",
+   "name_zh": "沙爹酱",
+   "name_en": "satay sauce",
+   "aliases_zh": [],
+   "aliases_en": [
+    "satay"
+   ],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.1
+  },
+  {
+   "id": "curry_paste",
+   "name_zh": "咖喱酱",
+   "name_en": "curry paste",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "laksa_paste",
+   "name_zh": "叻沙酱",
+   "name_en": "laksa paste",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "coconut_milk",
+   "name_zh": "椰浆",
+   "name_en": "coconut milk",
+   "aliases_zh": [],
+   "aliases_en": [
+    "santan"
+   ],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.0
+  },
+  {
+   "id": "chicken_stock",
+   "name_zh": "鸡汤块",
+   "name_en": "chicken stock cube",
+   "aliases_zh": [
+    "高汤"
+   ],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "个"
+  },
+  {
+   "id": "tomato_paste",
+   "name_zh": "番茄酱",
+   "name_en": "tomato ketchup",
+   "aliases_zh": [],
+   "aliases_en": [
+    "ketchup"
+   ],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.1
+  },
+  {
+   "id": "vinegar",
+   "name_zh": "醋",
+   "name_en": "vinegar",
+   "aliases_zh": [
+    "黑醋"
+   ],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "ml",
+   "density": 1.0
+  },
+  {
+   "id": "curry_powder",
+   "name_zh": "咖喱粉",
+   "name_en": "curry powder",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  },
+  {
+   "id": "fried_shallot",
+   "name_zh": "炸葱酥",
+   "name_en": "fried shallot",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "category": "seasoning",
+   "default_unit": "g"
+  }
+ ]
+}

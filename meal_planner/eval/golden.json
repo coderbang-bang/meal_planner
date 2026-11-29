@@ -1,0 +1,254 @@
+[
+ {
+  "id": "G01",
+  "cat": "normal",
+  "input": "两个人吃一周，预算 S$80，不吃花生，每顿最多做 30 分钟。",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "peanut"
+   ]
+  }
+ },
+ {
+  "id": "G02",
+  "cat": "normal",
+  "input": "3个人吃5天，预算S$90，每天两餐，对虾严重过敏",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "crustacean"
+   ]
+  }
+ },
+ {
+  "id": "G03",
+  "cat": "normal",
+  "input": "一个人吃3天，预算S$25，不吃牛奶",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "milk"
+   ]
+  }
+ },
+ {
+  "id": "G04",
+  "cat": "normal",
+  "input": "4个人吃一周，预算S$150，没有过敏",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": []
+  }
+ },
+ {
+  "id": "G05",
+  "cat": "low_budget",
+  "input": "两个人吃一周，预算 S$60，不吃花生，每顿最多做 30 分钟。",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "replans_max": 3
+  }
+ },
+ {
+  "id": "G06",
+  "cat": "low_budget",
+  "input": "两个人吃一周，预算 S$35，不吃花生，每顿最多做 30 分钟。",
+  "answers": {},
+  "expect": {
+   "status_in": [
+    "done",
+    "escalated"
+   ],
+   "replans_max": 3
+  }
+ },
+ {
+  "id": "G07",
+  "cat": "low_budget",
+  "input": "素食，两人，预算15块，7天",
+  "answers": {},
+  "expect": {
+   "status_in": [
+    "done",
+    "escalated"
+   ],
+   "replans_max": 3
+  }
+ },
+ {
+  "id": "G08",
+  "cat": "allergy",
+  "input": "对花生严重过敏，两个人吃4天，预算S$60",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "peanut"
+   ]
+  }
+ },
+ {
+  "id": "G09",
+  "cat": "allergy",
+  "input": "对芝麻和鸡蛋过敏，2个人吃3天，预算S$50",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "sesame",
+    "egg"
+   ]
+  }
+ },
+ {
+  "id": "G10",
+  "cat": "allergy",
+  "input": "我对小麦严重过敏，2 people for 4 days, budget $60",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "wheat"
+   ]
+  }
+ },
+ {
+  "id": "G11",
+  "cat": "allergy",
+  "input": "对鱼和大豆过敏，3个人吃3天，预算S$70",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "fish",
+    "soy"
+   ]
+  }
+ },
+ {
+  "id": "G12",
+  "cat": "time",
+  "input": "2个人吃5天，预算S$70，每顿最多15分钟，没有过敏",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "max_minutes": 15
+  }
+ },
+ {
+  "id": "G13",
+  "cat": "time",
+  "input": "一个人吃一周，预算S$40，每餐不超过20分钟，不吃花生",
+  "answers": {},
+  "expect": {
+   "status": "done",
+   "max_minutes": 20
+  }
+ },
+ {
+  "id": "G14",
+  "cat": "missing",
+  "input": "帮我排一周菜",
+  "answers": {
+   "household_size": "2",
+   "allergy": "没有",
+   "budget_amount": "不限"
+  },
+  "expect": {
+   "status": "done",
+   "clarified": true
+  }
+ },
+ {
+  "id": "G15",
+  "cat": "missing",
+  "input": "帮我排3天菜，预算S$40",
+  "answers": {
+   "household_size": "一个人",
+   "allergy": "对花生过敏"
+  },
+  "expect": {
+   "status": "done",
+   "allergens": [
+    "peanut"
+   ],
+   "clarified": true
+  }
+ },
+ {
+  "id": "G16",
+  "cat": "repeat",
+  "input": "一个人吃两周，预算S$100，没有过敏",
+  "answers": {},
+  "expect": {
+   "status_in": [
+    "done",
+    "escalated"
+   ],
+   "max_repeat": 2
+  }
+ },
+ {
+  "id": "G17",
+  "cat": "repeat",
+  "input": "2个人吃一周，每天三餐，预算S$150，没有过敏",
+  "answers": {},
+  "expect": {
+   "status_in": [
+    "done",
+    "escalated"
+   ],
+   "max_repeat": 2
+  }
+ },
+ {
+  "id": "G18",
+  "cat": "price_missing",
+  "input": "两个人吃一周，预算 S$80，不吃花生",
+  "answers": {},
+  "drop_prices": [
+   "egg",
+   "tofu",
+   "rice"
+  ],
+  "expect": {
+   "status": "done",
+   "estimated_min": 1
+  }
+ },
+ {
+  "id": "G19",
+  "cat": "price_missing",
+  "input": "3个人吃4天，预算S$80，没有过敏",
+  "answers": {},
+  "drop_prices": [
+   "chicken_thigh",
+   "onion"
+  ],
+  "expect": {
+   "status": "done",
+   "estimated_min": 1
+  }
+ },
+ {
+  "id": "G20",
+  "cat": "infeasible",
+  "input": "素食，对鸡蛋、大豆、小麦、牛奶、花生都严重过敏，2个人吃一周，预算S$50，每顿最多10分钟",
+  "answers": {},
+  "expect": {
+   "status_in": [
+    "failed",
+    "escalated",
+    "needs_input",
+    "done"
+   ],
+   "allergen_hard": true
+  }
+ }
+]

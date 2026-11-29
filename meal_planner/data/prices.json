@@ -1,0 +1,708 @@
+{
+ "version": "2.1.0",
+ "updated_at": "2026-11-28",
+ "items": [
+  {
+   "ingredient_id": "tomato",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 2.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "potato",
+   "pack_qty": 1000.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "onion",
+   "pack_qty": 1000.0,
+   "pack_unit": "g",
+   "price": 2.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "garlic",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 1.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "ginger",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 1.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "spring_onion",
+   "pack_qty": 150.0,
+   "pack_unit": "g",
+   "price": 1.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chilli",
+   "pack_qty": 100.0,
+   "pack_unit": "g",
+   "price": 1.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "cabbage",
+   "pack_qty": 800.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chinese_cabbage",
+   "pack_qty": 600.0,
+   "pack_unit": "g",
+   "price": 2.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "bok_choy",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "kailan",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 2.4,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "choy_sum",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "kangkong",
+   "pack_qty": 300.0,
+   "pack_unit": "g",
+   "price": 1.6,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "spinach",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "broccoli",
+   "pack_qty": 350.0,
+   "pack_unit": "g",
+   "price": 3.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "carrot",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 1.6,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "cucumber",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 1.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "eggplant",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 2.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "long_bean",
+   "pack_qty": 300.0,
+   "pack_unit": "g",
+   "price": 1.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "bean_sprout",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 1.1,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "mushroom",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "corn",
+   "pack_qty": 3.0,
+   "pack_unit": "个",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "lemon",
+   "pack_qty": 4.0,
+   "pack_unit": "个",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "pumpkin",
+   "pack_qty": 600.0,
+   "pack_unit": "g",
+   "price": 2.4,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "okra",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "tofu",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 1.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "tau_kwa",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 1.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "coriander",
+   "pack_qty": 50.0,
+   "pack_unit": "g",
+   "price": 1.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chicken_breast",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 4.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chicken_thigh",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 4.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chicken_wings",
+   "pack_qty": 600.0,
+   "pack_unit": "g",
+   "price": 5.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "pork_loin",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 6.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "minced_pork",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 4.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "pork_belly",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 7.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "beef_slices",
+   "pack_qty": 300.0,
+   "pack_unit": "g",
+   "price": 8.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "minced_beef",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 7.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "prawn",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 8.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "fish_fillet",
+   "pack_qty": 300.0,
+   "pack_unit": "g",
+   "price": 6.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "salmon",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 8.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "squid",
+   "pack_qty": 300.0,
+   "pack_unit": "g",
+   "price": 6.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "dried_shrimp",
+   "pack_qty": 50.0,
+   "pack_unit": "g",
+   "price": 3.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "anchovy",
+   "pack_qty": 100.0,
+   "pack_unit": "g",
+   "price": 2.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "fish_cake",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 3.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "egg",
+   "pack_qty": 10.0,
+   "pack_unit": "个",
+   "price": 3.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "milk",
+   "pack_qty": 1000.0,
+   "pack_unit": "ml",
+   "price": 3.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "butter",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 4.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "cheese",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 4.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "rice",
+   "pack_qty": 2000.0,
+   "pack_unit": "g",
+   "price": 5.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "noodles_egg",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 2.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "bee_hoon",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 1.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "kway_teow",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 2.4,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "spaghetti",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "bread",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 2.4,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "flour",
+   "pack_qty": 1000.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "peanut",
+   "pack_qty": 200.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "sesame_seed",
+   "pack_qty": 100.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "lentil",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 3.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chickpea",
+   "pack_qty": 400.0,
+   "pack_unit": "g",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "soy_sauce",
+   "pack_qty": 500.0,
+   "pack_unit": "ml",
+   "price": 2.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "dark_soy",
+   "pack_qty": 500.0,
+   "pack_unit": "ml",
+   "price": 2.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "oyster_sauce",
+   "pack_qty": 510.0,
+   "pack_unit": "ml",
+   "price": 3.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "fish_sauce",
+   "pack_qty": 300.0,
+   "pack_unit": "ml",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "shrimp_paste",
+   "pack_qty": 250.0,
+   "pack_unit": "g",
+   "price": 3.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "sesame_oil",
+   "pack_qty": 250.0,
+   "pack_unit": "ml",
+   "price": 3.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "cooking_oil",
+   "pack_qty": 1000.0,
+   "pack_unit": "ml",
+   "price": 4.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "salt",
+   "pack_qty": 500.0,
+   "pack_unit": "g",
+   "price": 1.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "sugar",
+   "pack_qty": 1000.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "pepper",
+   "pack_qty": 50.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chilli_sauce",
+   "pack_qty": 340.0,
+   "pack_unit": "ml",
+   "price": 2.4,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "satay_sauce",
+   "pack_qty": 250.0,
+   "pack_unit": "ml",
+   "price": 3.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "curry_paste",
+   "pack_qty": 230.0,
+   "pack_unit": "g",
+   "price": 2.8,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "laksa_paste",
+   "pack_qty": 185.0,
+   "pack_unit": "g",
+   "price": 3.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "coconut_milk",
+   "pack_qty": 400.0,
+   "pack_unit": "ml",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "chicken_stock",
+   "pack_qty": 12.0,
+   "pack_unit": "个",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "tomato_paste",
+   "pack_qty": 500.0,
+   "pack_unit": "ml",
+   "price": 2.5,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "vinegar",
+   "pack_qty": 500.0,
+   "pack_unit": "ml",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "curry_powder",
+   "pack_qty": 100.0,
+   "pack_unit": "g",
+   "price": 2.0,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  },
+  {
+   "ingredient_id": "fried_shallot",
+   "pack_qty": 100.0,
+   "pack_unit": "g",
+   "price": 2.2,
+   "store": "NTUC FairPrice (sample)",
+   "updated_at": "2026-11-28",
+   "is_estimate": false
+  }
+ ]
+}

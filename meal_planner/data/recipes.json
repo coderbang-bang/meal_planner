@@ -1,0 +1,4232 @@
+{
+ "version": "2.1.0",
+ "updated_at": "2026-11-28",
+ "items": [
+  {
+   "id": "r001",
+   "name_zh": "番茄炒蛋",
+   "name_en": "Tomato Scrambled Eggs",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "tomato",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 4.0,
+     "unit": "个"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "sugar",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：番茄、鸡蛋、葱、食用油 等",
+    "按 番茄炒蛋 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r002",
+   "name_zh": "蒜蓉炒菜心",
+   "name_en": "Garlic Choy Sum",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 12,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "choy_sum",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：菜心、大蒜、食用油、酱油 等",
+    "按 蒜蓉炒菜心 的常规做法烹制约 12 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r003",
+   "name_zh": "麻婆豆腐",
+   "name_en": "Mapo Tofu",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "tofu"
+   ],
+   "ingredients": [
+    {
+     "id": "tofu",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "minced_pork",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：豆腐、猪肉末、辣椒酱、大蒜 等",
+    "按 麻婆豆腐 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r004",
+   "name_zh": "海南鸡饭",
+   "name_en": "Hainanese Chicken Rice",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 45,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "cucumber",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "chicken_stock",
+     "qty": 1.0,
+     "unit": "个"
+    },
+    {
+     "id": "chilli_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、白米、姜、大蒜 等",
+    "按 海南鸡饭 的常规做法烹制约 45 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed",
+    "sesame": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r005",
+   "name_zh": "鸡蛋炒饭",
+   "name_en": "Egg Fried Rice",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 3.0,
+     "unit": "个"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "carrot",
+     "qty": 50.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：白米、鸡蛋、葱、食用油 等",
+    "按 鸡蛋炒饭 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r006",
+   "name_zh": "叻沙",
+   "name_en": "Laksa",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "noodle",
+    "soup"
+   ],
+   "ingredients": [
+    {
+     "id": "bee_hoon",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "laksa_paste",
+     "qty": 60.0,
+     "unit": "g"
+    },
+    {
+     "id": "coconut_milk",
+     "qty": 200.0,
+     "unit": "ml"
+    },
+    {
+     "id": "prawn",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "bean_sprout",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "tau_kwa",
+     "qty": 100.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：米粉、叻沙酱、椰浆、虾 等",
+    "按 叻沙 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "soy"
+   ],
+   "allergen_levels": {
+    "crustacean": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r007",
+   "name_zh": "咖喱鸡",
+   "name_en": "Chicken Curry",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "curry",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "potato",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "curry_paste",
+     "qty": 60.0,
+     "unit": "g"
+    },
+    {
+     "id": "coconut_milk",
+     "qty": 200.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、土豆、洋葱、咖喱酱 等",
+    "按 咖喱鸡 的常规做法烹制约 40 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "tree_nut"
+   ],
+   "allergen_levels": {
+    "tree_nut": "unconfirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r008",
+   "name_zh": "沙爹鸡盖饭",
+   "name_en": "Chicken Satay Rice",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "satay_sauce",
+     "qty": 80.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cucumber",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、沙爹酱、黄瓜、洋葱 等",
+    "按 沙爹鸡盖饭 的常规做法烹制约 35 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "peanut"
+   ],
+   "allergen_levels": {
+    "peanut": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r009",
+   "name_zh": "福建炒虾面",
+   "name_en": "Hokkien Mee",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "seafood"
+   ],
+   "ingredients": [
+    {
+     "id": "noodles_egg",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "prawn",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "squid",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "cabbage",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋面、虾、鱿鱼、鸡蛋 等",
+    "按 福建炒虾面 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "egg": "confirmed",
+    "crustacean": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r010",
+   "name_zh": "炒米粉",
+   "name_en": "Fried Bee Hoon",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick"
+   ],
+   "ingredients": [
+    {
+     "id": "bee_hoon",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "cabbage",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "carrot",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_cake",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：米粉、鸡蛋、包菜、胡萝卜 等",
+    "按 炒米粉 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "fish": "confirmed",
+    "wheat": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r011",
+   "name_zh": "炒粿条",
+   "name_en": "Char Kway Teow",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick"
+   ],
+   "ingredients": [
+    {
+     "id": "kway_teow",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "bean_sprout",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_cake",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "dark_soy",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "chilli_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 20.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：河粉、鸡蛋、豆芽、鱼饼 等",
+    "按 炒粿条 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "fish": "confirmed",
+    "wheat": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r012",
+   "name_zh": "肉骨茶",
+   "name_en": "Bak Kut Teh",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 45,
+   "difficulty": "medium",
+   "tags": [
+    "pork",
+    "rice",
+    "soup"
+   ],
+   "ingredients": [
+    {
+     "id": "pork_belly",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "pepper",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "dark_soy",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：五花肉、大蒜、胡椒粉、酱油 等",
+    "按 肉骨茶 的常规做法烹制约 45 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r013",
+   "name_zh": "咖喱蔬菜",
+   "name_en": "Vegetable Curry",
+   "cuisine": "indian",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "curry",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "potato",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "carrot",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "pumpkin",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "curry_paste",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "coconut_milk",
+     "qty": 150.0,
+     "unit": "ml"
+    },
+    {
+     "id": "onion",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：土豆、胡萝卜、南瓜、咖喱酱 等",
+    "按 咖喱蔬菜 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "tree_nut"
+   ],
+   "allergen_levels": {
+    "tree_nut": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r014",
+   "name_zh": "扁豆汤",
+   "name_en": "Dal Soup",
+   "cuisine": "indian",
+   "servings": 2,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "soup",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "lentil",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "curry_powder",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 150.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：扁豆、番茄、洋葱、大蒜 等",
+    "按 扁豆汤 的常规做法烹制约 35 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [],
+   "allergen_levels": {},
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r015",
+   "name_zh": "鹰嘴豆咖喱",
+   "name_en": "Chickpea Curry",
+   "cuisine": "indian",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "curry",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "chickpea",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "curry_powder",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "coconut_milk",
+     "qty": 100.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鹰嘴豆、番茄、洋葱、咖喱粉 等",
+    "按 鹰嘴豆咖喱 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [],
+   "allergen_levels": {},
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r016",
+   "name_zh": "蒜蓉空心菜",
+   "name_en": "Garlic Kangkong",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "kangkong",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：空心菜、大蒜、辣椒、食用油 等",
+    "按 蒜蓉空心菜 的常规做法烹制约 10 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r017",
+   "name_zh": "参峇茄子",
+   "name_en": "Sambal Eggplant",
+   "cuisine": "malay",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "rice",
+    "veg"
+   ],
+   "ingredients": [
+    {
+     "id": "eggplant",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "shrimp_paste",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：茄子、虾酱、辣椒、洋葱 等",
+    "按 参峇茄子 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean"
+   ],
+   "allergen_levels": {
+    "crustacean": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r018",
+   "name_zh": "椰浆饭配煎蛋",
+   "name_en": "Nasi Lemak with Egg",
+   "cuisine": "malay",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "egg",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "coconut_milk",
+     "qty": 150.0,
+     "unit": "ml"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "anchovy",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "peanut",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "cucumber",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli_sauce",
+     "qty": 30.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：白米、椰浆、鸡蛋、江鱼仔 等",
+    "按 椰浆饭配煎蛋 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "peanut"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "fish": "confirmed",
+    "peanut": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r019",
+   "name_zh": "鸡蛋面汤",
+   "name_en": "Egg Noodle Soup",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick",
+    "soup"
+   ],
+   "ingredients": [
+    {
+     "id": "noodles_egg",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "bok_choy",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "chicken_stock",
+     "qty": 1.0,
+     "unit": "个"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "fried_shallot",
+     "qty": 10.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋面、小白菜、鸡蛋、鸡汤块 等",
+    "按 鸡蛋面汤 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "peanut",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "peanut": "unconfirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r020",
+   "name_zh": "鱼片粥",
+   "name_en": "Fish Slice Porridge",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "fish",
+    "soup"
+   ],
+   "ingredients": [
+    {
+     "id": "rice",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_fillet",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 5.0,
+     "unit": "ml"
+    },
+    {
+     "id": "pepper",
+     "qty": 2.0,
+     "unit": "g"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：白米、鱼片、姜、葱 等",
+    "按 鱼片粥 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "fish",
+    "sesame"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "sesame": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r021",
+   "name_zh": "清蒸鱼配饭",
+   "name_en": "Steamed Fish with Rice",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "fish",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "fish_fillet",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "bok_choy",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鱼片、姜、葱、酱油 等",
+    "按 清蒸鱼配饭 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r022",
+   "name_zh": "姜葱鸡",
+   "name_en": "Ginger Scallion Chicken",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "oyster_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、姜、葱、酱油 等",
+    "按 姜葱鸡 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r023",
+   "name_zh": "宫保鸡丁",
+   "name_en": "Kung Pao Chicken",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_breast",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "peanut",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "cucumber",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "vinegar",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡胸肉、花生、辣椒、黄瓜 等",
+    "按 宫保鸡丁 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "peanut": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r024",
+   "name_zh": "西兰花炒鸡胸",
+   "name_en": "Broccoli Chicken Stir-fry",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 18,
+   "difficulty": "easy",
+   "tags": [
+    "chicken",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_breast",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "broccoli",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "oyster_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡胸肉、西兰花、大蒜、蚝油 等",
+    "按 西兰花炒鸡胸 的常规做法烹制约 18 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r025",
+   "name_zh": "黑椒牛肉",
+   "name_en": "Black Pepper Beef",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "beef",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "beef_slices",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "pepper",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "oyster_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：牛肉片、洋葱、胡椒粉、酱油 等",
+    "按 黑椒牛肉 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r026",
+   "name_zh": "肉末茄子",
+   "name_en": "Minced Pork Eggplant",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "pork",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "eggplant",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "minced_pork",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "chilli_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：茄子、猪肉末、大蒜、酱油 等",
+    "按 肉末茄子 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r027",
+   "name_zh": "葱油拌面",
+   "name_en": "Scallion Oil Noodles",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "noodles_egg",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 60.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "dark_soy",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 30.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 5.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋面、葱、酱油、老抽 等",
+    "按 葱油拌面 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "egg": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r028",
+   "name_zh": "番茄鸡蛋面",
+   "name_en": "Tomato Egg Noodles",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "noodle",
+    "quick",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "noodles_egg",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 3.0,
+     "unit": "个"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋面、番茄、鸡蛋、葱 等",
+    "按 番茄鸡蛋面 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "egg": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r029",
+   "name_zh": "香煎三文鱼配饭",
+   "name_en": "Pan-seared Salmon",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "fish",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "salmon",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "broccoli",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "lemon",
+     "qty": 1.0,
+     "unit": "个"
+    },
+    {
+     "id": "butter",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "pepper",
+     "qty": 2.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：三文鱼、西兰花、柠檬、黄油 等",
+    "按 香煎三文鱼配饭 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "fish",
+    "milk"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "milk": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r030",
+   "name_zh": "肉酱意面",
+   "name_en": "Spaghetti Bolognese",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "beef",
+    "noodle"
+   ],
+   "ingredients": [
+    {
+     "id": "spaghetti",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "minced_beef",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato_paste",
+     "qty": 40.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：意面、牛肉末、番茄、洋葱 等",
+    "按 肉酱意面 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r031",
+   "name_zh": "奶油蘑菇意面",
+   "name_en": "Creamy Mushroom Pasta",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "spaghetti",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "mushroom",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "milk",
+     "qty": 200.0,
+     "unit": "ml"
+    },
+    {
+     "id": "butter",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "cheese",
+     "qty": 40.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：意面、蘑菇、牛奶、黄油 等",
+    "按 奶油蘑菇意面 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "milk": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r032",
+   "name_zh": "芝士鸡蛋三明治",
+   "name_en": "Egg Cheese Sandwich",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "bread",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 3.0,
+     "unit": "个"
+    },
+    {
+     "id": "cheese",
+     "qty": 40.0,
+     "unit": "g"
+    },
+    {
+     "id": "butter",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "cucumber",
+     "qty": 80.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：面包、鸡蛋、芝士、黄油 等",
+    "按 芝士鸡蛋三明治 的常规做法烹制约 10 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "milk",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "milk": "confirmed",
+    "egg": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r033",
+   "name_zh": "蔬菜蛋饼",
+   "name_en": "Veggie Omelette",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 12,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "egg",
+     "qty": 5.0,
+     "unit": "个"
+    },
+    {
+     "id": "onion",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "spinach",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "bread",
+     "qty": 150.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋、洋葱、番茄、菠菜 等",
+    "按 蔬菜蛋饼 的常规做法烹制约 12 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "milk",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "wheat": "confirmed",
+    "milk": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r034",
+   "name_zh": "煎蛋盖饭",
+   "name_en": "Fried Egg Rice Bowl",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 4.0,
+     "unit": "个"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cucumber",
+     "qty": 100.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：白米、鸡蛋、酱油、葱 等",
+    "按 煎蛋盖饭 的常规做法烹制约 10 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r035",
+   "name_zh": "豆腐蔬菜汤",
+   "name_en": "Tofu Vegetable Soup",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "soup",
+    "tofu",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "tofu",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "chinese_cabbage",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "mushroom",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 5.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 150.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：豆腐、白菜、蘑菇、姜 等",
+    "按 豆腐蔬菜汤 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed",
+    "sesame": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r036",
+   "name_zh": "酱烧豆腐",
+   "name_en": "Braised Tofu",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "tofu",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "tofu",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "dark_soy",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：豆腐、酱油、老抽、大蒜 等",
+    "按 酱烧豆腐 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r037",
+   "name_zh": "豆干炒芥兰",
+   "name_en": "Kailan with Firm Tofu",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "kailan",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "tau_kwa",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：芥兰、豆干、大蒜、酱油 等",
+    "按 豆干炒芥兰 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r038",
+   "name_zh": "南瓜浓汤",
+   "name_en": "Pumpkin Soup",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "soup",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "pumpkin",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "milk",
+     "qty": 200.0,
+     "unit": "ml"
+    },
+    {
+     "id": "butter",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "bread",
+     "qty": 100.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：南瓜、洋葱、牛奶、黄油 等",
+    "按 南瓜浓汤 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "milk": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r039",
+   "name_zh": "土豆炖鸡",
+   "name_en": "Braised Chicken Potato",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "potato",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "carrot",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "dark_soy",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 5.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、土豆、胡萝卜、酱油 等",
+    "按 土豆炖鸡 的常规做法烹制约 40 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r040",
+   "name_zh": "红烧肉",
+   "name_en": "Braised Pork Belly",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 60,
+   "difficulty": "medium",
+   "tags": [
+    "pork",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "pork_belly",
+     "qty": 400.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 30.0,
+     "unit": "ml"
+    },
+    {
+     "id": "dark_soy",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：五花肉、酱油、老抽、糖 等",
+    "按 红烧肉 的常规做法烹制约 60 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r041",
+   "name_zh": "白灼虾配饭",
+   "name_en": "Poached Prawns",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "seafood"
+   ],
+   "ingredients": [
+    {
+     "id": "prawn",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "choy_sum",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：虾、姜、酱油、菜心 等",
+    "按 白灼虾配饭 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "crustacean": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r042",
+   "name_zh": "蒜蓉虾",
+   "name_en": "Garlic Prawns",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "seafood"
+   ],
+   "ingredients": [
+    {
+     "id": "prawn",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "butter",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "bok_choy",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：虾、大蒜、黄油、辣椒 等",
+    "按 蒜蓉虾 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "milk"
+   ],
+   "allergen_levels": {
+    "crustacean": "confirmed",
+    "milk": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r043",
+   "name_zh": "咖喱鱼片",
+   "name_en": "Fish Curry",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "curry",
+    "fish",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "fish_fillet",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "curry_paste",
+     "qty": 50.0,
+     "unit": "g"
+    },
+    {
+     "id": "coconut_milk",
+     "qty": 200.0,
+     "unit": "ml"
+    },
+    {
+     "id": "okra",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鱼片、咖喱酱、椰浆、秋葵 等",
+    "按 咖喱鱼片 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "fish",
+    "tree_nut"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "tree_nut": "unconfirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r044",
+   "name_zh": "酸辣鱿鱼",
+   "name_en": "Spicy Squid",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "seafood"
+   ],
+   "ingredients": [
+    {
+     "id": "squid",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 60.0,
+     "unit": "g"
+    },
+    {
+     "id": "vinegar",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鱿鱼、辣椒、大蒜、洋葱 等",
+    "按 酸辣鱿鱼 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r045",
+   "name_zh": "江鱼仔炒饭",
+   "name_en": "Ikan Bilis Fried Rice",
+   "cuisine": "malay",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "fish",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "anchovy",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "long_bean",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "chilli",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：白米、江鱼仔、鸡蛋、长豆 等",
+    "按 江鱼仔炒饭 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r046",
+   "name_zh": "虾米炒包菜",
+   "name_en": "Dried Shrimp Cabbage",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "veg"
+   ],
+   "ingredients": [
+    {
+     "id": "cabbage",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "dried_shrimp",
+     "qty": 20.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：包菜、虾米、大蒜、食用油 等",
+    "按 虾米炒包菜 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "crustacean": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r047",
+   "name_zh": "鱼露鸡翅",
+   "name_en": "Fish Sauce Chicken Wings",
+   "cuisine": "thai",
+   "servings": 2,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_wings",
+     "qty": 450.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡翅、鱼露、糖、大蒜 等",
+    "按 鱼露鸡翅 的常规做法烹制约 40 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "fish"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "crustacean": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r048",
+   "name_zh": "泰式炒河粉",
+   "name_en": "Pad Thai Style Noodles",
+   "cuisine": "thai",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "noodle"
+   ],
+   "ingredients": [
+    {
+     "id": "kway_teow",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "tau_kwa",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "bean_sprout",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "peanut",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "lemon",
+     "qty": 1.0,
+     "unit": "个"
+    }
+   ],
+   "steps": [
+    "准备食材：河粉、鸡蛋、豆干、豆芽 等",
+    "按 泰式炒河粉 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "egg",
+    "fish",
+    "peanut",
+    "soy"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "peanut": "confirmed",
+    "fish": "confirmed",
+    "crustacean": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r049",
+   "name_zh": "柠檬鸡胸沙拉",
+   "name_en": "Lemon Chicken Salad",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "chicken",
+    "quick"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_breast",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "cucumber",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "tomato",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "lemon",
+     "qty": 1.0,
+     "unit": "个"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "bread",
+     "qty": 100.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡胸肉、黄瓜、番茄、柠檬 等",
+    "按 柠檬鸡胸沙拉 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "milk",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "milk": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r050",
+   "name_zh": "杂菜炒面",
+   "name_en": "Vegetable Mee",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 18,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "noodles_egg",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "cabbage",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "carrot",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "bean_sprout",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋面、包菜、胡萝卜、豆芽 等",
+    "按 杂菜炒面 的常规做法烹制约 18 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "egg": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r051",
+   "name_zh": "鱼饼米粉汤",
+   "name_en": "Fishcake Bee Hoon Soup",
+   "cuisine": "singapore",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick",
+    "soup"
+   ],
+   "ingredients": [
+    {
+     "id": "bee_hoon",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_cake",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "choy_sum",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "chicken_stock",
+     "qty": 1.0,
+     "unit": "个"
+    },
+    {
+     "id": "ginger",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "pepper",
+     "qty": 2.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：米粉、鱼饼、菜心、鸡汤块 等",
+    "按 鱼饼米粉汤 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "fish",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "wheat": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r052",
+   "name_zh": "肉末蒸蛋",
+   "name_en": "Steamed Egg with Pork",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "pork",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "egg",
+     "qty": 4.0,
+     "unit": "个"
+    },
+    {
+     "id": "minced_pork",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 5.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋、猪肉末、酱油、葱 等",
+    "按 肉末蒸蛋 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed",
+    "sesame": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r053",
+   "name_zh": "菠菜炒蛋",
+   "name_en": "Spinach Egg Stir-fry",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "spinach",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 3.0,
+     "unit": "个"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：菠菜、鸡蛋、大蒜、食用油 等",
+    "按 菠菜炒蛋 的常规做法烹制约 10 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r054",
+   "name_zh": "玉米蛋汤",
+   "name_en": "Corn Egg Soup",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "soup",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "corn",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "egg",
+     "qty": 2.0,
+     "unit": "个"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 5.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 150.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：玉米、鸡蛋、葱、麻油 等",
+    "按 玉米蛋汤 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "sesame"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "sesame": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r055",
+   "name_zh": "香菇滑鸡粥",
+   "name_en": "Chicken Mushroom Porridge",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "soup"
+   ],
+   "ingredients": [
+    {
+     "id": "rice",
+     "qty": 120.0,
+     "unit": "g"
+    },
+    {
+     "id": "chicken_breast",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "mushroom",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 5.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：白米、鸡胸肉、蘑菇、姜 等",
+    "按 香菇滑鸡粥 的常规做法烹制约 35 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed",
+    "sesame": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r056",
+   "name_zh": "土豆洋葱煎蛋",
+   "name_en": "Potato Onion Omelette",
+   "cuisine": "western",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "potato",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 4.0,
+     "unit": "个"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "salt",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "bread",
+     "qty": 100.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：土豆、洋葱、鸡蛋、食用油 等",
+    "按 土豆洋葱煎蛋 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "milk",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "wheat": "confirmed",
+    "milk": "unconfirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r057",
+   "name_zh": "葱爆牛肉饭",
+   "name_en": "Beef Scallion Rice",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 18,
+   "difficulty": "easy",
+   "tags": [
+    "beef",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "beef_slices",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 60.0,
+     "unit": "g"
+    },
+    {
+     "id": "onion",
+     "qty": 80.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 3.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：牛肉片、葱、洋葱、酱油 等",
+    "按 葱爆牛肉饭 的常规做法烹制约 18 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 3,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r058",
+   "name_zh": "照烧鸡腿饭",
+   "name_en": "Teriyaki Chicken Rice",
+   "cuisine": "japanese",
+   "servings": 2,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 30.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "ginger",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "broccoli",
+     "qty": 150.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、酱油、糖、姜 等",
+    "按 照烧鸡腿饭 的常规做法烹制约 25 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r059",
+   "name_zh": "亲子丼",
+   "name_en": "Oyakodon",
+   "cuisine": "japanese",
+   "servings": 2,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "chicken",
+    "egg",
+    "quick",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 4.0,
+     "unit": "个"
+    },
+    {
+     "id": "onion",
+     "qty": 100.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 25.0,
+     "unit": "ml"
+    },
+    {
+     "id": "sugar",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、鸡蛋、洋葱、酱油 等",
+    "按 亲子丼 的常规做法烹制约 20 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r060",
+   "name_zh": "豆芽炒蛋",
+   "name_en": "Bean Sprout Omelette",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 12,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "bean_sprout",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 3.0,
+     "unit": "个"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：豆芽、鸡蛋、大蒜、食用油 等",
+    "按 豆芽炒蛋 的常规做法烹制约 12 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r061",
+   "name_zh": "凉拌黄瓜面",
+   "name_en": "Cucumber Cold Noodles",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "noodle",
+    "quick",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "noodles_egg",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "cucumber",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "sesame_oil",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 20.0,
+     "unit": "ml"
+    },
+    {
+     "id": "vinegar",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "sesame_seed",
+     "qty": 10.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡蛋面、黄瓜、麻油、酱油 等",
+    "按 凉拌黄瓜面 的常规做法烹制约 15 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "sesame",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "wheat": "confirmed",
+    "egg": "confirmed",
+    "sesame": "confirmed",
+    "soy": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r062",
+   "name_zh": "洋葱炒蛋",
+   "name_en": "Onion Eggs",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "onion",
+     "qty": 250.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 4.0,
+     "unit": "个"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：洋葱、鸡蛋、酱油、食用油 等",
+    "按 洋葱炒蛋 的常规做法烹制约 10 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "egg": "confirmed",
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r063",
+   "name_zh": "泰式香茅鸡",
+   "name_en": "Lemongrass Chicken",
+   "cuisine": "thai",
+   "servings": 2,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "chicken",
+    "rice"
+   ],
+   "ingredients": [
+    {
+     "id": "chicken_thigh",
+     "qty": 350.0,
+     "unit": "g"
+    },
+    {
+     "id": "lemongrass",
+     "qty": 30.0,
+     "unit": "g"
+    },
+    {
+     "id": "fish_sauce",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "chilli",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：鸡腿肉、香茅、鱼露、辣椒 等",
+    "按 泰式香茅鸡 的常规做法烹制约 30 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "crustacean",
+    "fish"
+   ],
+   "allergen_levels": {
+    "fish": "confirmed",
+    "crustacean": "unconfirmed"
+   },
+   "cost_level": 2,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r064",
+   "name_zh": "豆腐炒蛋",
+   "name_en": "Tofu Scramble",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 12,
+   "difficulty": "easy",
+   "tags": [
+    "egg",
+    "quick",
+    "rice",
+    "tofu",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "tofu",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "egg",
+     "qty": 3.0,
+     "unit": "个"
+    },
+    {
+     "id": "spring_onion",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：豆腐、鸡蛋、葱、酱油 等",
+    "按 豆腐炒蛋 的常规做法烹制约 12 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "egg": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  },
+  {
+   "id": "r065",
+   "name_zh": "蒜香炒长豆",
+   "name_en": "Garlic Long Beans",
+   "cuisine": "chinese",
+   "servings": 2,
+   "minutes": 12,
+   "difficulty": "easy",
+   "tags": [
+    "quick",
+    "rice",
+    "veg",
+    "vegetarian"
+   ],
+   "ingredients": [
+    {
+     "id": "long_bean",
+     "qty": 300.0,
+     "unit": "g"
+    },
+    {
+     "id": "garlic",
+     "qty": 15.0,
+     "unit": "g"
+    },
+    {
+     "id": "soy_sauce",
+     "qty": 10.0,
+     "unit": "ml"
+    },
+    {
+     "id": "cooking_oil",
+     "qty": 15.0,
+     "unit": "ml"
+    },
+    {
+     "id": "chilli",
+     "qty": 10.0,
+     "unit": "g"
+    },
+    {
+     "id": "rice",
+     "qty": 200.0,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    "准备食材：长豆、大蒜、酱油、食用油 等",
+    "按 蒜香炒长豆 的常规做法烹制约 12 分钟",
+    "装盘趁热食用"
+   ],
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "allergen_levels": {
+    "soy": "confirmed",
+    "wheat": "confirmed"
+   },
+   "cost_level": 1,
+   "source": "self-compiled home-style recipe (no copyrighted text)"
+  }
+ ]
+}

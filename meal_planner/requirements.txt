@@ -1,0 +1,11 @@
+# core (always needed)
+pydantic>=2.0
+requests>=2.28
+scikit-learn>=1.2
+numpy
+# optional - the code falls back automatically when these are missing
+google-genai        # Gemini backend (needs GOOGLE_API_KEY)
+chromadb            # vector retrieval (fallback: sklearn TF-IDF)
+fastapi
+uvicorn             # FastAPI price service (fallback: stdlib HTTP server)
+pytest
