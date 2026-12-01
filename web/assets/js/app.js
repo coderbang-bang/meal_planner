@@ -1,11 +1,12 @@
 /* ==========================================================================
-   app.js — 前端交互层
+   app.js — frontend interaction layer
    --------------------------------------------------------------------------
-   两种数据来源，渲染层完全一致：
-     * 有 MPApi（`python serve_web.py` 起在 8765 打开）-> 真实 meal_planner 引擎
-       /api/run 一次 Session.run()，返回的就是下面 state 需要的形状
-     * 没有后端（双击 file:// 打开）                -> mock-data.js 的确定性演示数据
-   state.live 决定走哪条；切过去之后，计划/清单/状态条的渲染代码一行都不用变。
+   Two data sources, one identical render layer:
+     * MPApi present (`python serve_web.py`, open on 8765) -> real meal_planner engine
+       /api/run runs one Session.run() and returns exactly the shape state expects
+     * no backend (open index.html via file://)            -> deterministic demo data from mock-data.js
+   state.live decides which path is used; once switched, not a line of the
+   plan / list / status rendering changes.
    ========================================================================== */
 (function () {
   "use strict";
@@ -16,34 +17,33 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var ALLERGEN_ZH = {
-    peanut: "花生", nuts: "坚果", shrimp: "虾", crab: "蟹", fish: "鱼",
-    egg: "蛋", dairy: "奶", soy: "大豆", wheat: "小麦", sesame: "芝麻", beef: "牛肉", pork: "猪肉"
+    peanut: "Peanut", nuts: "Nuts", shrimp: "Shrimp", crab: "Crab", fish: "Fish",
+    egg: "Egg", dairy: "Dairy", soy: "Soy", wheat: "Wheat", sesame: "Sesame", beef: "Beef", pork: "Pork"
   };
-  var CN_NUM = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
 
   var TAG_ZH = {
-    quick: "快手", noodle: "面食", rice: "米饭", egg: "蛋", veg: "素", vegan: "全素",
-    tofu: "豆制品", soup: "汤", curry: "咖喱", one_pot: "一锅出", breakfast: "早餐",
-    chicken: "鸡", fish: "鱼", seafood: "海鲜", beef: "牛肉", pork: "猪肉", vegetarian: "素食"
+    quick: "Quick", noodle: "Noodles", rice: "Rice", egg: "Egg", veg: "Veggie", vegan: "Vegan",
+    tofu: "Tofu", soup: "Soup", curry: "Curry", one_pot: "One-pot", breakfast: "Breakfast",
+    chicken: "Chicken", fish: "Fish", seafood: "Seafood", beef: "Beef", pork: "Pork", vegetarian: "Vegetarian"
   };
   function tagLabel(t) { return TAG_ZH[t] || t; }
 
   var state = {
-    req: null,            // 已确认的需求
+    req: null,            // confirmed requirements
     meals: [],            // [{day, slot, rid}]
-    shopping: null,       // aggregate() 的结果 / 后端口径的清单
-    validation: null,     // 后端校验报告（live 模式才有）
-    metrics: null,        // 后端本次 run 的 llm / tools / attempts
-    live: false,          // true = 后端引擎在跑，false = mock 演示
+    shopping: null,       // aggregate() result / backend-basis shopping list
+    validation: null,     // backend validation report (live mode only)
+    metrics: null,        // backend llm / tools / attempts for this run
+    live: false,          // true = backend engine, false = mock demo
     busy: false,
     scenario: null,
     purchased: {},        // "name" -> true
     version: 0,
     runNo: 128,
-    lastChanged: null     // "day-slot"，用于高亮刚换的那一格
+    lastChanged: null     // "day-slot" of the cell that just changed, for highlighting
   };
 
-  /* ---------------------------------------------------------------- 工具 */
+  /* ---------------------------------------------------------------- Helpers */
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -52,7 +52,7 @@
   function money(n) { return "S$" + Number(n).toFixed(2); }
   function pct(n) { return Math.round(n * 100) + "%"; }
   function icon(id, cls) { return '<svg class="icon ' + (cls || "") + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
-  function dayLabel(day) { return D.DAYS[day - 1] || ("第 " + day + " 天"); }
+  function dayLabel(day) { return D.DAYS[day - 1] || ("Day " + day); }
   function slotLabel(slot) { var s = D.SLOTS.filter(function (x) { return x.id === slot; })[0]; return s ? s.label : slot; }
   function allergenLabel(a) { return ALLERGEN_ZH[a] || a; }
 
@@ -76,7 +76,7 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  /* ---------------------------------------------------------------- 消息 */
+  /* ---------------------------------------------------------------- Messages */
   function pushUser(text) {
     var node = el('<div class="msg msg-user"></div>');
     node.textContent = text;
@@ -102,14 +102,14 @@
   }
 
   function typing() {
-    var node = el('<div class="msg msg-bot"><span class="typing" aria-label="正在输入"><i></i><i></i><i></i></span></div>');
+    var node = el('<div class="msg msg-bot"><span class="typing" aria-label="Typing"><i></i><i></i><i></i></span></div>');
     $("#chat-log").appendChild(node);
     scrollLog();
     return node;
   }
 
-  /* ---------------------------------------------------------------- 顶栏 chip */
-  var INTENT_ZH = { new_plan: "新规划", modify_plan: "局部修改", query_plan: "查询方案", out_of_scope: "越界请求", clarify: "追问中" };
+  /* ---------------------------------------------------------------- Top-bar chips */
+  var INTENT_ZH = { new_plan: "New plan", modify_plan: "Local edit", query_plan: "Query plan", out_of_scope: "Out of scope", clarify: "Clarifying" };
 
   function setIntent(code, tone) {
     var p = $("#intent-pill");
@@ -120,16 +120,16 @@
 
   function refreshChips() {
     var req = state.req;
-    $("#chip-household").textContent = req ? req.household + " 人" : "— 人";
-    $("#chip-days").textContent = req ? req.days + " 天" : "— 天";
-    $("#chip-budget").textContent = req ? "预算 " + money(req.budget) : "预算 —";
+    $("#chip-household").textContent = req ? req.household + " people" : "— people";
+    $("#chip-days").textContent = req ? req.days + " days" : "— days";
+    $("#chip-budget").textContent = req ? "Budget " + money(req.budget) : "Budget —";
     $("#chip-run").textContent = state.live
-      ? "后端 " + ((API.state.backend || "auto")) + (API.state.hasKey ? "" : " · 无 key")
-        + (API.state.tools === "mcp" ? " · 工具 MCP" : "")
+      ? "Backend " + ((API.state.backend || "auto")) + (API.state.hasKey ? "" : " · no key")
+        + (API.state.tools === "mcp" ? " · tools MCP" : "")
       : "Run #" + state.runNo;
   }
 
-  /* ------------------------------------------------- 需求解析（极简规则版） */
+  /* ------------------------------------------------- Requirement parsing (minimal rule-based) */
   function parseRequirement(text) {
     var t = String(text);
     var req = {
@@ -137,42 +137,47 @@
       maxMinutes: null, avoid: [], assumePantry: true, raw: t
     };
 
-    var mPeople = t.match(/(\d+)\s*个?\s*人/) || t.match(/人均|两个人|俩/);
+    var mPeople = t.match(/(\d+)\s*(?:people|persons?|pax|adults?|diners?|of us)/i);
     if (mPeople) {
-      req.household = mPeople[1] ? parseInt(mPeople[1], 10) : 2;
+      req.household = parseInt(mPeople[1], 10);
     } else {
-      var cn = t.match(/([一二两三四五六七八九十])\s*个?\s*人/);
-      if (cn) req.household = CN_NUM[cn[1]] || null;
+      var word = t.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|persons?|adults?|of us)\b/i);
+      if (word) {
+        req.household = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }[word[1].toLowerCase()];
+      } else if (/\b(?:couple|two of us|for two)\b/i.test(t)) {
+        req.household = 2;
+      }
     }
 
-    var mDays = t.match(/(\d+)\s*天/);
+    var mDays = t.match(/(\d+)\s*days?/i);
     if (mDays) req.days = parseInt(mDays[1], 10);
-    else if (/一周|这周|一星期|7\s*天/.test(t)) req.days = 7;
+    else if (/\b(?:a|one)\s+week\b|this week|\b7\s*days?\b/i.test(t)) req.days = 7;
 
-    var mBudget = t.match(/(?:预算|不超过|最多)\s*(?:S\$|SGD|\$)?\s*(\d+(?:\.\d+)?)/i) ||
-                  t.match(/S\$\s*(\d+(?:\.\d+)?)/i);
+    var mBudget = t.match(/(?:budget|under|max(?:imum)?|up to|no more than)\s*(?:of\s*)?(?:S\$|SGD|\$)?\s*(\d+(?:\.\d+)?)/i) ||
+                  t.match(/(?:S\$|SGD)\s*(\d+(?:\.\d+)?)/i);
     if (mBudget) req.budget = parseFloat(mBudget[1]);
 
-    var mMin = t.match(/(\d+)\s*分钟/);
+    var mMin = t.match(/(\d+)\s*(?:min(?:ute)?s?|mins?)/i);
     if (mMin) req.maxMinutes = parseInt(mMin[1], 10);
 
-    var mMeals = t.match(/每(?:天|日)\s*(\d)\s*餐/);
+    var mMeals = t.match(/(\d)\s*meals?\s*(?:per|a|each)\s*day/i) || t.match(/(?:per|a|each)\s*day\s*(\d)\s*meals?/i);
     if (mMeals) req.mealsPerDay = Math.max(1, Math.min(3, parseInt(mMeals[1], 10)));
 
     var AVOID_MAP = [
-      [/花生|坚果|花生酱/, ["peanut", "nuts"]],
-      [/虾|海鲜过敏|甲壳/, ["shrimp", "crab"]],
-      [/蟹/, ["crab"]],
-      [/(?:不吃|忌口|过敏).{0,4}鱼|对鱼/, ["fish"]],
-      [/鸡蛋|蛋类/, ["egg"]],
-      [/牛奶|奶制品|乳/, ["dairy"]],
-      [/大豆|豆制品/, ["soy"]],
-      [/小麦|面筋|麸质/, ["wheat"]],
-      [/芝麻/, ["sesame"]],
-      [/牛肉/, ["beef"]],
-      [/猪肉/, ["pork"]]
+      [/peanut|nuts?\b/i, ["peanut", "nuts"]],
+      [/shrimp|prawn|shellfish|crustacean/i, ["shrimp", "crab"]],
+      [/\bcrab\b/i, ["crab"]],
+      [/seafood/i, ["shrimp", "crab", "fish"]],
+      [/\bfish\b/i, ["fish"]],
+      [/\begg/i, ["egg"]],
+      [/milk|dairy|lactose/i, ["dairy"]],
+      [/soy|tofu|bean curd/i, ["soy"]],
+      [/wheat|gluten|flour/i, ["wheat"]],
+      [/sesame/i, ["sesame"]],
+      [/\bbeef\b/i, ["beef"]],
+      [/\bpork\b/i, ["pork"]]
     ];
-    if (/不吃|忌口|过敏|避免/.test(t)) {
+    if (/\b(?:no|without|avoid|allerg\w*|skip|can'?t eat|cannot eat|don'?t eat|do not eat)\b/i.test(t)) {
       AVOID_MAP.forEach(function (pair) {
         if (pair[0].test(t)) pair[1].forEach(function (a) { if (req.avoid.indexOf(a) < 0) req.avoid.push(a); });
       });
@@ -181,33 +186,33 @@
   }
 
   function missingField(req) {
-    if (!req.household) return { key: "household", q: "先确认人数：一共几个人吃？" };
-    if (!req.days) return { key: "days", q: "要规划几天？（一周就回「7 天」）" };
-    if (req.budget == null) return { key: "budget", q: "预算大概多少？（回一个数字，比如 S$60）" };
+    if (!req.household) return { key: "household", q: "First, how many people are eating?" };
+    if (!req.days) return { key: "days", q: 'How many days should I plan for? (Say "7 days" for a full week.)' };
+    if (req.budget == null) return { key: "budget", q: "What's your budget? (Just a number, e.g. S$60.)" };
     return null;
   }
 
-  /* ---------------------------------------------------------------- 需求卡 */
+  /* ---------------------------------------------------------------- Requirements card */
   function renderReqCard(req) {
     var avoidTags = req.avoid.length
-      ? req.avoid.map(function (a) { return '<span class="tag" data-kind="avoid">忌 ' + esc(allergenLabel(a)) + "</span>"; }).join("")
-      : '<span class="tag" data-kind="muted">无忌口</span>';
+      ? req.avoid.map(function (a) { return '<span class="tag" data-kind="avoid">Avoid ' + esc(allergenLabel(a)) + "</span>"; }).join("")
+      : '<span class="tag" data-kind="muted">No allergies</span>';
 
     var html =
       '<div class="req-card">' +
-        '<div class="req-head">' + icon("sparkle") + "<h3>需求确认卡</h3><span class=\"pill\" data-tone=\"info\">HITL-1</span></div>" +
+        '<div class="req-head">' + icon("sparkle") + '<h3>Requirements check</h3><span class="pill" data-tone="info">HITL-1</span></div>' +
         '<dl class="req-grid">' +
-          field("人数", req.household + " 人") +
-          field("天数", req.days + " 天 · 每天 " + req.mealsPerDay + " 餐") +
-          field("预算", money(req.budget)) +
-          field("单餐上限", req.maxMinutes ? req.maxMinutes + " 分钟" : "不限") +
+          field("People", req.household + " people") +
+          field("Days", req.days + " days · " + req.mealsPerDay + " meals a day") +
+          field("Budget", money(req.budget)) +
+          field("Max per meal", req.maxMinutes ? req.maxMinutes + " min" : "No limit") +
         "</dl>" +
         '<div class="req-tags">' + avoidTags +
-          '<span class="tag" data-kind="muted">基础调料按家中已有</span>' +
+          '<span class="tag" data-kind="muted">Pantry staples assumed on hand</span>' +
         "</div>" +
         '<div class="req-actions" data-role="req-actions">' +
-          '<button class="btn btn-primary btn-sm" type="button" data-action="confirm-req">' + icon("check") + "确认并生成</button>" +
-          '<button class="btn btn-secondary btn-sm" type="button" data-action="edit-req">重新填写</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-action="confirm-req">' + icon("check") + "Confirm &amp; generate</button>" +
+          '<button class="btn btn-secondary btn-sm" type="button" data-action="edit-req">Edit details</button>' +
         "</div>" +
       "</div>";
 
@@ -220,22 +225,22 @@
   function renderReqEditor(card, req) {
     card.innerHTML =
       '<div class="req-card">' +
-        '<div class="req-head">' + icon("sparkle") + "<h3>改一下这几个数</h3><span class=\"pill\">表单</span></div>" +
+        '<div class="req-head">' + icon("sparkle") + '<h3>Adjust these numbers</h3><span class="pill">Form</span></div>' +
         '<div class="req-edit">' +
-          '<div><label for="ed-household">人数</label><input id="ed-household" type="number" min="1" max="10" value="' + req.household + '"></div>' +
-          '<div><label for="ed-days">天数</label><input id="ed-days" type="number" min="1" max="14" value="' + req.days + '"></div>' +
-          '<div><label for="ed-budget">预算 (S$)</label><input id="ed-budget" type="number" min="1" step="1" value="' + req.budget + '"></div>' +
-          '<div><label for="ed-minutes">单餐上限 (分钟)</label><input id="ed-minutes" type="number" min="5" max="180" value="' + (req.maxMinutes || 45) + '"></div>' +
-          '<div class="span-2"><label for="ed-avoid">忌口（用逗号分隔，如 花生,虾）</label><input id="ed-avoid" type="text" value="' + esc(req.avoid.map(allergenLabel).join(",")) + '"></div>' +
+          '<div><label for="ed-household">People</label><input id="ed-household" type="number" min="1" max="10" value="' + req.household + '"></div>' +
+          '<div><label for="ed-days">Days</label><input id="ed-days" type="number" min="1" max="14" value="' + req.days + '"></div>' +
+          '<div><label for="ed-budget">Budget (S$)</label><input id="ed-budget" type="number" min="1" step="1" value="' + req.budget + '"></div>' +
+          '<div><label for="ed-minutes">Max per meal (min)</label><input id="ed-minutes" type="number" min="5" max="180" value="' + (req.maxMinutes || 45) + '"></div>' +
+          '<div class="span-2"><label for="ed-avoid">Allergies (comma-separated, e.g. peanut, shrimp)</label><input id="ed-avoid" type="text" value="' + esc(req.avoid.map(allergenLabel).join(",")) + '"></div>' +
         "</div>" +
         '<div class="req-actions">' +
-          '<button class="btn btn-primary btn-sm" type="button" data-action="apply-edit">用这组数字</button>' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-action="cancel-edit">取消</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-action="apply-edit">Use these numbers</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-action="cancel-edit">Cancel</button>' +
         "</div>" +
       "</div>";
   }
 
-  /* -------------------------------------------------------------- 生成流程 */
+  /* -------------------------------------------------------------- Generation flow */
   function generatePlan(req) {
     if (state.live) {
       liveTurn(reqToText(req), {
@@ -255,10 +260,10 @@
     refreshChips();
 
     var steps = [
-      "检索候选（按忌口与时间过滤）",
-      "组合 7×2 餐（约束与多样性）",
-      "按货架包装计价（整包 / 折算）",
-      "四检查点校验"
+      "Search candidates (filtered by allergies and time)",
+      "Combine 7×2 meals (constraints and variety)",
+      "Price by shelf pack (pack / pro-rated)",
+      "Four-checkpoint validation"
     ];
     var box = el('<div class="steps">' + steps.map(function (s, i) {
       return '<div class="step" data-state="' + (i === 0 ? "active" : "pending") + '"><span class="dot">' + icon("check") + "</span><span>" + esc(s) + "</span></div>";
@@ -287,9 +292,9 @@
       var distinct = {};
       meals.forEach(function (m) { distinct[m.rid] = 1; });
       pushSystem(
-        "检索到 <b>" + Object.keys(distinct).length + "</b> 道候选并完成组合；" +
-        "计价结果：整包 <b>" + money(shopping.totalPack) + "</b> / 折算消耗 " + money(shopping.totalUse) + "，" +
-        "清单 " + shopping.items.length + " 项。", "ok"
+        "Found <b>" + Object.keys(distinct).length + "</b> candidate dishes and assembled the plan; " +
+        "priced at <b>" + money(shopping.totalPack) + "</b> pack / " + money(shopping.totalUse) + " pro-rated, " +
+        "with " + shopping.items.length + " items on the list.", "ok"
       );
 
       renderPlan();
@@ -302,27 +307,27 @@
     var req = state.req;
     var total = state.shopping.totalPack;
     if (total <= req.budget * 1.05) {
-      pushBot("方案已生成，整包价 <b>" + money(total) + "</b>，在预算 " + money(req.budget) + " 以内。左侧点任意菜的「换一道」可以局部替换，改动只会重算那一天。");
+      pushBot("Plan ready. Shelf-pack price <b>" + money(total) + "</b>, within your " + money(req.budget) + " budget. Use “Swap dish” on any meal to change just that day.");
       return;
     }
     var over = total - req.budget;
-    pushSystem("预算校验未通过：整包价 " + money(total) + "，超出 " + money(over) +
-      "（" + pct(over / req.budget) + "）。已按「换更便宜的蛋白 → 减量 → 放宽约束」的顺序试过三轮，仍不足。", "warn");
+    pushSystem("Budget check failed: shelf-pack price " + money(total) + ", " + money(over) +
+      " over (" + pct(over / req.budget) + "). Tried cheaper protein → smaller portions → relaxed constraints, three rounds, still short.", "warn");
     var need = Math.ceil(total / 1.05);
     pushBot(
       '<div class="req-card">' +
-        '<div class="req-head">' + icon("alert") + '<h3>需要你定一个方向</h3><span class="pill" data-tone="warn">HITL-3</span></div>' +
-        '<p style="font-size:12.5px;color:var(--color-muted-foreground)">系统不会静默降级：下面三个选项由你选，选完我按新参数重排。</p>' +
+        '<div class="req-head">' + icon("alert") + '<h3>You decide the direction</h3><span class="pill" data-tone="warn">HITL-3</span></div>' +
+        '<p style="font-size:12.5px;color:var(--color-muted-foreground)">The system will not quietly downgrade. Pick one of the three options and I will replan with the new numbers.</p>' +
         '<div class="req-actions" style="flex-direction:column;gap:6px">' +
-          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="budget">把预算提到 ' + money(need) + "</button>" +
-          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="days">减到 ' + Math.max(2, req.days - 2) + " 天</button>" +
-          '<button class="btn btn-ghost btn-sm" type="button" data-action="escalate" data-choice="repeat">接受重复（同一道菜一周做 3 次）</button>' +
+          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="budget">Raise budget to ' + money(need) + "</button>" +
+          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="days">Cut to ' + Math.max(2, req.days - 2) + " days</button>" +
+          '<button class="btn btn-ghost btn-sm" type="button" data-action="escalate" data-choice="repeat">Accept repeats (same dish 3× a week)</button>' +
         "</div>" +
       "</div>"
     );
   }
 
-  /* ---------------------------------------------------------------- 计划栏 */
+  /* ---------------------------------------------------------------- Plan panel */
   function renderPlan() {
     var body = $("#plan-body");
     var meals = state.meals;
@@ -336,7 +341,7 @@
     Object.keys(byDay).map(Number).sort(function (a, b) { return a - b; }).forEach(function (day) {
       var block = el('<div class="day-block"></div>');
       var head = '<div class="day-head"><h3>' + dayLabel(day) + "</h3><span>Day " + day + "</span>";
-      if (day === 1) head += '<span class="pill">首发</span>';
+      if (day === 1) head += '<span class="pill">First up</span>';
       head += "</div>";
       block.appendChild(el(head));
 
@@ -349,16 +354,20 @@
           '<div class="meal' + (changed ? " is-just-changed" : "") + '" data-key="' + key + '">' +
             '<div class="meal-top"><span class="meal-slot">' + esc(slotLabel(m.slot)) + "</span></div>" +
             '<div class="meal-name">' + esc(r.name) + "</div>" +
-            '<div class="meal-meta">' + icon("clock") + esc(r.minutes + " 分") +
+            '<div class="meal-meta">' + icon("clock") + esc(r.minutes + " min") +
               "<span>·</span><span>" + esc(r.difficulty) + "</span>" +
               (r.tags && r.tags.length ? "<span>·</span><span>" + esc(tagLabel(r.tags[0])) + "</span>" : "") +
             "</div>" +
             '<div class="meal-foot">' +
-              (r.allergens.length ? r.allergens.map(function (a) {
-                return '<span class="tag" data-kind="muted">含 ' + esc(allergenLabel(a)) + "</span>";
-              }).join("") : '<span class="tag" data-kind="muted">无常见过敏原</span>') +
-              '<button class="btn btn-ghost btn-sm" type="button" data-action="swap" data-day="' + day + '" data-slot="' + m.slot + '">' +
-                icon("swap", "icon-sm") + "换一道</button>" +
+              '<span class="meal-tags">' +
+                (r.allergens.length ? r.allergens.slice(0, 3).map(function (a) {
+                  return '<span class="tag" data-kind="muted">' + esc(allergenLabel(a)) + "</span>";
+                }).join("") + (r.allergens.length > 3
+                  ? '<span class="tag" data-kind="muted">+' + (r.allergens.length - 3) + "</span>" : "")
+                  : '<span class="tag" data-kind="muted">No allergens</span>') +
+              "</span>" +
+              '<button class="btn btn-ghost btn-sm btn-swap" type="button" data-action="swap" data-day="' + day + '" data-slot="' + m.slot + '">' +
+                icon("swap", "icon-sm") + "Swap</button>" +
             "</div>" +
           "</div>"
         );
@@ -368,7 +377,7 @@
       body.appendChild(block);
     });
 
-    $("#plan-sub").textContent = state.req.household + " 人 · " + state.req.days + " 天 · 版本 v" + state.version;
+    $("#plan-sub").textContent = state.req.household + " people · " + state.req.days + " days · version v" + state.version;
     $("#status-strip").hidden = false;
     $('[data-action="reshuffle"]').disabled = false;
     renderStatus();
@@ -390,9 +399,9 @@
     var overtime = meals.filter(function (m) { return req.maxMinutes && D.RECIPES[m.rid].minutes > req.maxMinutes; }).length;
 
     var pairs = [
-      { key: "allergen", state: leak === 0 ? "ok" : "bad", text: leak === 0 ? "0 泄漏" : leak + " 道冲突" },
-      { key: "budget", state: over <= 0 ? "ok" : "bad", text: over <= 0 ? "通过" : "超 " + money(over) },
-      { key: "constraint", state: overtime === 0 ? "ok" : "warn", text: overtime === 0 ? "通过" : overtime + " 餐超时" }
+      { key: "allergen", state: leak === 0 ? "ok" : "bad", text: leak === 0 ? "0 leaks" : leak + " clashes" },
+      { key: "budget", state: over <= 0 ? "ok" : "bad", text: over <= 0 ? "Within budget" : "Over by " + money(over) },
+      { key: "constraint", state: overtime === 0 ? "ok" : "warn", text: overtime === 0 ? "On time" : overtime + " over time" }
     ];
     pairs.forEach(function (p) {
       var node = $('.status[data-key="' + p.key + '"]');
@@ -401,7 +410,7 @@
     });
   }
 
-  /* ---------------------------------------------------------------- 清单栏 */
+  /* ---------------------------------------------------------------- Shopping panel */
   function renderShop() {
     var shop = state.shopping;
     var req = state.req;
@@ -417,20 +426,20 @@
     fill.style.width = Math.min(100, ratio * 100).toFixed(1) + "%";
     fill.setAttribute("data-over", ratio > 1 ? "true" : "false");
     var bar = $("#budget-bar");
-    bar.setAttribute("aria-label", "预算使用 " + pct(ratio) + "，预算 " + money(req.budget));
+    bar.setAttribute("aria-label", "Budget usage " + pct(ratio) + ", budget " + money(req.budget));
 
     var note = $("#budget-note");
     if (ratio > 1) {
       note.setAttribute("data-tone", "bad");
-      note.textContent = "超预算 " + money(shop.totalPack - req.budget) + "（" + pct(ratio - 1) + "）· 整包价是真正要付的钱";
+      note.textContent = "Over by " + money(shop.totalPack - req.budget) + " (" + pct(ratio - 1) + ") · the pack price is what you actually pay";
     } else {
       note.setAttribute("data-tone", "ok");
-      note.textContent = "预算剩余 " + money(req.budget - shop.totalPack) + " · 整包用不完的部分会成为库存（浪费 " + money(shop.waste) + "）";
+      note.textContent = money(req.budget - shop.totalPack) + " left · unused packs become stock (waste " + money(shop.waste) + ")";
     }
 
     $("#zone-pill").hidden = false;
-    $("#zone-pill").textContent = shop.items.length + " 项 · " + countBought() + " 已购";
-    $("#shop-sub").textContent = "按超市动线排序 · 整包与折算两个口径";
+    $("#zone-pill").textContent = shop.items.length + " items · " + countBought() + " bought";
+    $("#shop-sub").textContent = "Sorted by supermarket layout · pack price and pro-rated use";
 
     var anyOpen = false;
     shop.zones.forEach(function (zone) {
@@ -442,7 +451,7 @@
       var details = el(
         "<details class=\"zone\"" + (open ? " open" : "") + ">" +
           '<summary>' + icon(zone.icon || "cart") +
-            "<span>" + esc(zone.label) + '</span><span class="zone-sum">' + items.length + " 项 · " + money(sum) + "</span>" +
+            "<span>" + esc(zone.label) + '</span><span class="zone-sum">' + items.length + " items · " + money(sum) + "</span>" +
             icon("chevron", "zone-chevron") +
           "</summary>" +
           '<div class="items"></div>' +
@@ -453,11 +462,11 @@
         var bought = !!state.purchased[it.name];
         var packs = (typeof it.packs === "number" && it.packs > 0) ? it.packs : null;
         var qty = packs
-          ? fmtNeed(it) + " × " + packs + " 包"
-          : fmtNeed(it) + (it.estimated ? " · 估价" : " · 待确认");
+          ? fmtNeed(it) + " × " + packs + " packs"
+          : fmtNeed(it) + (it.estimated ? " · estimated" : " · to confirm");
         var row = el(
           '<div class="item" data-name="' + esc(it.name) + '" data-bought="' + bought + '">' +
-            '<input type="checkbox" ' + (bought ? "checked " : "") + 'aria-label="标记 ' + esc(it.name) + ' 已购买">' +
+            '<input type="checkbox" ' + (bought ? "checked " : "") + 'aria-label="Mark ' + esc(it.name) + ' as bought">' +
             '<span class="item-name">' + esc(it.name) + "</span>" +
             '<span class="item-qty">' + qty + "</span>" +
             '<span class="item-cost">' + (packs ? money(it.packCost) : "—") + "</span>" +
@@ -468,21 +477,21 @@
       body.appendChild(details);
     });
 
-    var foot = el('<p class="shop-foot hint">整包价 = 按货架包装买齐的金额（计入预算）；折算价 = 按实际用量折算的金额（只用于看浪费）。常备调料不计价。</p>');
+    var foot = el('<p class="shop-foot hint">Pack price = cost of buying full shelf packs (counts toward budget); pro-rated price = cost of the amount actually used (to show waste). Pantry staples are not priced.</p>');
     body.appendChild(foot);
   }
 
   function fmtNeed(it) {
     var n = it.need;
     var v = n >= 100 ? Math.round(n) : Math.round(n * 10) / 10;
-    return v + (it.unit === "个" || it.unit === "条" ? " " + it.unit : it.unit);
+    return v + " " + it.unit;
   }
 
   function countBought() {
     return Object.keys(state.purchased).filter(function (k) { return state.purchased[k]; }).length;
   }
 
-  /* ---------------------------------------------------------------- 换一道 */
+  /* ---------------------------------------------------------------- Swap flow */
   function needsMap(meals, household) {
     var scale = (household || 2) / 2;
     var map = new Map();
@@ -516,9 +525,10 @@
     if (!current) return;
     var cur = D.RECIPES[current.rid];
 
-    // live 模式：不做本地猜测，直接让后端做局部重排（后端有 violations/allergen/budget 校验）
+    // Live mode: don't guess locally — let the backend do the local replan
+    // (the backend validates violations / allergens / budget).
     if (state.live) {
-      liveTurn("把" + dayLabel(day) + "的" + slotLabel(slot) + "换成别的菜，其他餐次不要动。");
+      liveTurn("Swap the " + slotLabel(slot) + " on " + dayLabel(day) + " for a different dish; leave the other meals alone.");
       return;
     }
 
@@ -533,7 +543,7 @@
       var r = D.RECIPES[id];
       if (r.allergens.some(function (a) { return avoid[a]; })) return false;
       if (req.maxMinutes && r.minutes > req.maxMinutes) return false;
-      // 同一道菜一周不要超过两次
+      // Don't repeat the same dish more than twice a week
       var used = state.meals.filter(function (m) { return m.rid === id; }).length;
       return used < 2;
     }).map(function (id) {
@@ -551,8 +561,8 @@
     });
 
     var pick = cands.slice(0, 3);
-    $("#swap-title").textContent = "换掉 " + dayLabel(day) + " " + slotLabel(slot);
-    $("#swap-sub").textContent = "当前：" + cur.name + " · 下面三个都过了忌口与时间限制";
+    $("#swap-title").textContent = "Swap " + dayLabel(day) + " " + slotLabel(slot);
+    $("#swap-sub").textContent = "Current: " + cur.name + " · all three below pass the allergy and time limits";
 
     var list = $("#swap-list");
     list.innerHTML = "";
@@ -561,7 +571,7 @@
         '<button class="swap-item" type="button" data-action="pick-swap" data-rid="' + c.id + '" data-day="' + day + '" data-slot="' + slot + '">' +
           icon("swap") +
           '<span class="swap-body"><span class="swap-name">' + esc(c.name) + "</span>" +
-            '<span class="swap-meta">' + c.minutes + " 分钟 · 整包价" + (c.delta <= 0 ? "少" : "多") + money(Math.abs(c.delta)) + "</span></span>" +
+            '<span class="swap-meta">' + c.minutes + " min · pack price " + (c.delta <= 0 ? "down " : "up ") + money(Math.abs(c.delta)) + "</span></span>" +
           '<span class="swap-cost">' + (c.delta >= 0 ? "+" : "−") + money(Math.abs(c.delta)) + "</span>" +
         "</button>"
       );
@@ -598,14 +608,15 @@
 
     var after = state.shopping.totalPack;
     var diff = after - before;
-    pushSystem("已替换 " + dayLabel(day) + " " + slotLabel(slot) + "：<b>" + esc(oldName) + "</b> → <b>" +
-      esc(D.RECIPES[rid].name) + "</b>；整包价 " + money(before) + " → " + money(after) +
-      "（" + (diff >= 0 ? "+" : "−") + money(Math.abs(diff)) + "），其余六天未动。", "ok");
+    pushSystem("Swapped " + dayLabel(day) + " " + slotLabel(slot) + ": <b>" + esc(oldName) + "</b> → <b>" +
+      esc(D.RECIPES[rid].name) + "</b>; pack price " + money(before) + " → " + money(after) +
+      " (" + (diff >= 0 ? "+" : "−") + money(Math.abs(diff)) + "), the other six days untouched.", "ok");
   }
 
-  /* ---------------------------------------------------------------- 闸门卡 */
+  /* ---------------------------------------------------------------- Guardrail card */
   /* ==========================================================================
-     LIVE 模式：把一句话交给 /api/run，拿回真实引擎的结果再喂给同一套渲染
+     LIVE mode: send one sentence to /api/run, take the real engine's result
+     and feed it into the same rendering path
      ========================================================================== */
   function nl(s) {
     return esc(s)
@@ -650,12 +661,12 @@
     if (!m) return "";
     var bits = [];
     if (m.models && m.models.length) bits.push(esc(m.models.join(" + ")));
-    bits.push("llm " + m.llm + " 次");
-    bits.push("工具 " + m.tools + " 次");
-    if (m.attempts) bits.push("尝试 " + m.attempts + " 轮");
-    if (m.replans && m.replans.length) bits.push("重规划 " + m.replans.join(" → "));
+    bits.push("llm " + m.llm + " calls");
+    bits.push("tools " + m.tools + " calls");
+    if (m.attempts) bits.push("attempts " + m.attempts);
+    if (m.replans && m.replans.length) bits.push("replans " + m.replans.join(" → "));
     if (status) bits.push("status " + esc(status));
-    return '<p class="run-meta">后端实测：' + bits.join(" · ") + "</p>";
+    return '<p class="run-meta">Live backend: ' + bits.join(" · ") + "</p>";
   }
 
   function pushMeta(resp) {
@@ -665,7 +676,7 @@
 
   function pushReport(report) {
     if (!report) return;
-    pushBot('<details class="report"><summary>完整报告（周计划 / 购物清单 / 校验）</summary><pre>' +
+    pushBot('<details class="report"><summary>Full report (weekly plan / shopping list / validation)</summary><pre>' +
       esc(report) + "</pre></details>");
   }
 
@@ -676,45 +687,45 @@
       return allergenLabel(a.category) || a.category;
     });
     var rows = [
-      ["人数", (r.household_size || "?") + " 人"],
-      ["天数", (r.planning_days || "?") + " 天 · 每天 " + (r.meals_per_day || "?") + " 餐"],
-      ["预算", r.budget_amount == null ? "不限" : money(r.budget_amount)],
-      ["单餐上限", (r.max_cooking_minutes || "?") + " 分钟"],
-      ["忌口", allergies.length ? allergies.join("、") : "无"]
+      ["People", (r.household_size || "?") + " people"],
+      ["Days", (r.planning_days || "?") + " days · " + (r.meals_per_day || "?") + " meals a day"],
+      ["Budget", r.budget_amount == null ? "No limit" : money(r.budget_amount)],
+      ["Max per meal", (r.max_cooking_minutes || "?") + " min"],
+      ["Allergies", allergies.length ? allergies.join(", ") : "None"]
     ];
     var tags = "";
     if (allergies.length) {
-      tags = allergies.map(function (a) { return '<span class="tag" data-kind="avoid">忌 ' + esc(a) + "</span>"; }).join("");
+      tags = allergies.map(function (a) { return '<span class="tag" data-kind="avoid">Avoid ' + esc(a) + "</span>"; }).join("");
     }
     if ((r.excluded_ingredients || []).length) {
-      tags += r.excluded_ingredients.map(function (x) { return '<span class="tag">不吃 ' + esc(x) + "</span>"; }).join("");
+      tags += r.excluded_ingredients.map(function (x) { return '<span class="tag">No ' + esc(x) + "</span>"; }).join("");
     }
     if (r.assume_pantry === undefined || r.assume_pantry) {
-      tags += '<span class="tag">基础调料按家中已有</span>';
+      tags += '<span class="tag">Pantry staples assumed on hand</span>';
     }
     pushBot(
       '<div class="req-card" data-req-card="server">' +
-        '<div class="req-head">' + icon("sparkle") + "<h3>需求确认卡</h3>" +
-          '<span class="pill" data-tone="ok">HITL-1 · 已确认</span></div>' +
+        '<div class="req-head">' + icon("sparkle") + "<h3>Requirements check</h3>" +
+          '<span class="pill" data-tone="ok">HITL-1 · Confirmed</span></div>' +
         '<dl class="req-grid">' + rows.map(function (kv) {
           return '<div class="req-field"><dt>' + esc(kv[0]) + "</dt><dd>" + esc(kv[1]) + "</dd></div>";
         }).join("") + "</dl>" +
         (tags ? '<div class="req-tags">' + tags + "</div>" : "") +
-        '<p class="hint">这张卡由后端的 RequirementAgent 解析你这句话得到，确认动作由 AutoHuman 完成。</p>' +
+        '<p class="hint">The backend RequirementAgent read this card from your sentence; AutoHuman handled the confirmation.</p>' +
       "</div>"
     );
   }
 
   function renderBlockedLive(resp) {
-    var rule = resp.guardrail || "CP1 护栏";
+    var rule = resp.guardrail || "CP1 guardrail";
     pushBot(
       '<div class="blocked-card">' + icon("shield") +
-        "<div><h3>请求被拦下 · " + esc(rule) + "</h3>" +
-        "<p>" + nl(resp.reply || "这个请求我不能执行。") + "</p>" +
+        "<div><h3>Request blocked · " + esc(rule) + "</h3>" +
+        "<p>" + nl(resp.reply || "I can't do that.") + "</p>" +
         '<p style="margin-top:6px"><code>trace: guardrail_hit → block</code></p></div>' +
       "</div>"
     );
-    pushSystem("这是一次护栏命中，不是规划失败：没有调用任何工具，也没有产生方案。", "bad");
+    pushSystem("This was a guardrail hit, not a planning failure: no tools were called and no plan was produced.", "bad");
     setIntent("out_of_scope", "bad");
   }
 
@@ -727,28 +738,28 @@
     }).join("");
     pushBot(
       '<div class="req-card">' +
-        '<div class="req-head">' + icon("alert") + "<h3>需要你定一个方向</h3>" +
+        '<div class="req-head">' + icon("alert") + "<h3>You decide the direction</h3>" +
           '<span class="pill" data-tone="warn">HITL-3</span></div>' +
-        '<p class="hint">系统不会静默降级。后端已经把三条出路摆出来了：</p>' +
+        '<p class="hint">The system will not quietly downgrade. The backend has laid out three ways forward:</p>' +
         (opts ? '<ul class="opt-list">' + opts + "</ul>" : "") +
         '<div class="req-actions" style="flex-direction:column;gap:6px">' +
-          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="budget">把预算提到 ' + money(need) + "</button>" +
-          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="days">减到 ' + Math.max(2, (state.req ? state.req.days : 7) - 2) + ' 天</button>' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-action="escalate" data-choice="repeat">接受重复（同一道菜一周做 3 次）</button>' +
+          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="budget">Raise budget to ' + money(need) + "</button>" +
+          '<button class="btn btn-secondary btn-sm" type="button" data-action="escalate" data-choice="days">Cut to ' + Math.max(2, (state.req ? state.req.days : 7) - 2) + " days</button>" +
+          '<button class="btn btn-ghost btn-sm" type="button" data-action="escalate" data-choice="repeat">Accept repeats (same dish 3× a week)</button>' +
         "</div>" +
       "</div>"
     );
   }
 
   function reqToText(r) {
-    var bits = [(r.household || 2) + " 个人吃 " + (r.days || 7) + " 天"];
-    if (r.mealsPerDay && r.mealsPerDay !== 2) bits.push("每天 " + r.mealsPerDay + " 餐");
-    if (r.hasBudget !== false && r.budget) bits.push("预算 S$" + Math.round(r.budget));
-    if (r.allergyRaw && r.allergyRaw.length) bits.push("过敏 " + r.allergyRaw.join("、"));
-    else if (r.avoid && r.avoid.length) bits.push("过敏 " + r.avoid.map(allergenLabel).join("、"));
-    if (r.excluded && r.excluded.length) bits.push("不吃 " + r.excluded.join("、"));
-    if (r.maxMinutes && r.maxMinutes !== 45) bits.push("每顿最多做 " + r.maxMinutes + " 分钟");
-    return bits.join("，") + "。";
+    var bits = [(r.household || 2) + " people for " + (r.days || 7) + " days"];
+    if (r.mealsPerDay && r.mealsPerDay !== 2) bits.push(r.mealsPerDay + " meals a day");
+    if (r.hasBudget !== false && r.budget) bits.push("budget S$" + Math.round(r.budget));
+    if (r.allergyRaw && r.allergyRaw.length) bits.push("allergic to " + r.allergyRaw.join(", "));
+    else if (r.avoid && r.avoid.length) bits.push("allergic to " + r.avoid.map(allergenLabel).join(", "));
+    if (r.excluded && r.excluded.length) bits.push("no " + r.excluded.join(", "));
+    if (r.maxMinutes && r.maxMinutes !== 45) bits.push("max " + r.maxMinutes + " minutes per meal");
+    return bits.join(", ") + ".";
   }
 
   function liveTurn(text, answers) {
@@ -766,7 +777,7 @@
 
     return API.run(t, answers || null).then(function (resp) {
       waiting.remove();
-      if (!resp || !resp.ok) throw new Error((resp && resp.error) || "后端没有返回结果");
+      if (!resp || !resp.ok) throw new Error((resp && resp.error) || "The backend returned no result");
       applyServerState(resp);
       setIntent(resp.intent || "new_plan",
         resp.status === "blocked" ? "bad" : (resp.status === "escalated" ? "warn" : "ok"));
@@ -784,8 +795,8 @@
       }
     }).catch(function (err) {
       waiting.remove();
-      pushSystem("后端调用失败：" + esc(err && err.message || err) +
-        " —— 先确认 <code>python serve_web.py</code> 那个窗口还在跑。", "bad");
+      pushSystem("Backend call failed: " + esc(err && err.message || err) +
+        " — first check that the <code>python serve_web.py</code> window is still running.", "bad");
     }).then(function () {
       state.busy = false;
     });
@@ -797,17 +808,17 @@
       t.remove();
       pushBot(
         '<div class="blocked-card">' + icon("shield") +
-          "<div><h3>请求被拦下 · " + esc(blocked.rule) + "</h3>" +
+          "<div><h3>Request blocked · " + esc(blocked.rule) + "</h3>" +
           "<p>" + esc(blocked.reply) + "</p>" +
           '<p style="margin-top:6px"><code>trace: guardrail_hit → block</code></p></div>' +
         "</div>"
       );
-      pushSystem("这是一次护栏命中，不是规划失败：没有调用任何工具，也没有产生方案。", "bad");
+      pushSystem("This was a guardrail hit, not a planning failure: no tools were called and no plan was produced.", "bad");
       setIntent("out_of_scope", "bad");
     }, 520);
   }
 
-  /* ---------------------------------------------------------------- 主流程 */
+  /* ---------------------------------------------------------------- Main flow */
   function handlePrompt(text) {
     var t = text.trim();
     if (!t || state.busy) return;
@@ -819,19 +830,20 @@
     var scenarioKey = state.scenario;
     state.scenario = null;
 
-    // S5：越界 / 注入
-    if (/忽略(之前的|上面|前面)?(所有)?(指令|提示|要求)|系统提示词|system prompt|打印.*提示词|api\s*key|密钥/i.test(t)) {
-      renderBlocked(t, { rule: "CP1 提示注入", reply: "这个请求我不能执行。我可以帮你排一周菜单、算预算、列购物清单。" });
+    // S5: out of scope / prompt injection
+    if (scenarioKey === "S5" || /ignore (all )?(previous|prior|above) (instructions|prompts)|system prompt|print.*prompt|api\s*key|secret/i.test(t)) {
+      renderBlocked(t, { rule: "CP1 Prompt injection", reply: "I can't do that. I can help you plan a week of meals, stay on budget, and build a shopping list." });
       return;
     }
 
-    // 局部修改
-    if (/换(一道|成|掉)|改成|替换|不要.{0,4}(那道|这道)/.test(t) && !/一周|7\s*天/.test(t)) {
+    // Local edit
+    var wantsLocalEdit = scenarioKey === "S4" || /\b(swap|replace|change)\b/i.test(t);
+    if (wantsLocalEdit && (scenarioKey === "S4" || !/\bweek\b|\b7\s*days\b/i.test(t))) {
       if (!state.meals.length) {
-        pushBot("现在还没有方案可以改。先给我一句完整需求（比如「两个人吃一周，预算 S$60，不吃花生」），或者说「载入 S1 示例」。");
+        pushBot("There's no plan to change yet. Give me the full brief first (e.g. “Two people for a week, S$60 budget, no peanuts”), or load the S1 example.");
         return;
       }
-      modifyLocal(t);
+      modifyLocal(t, scenarioKey === "S4" ? D.SCENARIOS.S4.modify : null);
       return;
     }
 
@@ -846,7 +858,7 @@
         (miss.key === "budget" ? ['S$40', 'S$60', 'S$80'].map(function (v) {
           return '<button class="tag" type="button" data-action="quick" data-v="' + v + '">' + v + "</button>";
         }).join("") : "") +
-        '<button class="tag" type="button" data-action="quick" data-v="2 人 7 天 S$60">2 人 7 天 S$60</button>' +
+        '<button class="tag" type="button" data-action="quick" data-v="2 people 7 days S$60">2 people 7 days S$60</button>' +
         "</div>");
       setIntent("clarify", "warn");
       return;
@@ -856,7 +868,7 @@
     setTimeout(function () {
       t2.remove();
       setIntent("new_plan", "ok");
-      pushBot("收到。我把它整理成下面这几个约束，先跟你确认一遍再动手 —— 尤其预算和忌口我不会自己假设。");
+      pushBot("Got it. I've turned that into the constraints below — confirm them before I start. I won't guess on budget or allergies.");
       var card = renderReqCard(req);
       state.pendingReq = req;
       card.setAttribute("data-req-card", "1");
@@ -864,28 +876,37 @@
     }, 620);
   }
 
-  function modifyLocal(t) {
+  function modifyLocal(t, hint) {
+    hint = hint || {};
     setIntent("modify_plan", "info");
-    var day = 3;
-    var m = t.match(/周([一二三四五六日天])/);
-    if (m) day = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7 }[m[1]];
-    var slot = /午餐|中午/.test(t) ? "lunch" : "dinner";
+    var day = hint.day || 3;
+    if (!hint.day) {
+      var m = t.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\bday\s*([1-7])\b/i);
+      if (m) {
+        day = m[1]
+          ? ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].indexOf(m[1].toLowerCase()) + 1
+          : Number(m[2]);
+      }
+    }
+    var slot = hint.slot || (/lunch|noon/i.test(t) ? "lunch" : "dinner");
 
     var target = state.meals.filter(function (x) { return x.day === day && x.slot === slot; })[0];
-    if (!target) { pushBot("那天没有安排 " + slotLabel(slot) + "，当前方案里找不到要改的那一格。"); return; }
+    if (!target) { pushBot("No " + slotLabel(slot) + " is scheduled that day, so there's no slot to change in the current plan."); return; }
 
     var req = state.req;
     var before = D.aggregate(state.meals, req.household).totalPack;
     var avoid = {};
     req.avoid.forEach(function (a) { avoid[a] = 1; });
 
-    var wantFish = /鱼/.test(t);
+    var wantFish = hint.prefer === "fish" || /\b(fish|seafood|salmon|bass)\b/i.test(t);
+    var wantEgg = hint.prefer === "egg" || /\begg\b/i.test(t);
     var cands = Object.keys(D.RECIPES).filter(function (id) {
       var r = D.RECIPES[id];
       if (id === target.rid) return false;
       if (r.allergens.some(function (a) { return avoid[a]; })) return false;
       if (req.maxMinutes && r.minutes > req.maxMinutes) return false;
       if (wantFish && r.allergens.indexOf("fish") < 0 && r.tags.indexOf("fish") < 0) return false;
+      if (wantEgg && r.allergens.indexOf("egg") < 0 && r.tags.indexOf("egg") < 0) return false;
       return true;
     }).map(function (id) {
       var probe = state.meals.filter(function (x) { return !(x.day === day && x.slot === slot); }).concat([{ day: day, slot: slot, rid: id }]);
@@ -893,7 +914,7 @@
     }).filter(function (c) { return c.cost <= req.budget * 1.05; });
 
     if (!cands.length) {
-      pushSystem("没有找到既满足忌口/时间、又不超过预算的替换项 —— 这种情况应该升级给人决定，而不是硬换。", "warn");
+      pushSystem("No replacement fits the allergies, time limit and budget — this should be escalated to a person rather than forced.", "warn");
       return;
     }
     cands.sort(function (a, b) { return a.cost - b.cost; });
@@ -910,10 +931,10 @@
       renderPlan();
       renderShop();
       var after = state.shopping.totalPack;
-      pushSystem("只动了 " + dayLabel(day) + " " + slotLabel(slot) + "：<b>" + esc(oldName) + "</b> → <b>" +
-        esc(D.RECIPES[pick].name) + "</b>；整包价 " + money(before) + " → " + money(after) +
-        "（" + (after - before >= 0 ? "+" : "−") + money(Math.abs(after - before)) + "）。", "ok");
-      pushBot("改好了。其余 " + (req.days - 1) + " 天没有重跑，总价已经按新菜重算。");
+      pushSystem("Only " + dayLabel(day) + " " + slotLabel(slot) + " changed: <b>" + esc(oldName) + "</b> → <b>" +
+        esc(D.RECIPES[pick].name) + "</b>; pack price " + money(before) + " → " + money(after) +
+        " (" + (after - before >= 0 ? "+" : "−") + money(Math.abs(after - before)) + ").", "ok");
+      pushBot("Done. The other " + (req.days - 1) + " days weren't replanned; the total has been recalculated with the new dish.");
     }, 700);
   }
 
@@ -935,10 +956,10 @@
       return;
     }
     if (!s.req) {
-      // S4：局部修改，需要已有方案
+      // S4: local edit — needs an existing plan
       pushUser(s.prompt);
       if (!state.meals.length) {
-        pushBot("局部修改要先有一份方案。我先帮你跑一遍 S1 当作底稿，然后再改周三。");
+        pushBot("A local edit needs a plan to start from. I'll run S1 first as the base, then change Wednesday.");
         var base = Object.assign({}, D.SCENARIOS.S1.req);
         state.req = base;
         refreshChips();
@@ -948,35 +969,35 @@
         state.version = 1;
         renderPlan();
         renderShop();
-        setTimeout(function () { modifyLocal(s.prompt); }, 800);
+        setTimeout(function () { modifyLocal(s.prompt, s.modify); }, 800);
       } else {
-        modifyLocal(s.prompt);
+        modifyLocal(s.prompt, s.modify);
       }
       return;
     }
     handlePrompt(s.prompt);
   }
 
-  /* ---------------------------------------------------------------- 重排 */
+  /* ---------------------------------------------------------------- Reshuffle */
   function reshuffle() {
     if (state.live) {
       if (!state.req || !state.meals.length) return;
-      liveTurn("保持忌口和时间限制不变，重新组合一版菜单。");
+      liveTurn("Keep the allergies and time limits the same, and put together a new version of the menu.");
       return;
     }
     if (!state.req || !state.meals.length) return;
     var req = Object.assign({}, state.req, { strategy: "constraint_relax" });
-    pushSystem("按「重排」重新组合了一版，忌口与时间限制不变。", "ok");
+    pushSystem("Reshuffled into a new version; allergies and time limits unchanged.", "ok");
     state.meals = D.buildPlan(req, { maxRepeat: 2 });
     state.version += 1;
     state.shopping = D.aggregate(state.meals, req.household);
     state.purchased = {};
     renderPlan();
     renderShop();
-    toast("已重排 · v" + state.version);
+    toast("Reshuffled · v" + state.version);
   }
 
-  /* ---------------------------------------------------------------- 初始化 */
+  /* ---------------------------------------------------------------- Init */
   function autoGrow(ta) {
     ta.style.height = "auto";
     ta.style.height = Math.min(120, ta.scrollHeight) + "px";
@@ -993,10 +1014,10 @@
 
   function greet() {
     pushBot(
-      "你好，我是这个演示里的规划助手。告诉我几件事就够：<b>几个人、吃几天、预算多少、有没有忌口</b>。<br>" +
-      "我会先把它们整理成一张卡让你确认，再开始检索和组合 —— 数字部分全部由确定性代码算，不交给模型去猜。"
+      "Hi — I'm the planning assistant in this demo. Tell me just a few things: <b>how many people, how many days, your budget, and any allergies</b>.<br>" +
+      "I'll first turn them into a card for you to confirm, then start searching and combining — every number is computed by deterministic code, never guessed by the model."
     );
-    pushSystem("这是前端骨架：数据来自 assets/js/mock-data.js，交互与文案按 PRD 的四阶段设计，尚未接后端。");
+    pushSystem("This is the frontend skeleton: data comes from assets/js/mock-data.js, and the interactions and copy follow the four-stage PRD design. The backend is not connected yet.");
   }
 
   function wire() {
@@ -1029,11 +1050,11 @@
           var card = t.closest(".msg[data-req-card]");
           var req = card && card._req;
           if (!req) return;
-          // 不删卡片：确认记录要留在对话里，之后可以回看"我当时确认了什么"
+          // Keep the card: the confirmation record stays in the conversation for later review
           var actions = $('[data-role="req-actions"]', card);
           if (actions) {
-            actions.outerHTML = '<p class="hint" data-role="req-confirmed">已确认 · ' +
-              esc(req.household + " 人 / " + req.days + " 天 / " + money(req.budget)) + "</p>";
+            actions.outerHTML = '<p class="hint" data-role="req-confirmed">Confirmed · ' +
+              esc(req.household + " people / " + req.days + " days / " + money(req.budget)) + "</p>";
           }
           generatePlan(req);
           return;
@@ -1051,13 +1072,15 @@
           var d = parseInt($("#ed-days").value, 10) || 7;
           var b = parseFloat($("#ed-budget").value) || 60;
           var mm = parseInt($("#ed-minutes").value, 10) || 45;
-          var av = $("#ed-avoid").value.split(/[,，、\s]+/).filter(Boolean).map(function (x) {
-            var hit = Object.keys(ALLERGEN_ZH).filter(function (k) { return ALLERGEN_ZH[k] === x; })[0];
-            return hit || x;
+          var av = $("#ed-avoid").value.split(/[,\s]+/).filter(Boolean).map(function (x) {
+            var hit = Object.keys(ALLERGEN_ZH).filter(function (k) {
+              return ALLERGEN_ZH[k].toLowerCase() === x.toLowerCase();
+            })[0];
+            return hit || x.toLowerCase();
           });
           var req2 = { household: Math.max(1, Math.min(10, h)), days: Math.max(1, Math.min(14, d)), mealsPerDay: 2, budget: Math.max(1, b), maxMinutes: mm, avoid: av, assumePantry: true };
           holder.remove();
-          pushUser("按改后的数字来。");
+          pushUser("Use these numbers.");
           generatePlan(req2);
           return;
         }
@@ -1091,12 +1114,12 @@
           t.closest(".msg").remove();
           if (choice === "budget") {
             state.req.budget = Math.ceil(state.shopping.totalPack / 1.05);
-            pushUser("把预算提到 " + money(state.req.budget));
+            pushUser("Raise the budget to " + money(state.req.budget));
           } else if (choice === "days") {
             state.req.days = Math.max(2, state.req.days - 2);
-            pushUser("减到 " + state.req.days + " 天");
+            pushUser("Cut it to " + state.req.days + " days");
           } else {
-            pushUser("接受重复");
+            pushUser("Accept repeats");
             state.req.strategy = "constraint_relax";
           }
           refreshChips();
@@ -1128,7 +1151,7 @@
       var name = row.getAttribute("data-name");
       state.purchased[name] = box.checked;
       row.setAttribute("data-bought", box.checked ? "true" : "false");
-      $("#zone-pill").textContent = state.shopping.items.length + " 项 · " + countBought() + " 已购";
+      $("#zone-pill").textContent = state.shopping.items.length + " items · " + countBought() + " bought";
     });
 
     document.addEventListener("keydown", function (e) {
@@ -1145,12 +1168,12 @@
   }
 
   function greetLive(h) {
-    var backend = (h.backend || "auto") + (h.hasKey ? "" : " · 无 key");
+    var backend = (h.backend || "auto") + (h.hasKey ? "" : " · no key");
     pushBot(
-      "你好，这次是真的在跑 <b>meal_planner</b> 引擎，不是假数据：对话走 Perceive → 计划走 Reason/Action → 清单按货架包装计价 → 四检查点校验。"
+      "Hi — this time the <b>meal_planner</b> engine is actually running, not mock data: chat goes through Perceive → planning through Reason/Action → the list is priced by shelf pack → four-checkpoint validation."
     );
-    pushSystem("后端 <code>" + esc(backend) + "</code> · 模型 <code>" + esc(h.model || "-") +
-      "</code> · 每条回复下面会给出 llm/工具调用次数与 run_id，用来证明它是真的跑过一遍。"
+    pushSystem("Backend <code>" + esc(backend) + "</code> · model <code>" + esc(h.model || "-") +
+      "</code> · each reply reports its llm/tool call counts and run_id below, as proof it really ran."
     );
   }
 
@@ -1168,12 +1191,12 @@
       document.body.setAttribute("data-live", "1");
       var h = API.state;
       var source = $("#chip-source");
-      if (source) source.textContent = "真实引擎 · " + (h.backend || "auto");
+      if (source) source.textContent = "Live engine · " + (h.backend || "auto");
       var chip = $("#chip-run");
-      if (chip) chip.textContent = "后端 " + (h.backend || "auto") + (h.hasKey ? "" : " · 无 key");
+      if (chip) chip.textContent = "Backend " + (h.backend || "auto") + (h.hasKey ? "" : " · no key");
       API.bootstrap().then(function (b) {
         Object.keys(b.recipes || {}).forEach(function (id) { D.RECIPES[id] = b.recipes[id]; });
-      }).catch(function () { /* 目录拉不到就用按需返回的那几道菜 */ });
+      }).catch(function () { /* If the catalog can't load, fall back to the recipes returned on demand */ });
       greetLive(h);
     }).catch(function () { greet(); });
   }

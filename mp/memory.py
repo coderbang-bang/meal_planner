@@ -83,10 +83,10 @@ class Memory:
     # ----------------------------------------------------------------- user-facing commands
     def show(self) -> str:
         prefs, rej, refl = self.load_preferences(), self._read(self.rej_path), self._read(self.refl_path)
-        lines = ["**我记得的内容**（只含饮食相关信息，存储在本地）"]
-        lines += [f"- 偏好：{p.get('kind')}={p.get('value')}"
-                  + (f"（{p.get('severity')}）" if p.get("severity") else "") for p in prefs] or ["- 偏好：无"]
-        lines.append(f"- 被拒绝的方案记录：{len(rej)} 条；反思记录：{len(refl)} 条")
+        lines = ["**What I remember** (food-related only, stored on this machine)"]
+        lines += [f"- Preference: {p.get('kind')}={p.get('value')}"
+                  + (f" ({p.get('severity')})" if p.get("severity") else "") for p in prefs] or ["- Preference: none"]
+        lines.append(f"- Rejected plans: {len(rej)}; reflections: {len(refl)}")
         return "\n".join(lines)
 
     def forget(self) -> None:

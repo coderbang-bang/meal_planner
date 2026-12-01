@@ -34,7 +34,7 @@ def main() -> int:
     try:
         # 1) k > 10 violates CP2 -> must be rejected here, before any IPC
         try:
-            runner.call("search_recipes", query="面", k=50)
+            runner.call("search_recipes", query="noodle", k=50)
             print("FAIL: CP2 let k=50 through")
             return 1
         except AgentError as exc:
@@ -42,7 +42,7 @@ def main() -> int:
             print(f"ok  CP2 local: k=50 -> {exc.code} (server not contacted, mcp_calls={runner.mcp_calls})")
 
         # 2) a valid call goes over the wire and increments the counter
-        hits = runner.call("search_recipes", query="面", k=3)
+        hits = runner.call("search_recipes", query="noodle", k=3)
         print(f"ok  remote: {len(hits)} hits, mcp_calls={runner.mcp_calls}")
 
         # 3) bad ingredient_id violates CP2's schema rule -> also local

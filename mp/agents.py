@@ -20,9 +20,9 @@ from .units import convert
 
 PANTRY = {"salt", "sugar", "cooking_oil", "soy_sauce", "dark_soy", "sesame_oil", "pepper", "vinegar"}
 DEFAULTS = {"planning_days": 7, "meals_per_day": 2, "max_cooking_minutes": 45}
-QUESTIONS = {"household_size": "一共几个人吃？（1-10）",
-             "allergy": "有没有过敏或忌口？没有请回答“没有”。",
-             "budget_amount": "这段时间的总预算大概是多少新元？（不设预算请回答“不限”）"}
+QUESTIONS = {"household_size": "How many people are eating? (1-10)",
+             "allergy": 'Any allergies or foods to avoid? Answer "none" if there are none.',
+             "budget_amount": 'What is the total budget for this period in SGD? (answer "no limit" if unbudgeted)'}
 
 
 # ================================================================== 1. requirement agent
@@ -49,7 +49,7 @@ class RequirementAgent:
         # stored, user-confirmed preferences fill gaps (never override what was just said)
         for pref in self.memory.load_preferences():
             if pref["kind"] == "allergy" and not any(a["category"] == pref.get("category") for a in req["allergies"]):
-                req["allergies"].append({"raw": "已保存偏好", "category": pref["category"],
+                req["allergies"].append({"raw": "saved preference", "category": pref["category"],
                                          "severity": pref.get("severity", "severe")})
                 req["allergy_mentioned"] = True
             elif pref["kind"] == "diet" and pref["value"] not in req["dietary_preference"]:
@@ -95,16 +95,17 @@ class RequirementAgent:
                     req["budget_amount"] = b
         if not req.get("household_size"):                # still unknown -> explicit, visible assumption
             req["household_size"] = 2
-            req["assumptions"].append("人数未提供，按 2 人估算")
+            req["assumptions"].append("household size not given - assuming 2 people")
         if not req.get("allergy_mentioned"):
-            req["assumptions"].append("未确认过敏信息，按“无过敏”处理——请务必核对")
+            req["assumptions"].append("allergies not confirmed - treating as none; please double-check")
         return req
 
     def finalise(self, req: dict) -> dict:
         for k, v in DEFAULTS.items():
             if not req.get(k):
                 req[k] = v
-                req["assumptions"].append(f"{ {'planning_days': '天数', 'meals_per_day': '每天餐数', 'max_cooking_minutes': '单餐时间上限(分钟)'}[k]}未提供，默认 {v}")
+                req["assumptions"].append(
+                    f"{ {'planning_days': 'planning days', 'meals_per_day': 'meals per day', 'max_cooking_minutes': 'per-meal time limit (minutes)'}[k]} not given - defaulting to {v}")
         req["planning_days"] = max(1, min(14, int(req["planning_days"])))
         req["meals_per_day"] = max(1, min(3, int(req["meals_per_day"])))
         req["household_size"] = max(1, min(10, int(req["household_size"])))
@@ -115,17 +116,20 @@ class RequirementAgent:
         return req
 
     def card(self, req: dict) -> dict:
-        al = "、".join(f"{a['category']}({'严重' if a['severity'] == 'severe' else '轻度'})" for a in req["allergies"]) or "无"
-        ex = "、".join(self.store.ingredient_name(i) if i in self.store.ingredients else i
-                      for i in req["excluded_ingredients"]) or "无"
-        budget = f"S${req['budget_amount']:.0f}" if req.get("budget_amount") else "不限"
-        md = (f"- 人数：{req['household_size']}　天数：{req['planning_days']}　每天 {req['meals_per_day']} 餐\n"
-              f"- 预算：{budget}\n- 过敏：{al}　忌口：{ex}\n"
-              f"- 饮食：{'素食' if req.get('vegetarian') else '无限制'}　单餐时间上限：{req['max_cooking_minutes']} 分钟\n")
+        al = ", ".join(f"{a['category']} ({'severe' if a['severity'] == 'severe' else 'mild'})"
+                       for a in req["allergies"]) or "none"
+        ex = ", ".join(self.store.ingredient_name(i) if i in self.store.ingredients else i
+                      for i in req["excluded_ingredients"]) or "none"
+        budget = f"S${req['budget_amount']:.0f}" if req.get("budget_amount") else "no limit"
+        md = (f"- People: {req['household_size']}  Days: {req['planning_days']}  Meals/day: {req['meals_per_day']}\n"
+              f"- Budget: {budget}\n- Allergies: {al}  Avoid: {ex}\n"
+              f"- Diet: {'vegetarian' if req.get('vegetarian') else 'no restriction'}  "
+              f"Per-meal limit: {req['max_cooking_minutes']} min\n")
         if req.get("assume_pantry", True):
-            md += "- 基础调料（盐、糖、油、酱油、醋等）：假设家中已有，不计入预算（可改：`常备=否`）\n"
+            md += ("- Pantry staples (salt, sugar, oil, soy sauce, vinegar): assumed at home and not counted in "
+                   "the budget (change with `pantry=no`)\n")
         if req["assumptions"]:
-            md += "- ⚠️ 假设：" + "；".join(req["assumptions"]) + "\n"
+            md += "- Assumptions: " + "; ".join(req["assumptions"]) + "\n"
         return {"markdown": md, "requirements": req}
 
     def apply_edits(self, req: dict, edits: dict) -> dict:
@@ -134,7 +138,7 @@ class RequirementAgent:
                 n = nlu.parse_household(str(v)) if k == "household_size" else None
                 req[k] = n or int(float(str(v).strip()))
             elif k == "budget_amount":
-                req[k] = None if str(v) in ("不限", "none") else float(str(v).replace("S$", ""))
+                req[k] = None if str(v).lower() in ("不限", "none", "no limit", "no-limit") else float(str(v).replace("S$", ""))
             elif k == "allergies":
                 res = nlu.extract_allergies(f"对{v}过敏", self.store, answer_mode=True)
                 req["allergies"] = res["allergies"]
@@ -150,7 +154,8 @@ class RequirementAgent:
 
 # ================================================================== 2. recipe agent
 class RecipeAgent:
-    BASE_QUERIES = ["家常菜 快手 {tags}", "鸡 猪 牛 肉 {tags}", "鱼 虾 海鲜 {tags}", "蛋 豆腐 蔬菜 {tags}", "面 米饭 米粉 汤 {tags}"]
+    BASE_QUERIES = ["home-style quick {tags}", "chicken pork beef meat {tags}", "fish prawn seafood {tags}",
+                    "egg tofu vegetable {tags}", "noodle rice vermicelli soup {tags}"]
 
     def __init__(self, store: DataStore, cfg: Config, llm: LLMClient, tools: ToolRunner, memory, trace):
         self.store, self.cfg, self.llm, self.tools, self.memory, self.trace = store, cfg, llm, tools, memory, trace
@@ -170,9 +175,9 @@ class RecipeAgent:
                    "exclude_ids": list(ctx.blacklist), "excluded_ingredient_ids": list(ctx.excluded_ingredient_ids),
                    "allergen_rules": ctx.allergen_rules, "prefer_quick": True, "prefer_cheap": ctx.prefer_cheap,
                    "max_cost_level": hints.get("max_cost_level")}
-        tag = "素食 vegetarian" if ctx.vegetarian else ""
+        tag = "vegetarian" if ctx.vegetarian else ""
         queries = [q.format(tags=tag) for q in self.BASE_QUERIES] if not hints.get("queries") else \
-            [q + " " + tag for q in hints["queries"]] + [self.BASE_QUERIES[0].format(tags=tag)]
+            [q + " " + tag for q in hints["queries"]]
         pool: dict[str, dict] = {}
         for q in queries:
             try:
@@ -186,7 +191,7 @@ class RecipeAgent:
         need = max(4, len(required_slots(req)) // ctx.max_repeat + 1)
         if len(ranked) < need:
             try:
-                for c in self.tools.call("search_recipes", query="菜", filters={**filters, "max_cost_level": None},
+                for c in self.tools.call("search_recipes", query="dish", filters={**filters, "max_cost_level": None},
                                          k=10):
                     pool.setdefault(c["recipe_id"], c)
                 ranked = sorted(pool.values(), key=lambda c: (-c["score"], c["recipe_id"]))
@@ -271,20 +276,21 @@ class ShoppingAgent:
             row = {"ingredient_id": q["ingredient_id"], "need_qty": q["need_qty"], "unit": q["unit"], "packs": None,
                    "pack_cost": None, "consumption_cost": None, "estimated": False, "note": ""}
             if q["status"] == "PANTRY":
-                row.update(pack_cost=0.0, consumption_cost=0.0, pack_desc="家中常备", note="基础调料，假设家中已有，未计价")
+                row.update(pack_cost=0.0, consumption_cost=0.0, pack_desc="pantry",
+                           note="pantry staple, assumed at home, not priced")
             elif q["status"] == "ok":
                 row.update(packs=q["packs"], pack_cost=q["pack_cost"], consumption_cost=q["consumption_cost"],
                            pack_desc=f"{q['pack_qty']:g}{q['pack_unit']}×{q['packs']}")
                 if q.get("source") == "cache":
-                    row["note"] = "缓存价"
+                    row["note"] = "cached price"
             else:
                 est = self._estimate(q)
                 if est is None:
                     unpriced.append(q["ingredient_id"])
-                    row["note"] = "无法定价，请手动确认"
+                    row["note"] = "no price found - please confirm manually"
                 else:
                     row.update(pack_cost=est[0], consumption_cost=est[0], estimated=True,
-                               note=f"估算价（{q['status']}→品类中位数）")
+                               note=f"estimated ({q['status']} -> category median)")
                     estimated += 1
             total_pack += row["pack_cost"] or 0
             total_cons += row["consumption_cost"] or 0

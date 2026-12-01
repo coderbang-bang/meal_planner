@@ -9,8 +9,8 @@ def test_parse_pack_size():
     assert ff.parse_pack_size("1.5kg") == (1500, "g")
     assert ff.parse_pack_size("2L") == (2000, "ml")
     assert ff.parse_pack_size("6 x 200g") == (1200, "g")
-    assert ff.parse_pack_size("10s") == (10, "个")
-    assert ff.parse_pack_size("12 pcs") == (12, "个")
+    assert ff.parse_pack_size("10s") == (10, "pcs")
+    assert ff.parse_pack_size("12 pcs") == (12, "pcs")
     assert ff.parse_pack_size("per pack") is None and ff.parse_pack_size(None) is None
 
 

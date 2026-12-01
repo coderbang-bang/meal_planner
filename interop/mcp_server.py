@@ -258,7 +258,7 @@ def serve(stdin=None, stdout=None) -> None:
 def _selftest() -> int:
     box = Toolbox()
     try:
-        hits = box.call("search_recipes", {"query": "20 分钟 快手 面", "k": 3})
+        hits = box.call("search_recipes", {"query": "quick noodle 20 minutes", "k": 3})
         print(json.dumps({"tools": len(TOOLS), "search_hits": len(hits),
                           "first": hits[0]["recipe_id"] if hits else None,
                           "recipes": len(box.store.recipes)}, ensure_ascii=False))

@@ -1,15 +1,15 @@
 /* ==========================================================================
-   api.js — 前端与 meal_planner 引擎之间的唯一连接点
+   api.js — the only link between the frontend and the meal_planner engine
    --------------------------------------------------------------------------
-   打开方式决定走哪条路：
-     * 用 `python serve_web.py` 打开 http://127.0.0.1:8765/  -> 真实引擎
-     * 直接双击 index.html（file://）                          -> 本地 mock（离线演示）
-   app.js 只问 MPApi.state.live，不再关心数据从哪来。
+   How you open the page decides which path is used:
+     * `python serve_web.py`, then http://127.0.0.1:8765/  -> real engine
+     * double-click index.html (file://)                  -> local mock (offline demo)
+   app.js only asks MPApi.state.live and no longer cares where the data comes from.
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  // 同源部署时留空；如果前端单独起在别的端口/打开方式，可在这里写死后端地址
+  // Leave empty when the frontend is served from the same origin; set the backend address here if the frontend runs on a different port or protocol
   var BASE = "";
 
   var state = {
@@ -30,7 +30,7 @@
     });
   }
 
-  /* 探活：拿不到就说明没在 serve_web.py 后面跑，静默退回 mock */
+  /* Health check: if it fails, we're not behind serve_web.py, so quietly fall back to the mock */
   function detect() {
     return request("/api/health").then(function (h) {
       if (!h || !h.ok) return false;

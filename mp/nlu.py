@@ -20,9 +20,12 @@ PLAN_VERBS = re.compile(r"(排|规划|安排|计划|帮我.{0,6}(菜|吃)|菜单
 QUERY_PATTERN = re.compile(r"(多少钱|总价|花了多少|共多少|吃什么|有什么菜|有哪些菜|看看菜单|显示|清单|how much|what.{0,12}(eat|menu)|show)", re.I)
 MODIFY_PATTERN = re.compile(r"(换成|换个|换一|改成|替换|换掉|replace|swap|change .{0,20} to)", re.I)
 NO_ALLERGY = re.compile(r"(没有|无|不|没).{0,3}(过敏|忌口|禁忌)|^\s*(没有|没了|无|none|no)\s*[。.!！]?\s*$|no allerg", re.I)
+BARE_NO = re.compile(r"(?:没有|没|无|none|no|nope|nothing|no allergies?|no restrictions?)"
+                    r"\s*[。.!！]?", re.I)
 SEVERITY_WORDS = r"(严重|重度|轻度|轻微|有点|有些|比较|很|非常|特别)"
 MILD_WORDS = ("轻度", "轻微", "有点", "有些", "mild", "忌口", "不爱吃", "不喜欢")
-EXCLUDE_TRIGGERS = r"(?:不吃|不要|不能吃|不想吃|别放|忌口|避免|不爱吃|不喜欢吃?|no|without|avoid)"
+EXCLUDE_TRIGGERS = (r"(?:不吃|不要|不能吃|不想吃|别放|忌口|避免|不爱吃|不喜欢吃?"
+                    r"|(?<![a-z])(?:no|without|avoid)(?![a-z]))")
 VEG_PATTERN = re.compile(r"(素食|吃素|纯素|vegetarian|vegan|不吃肉)", re.I)
 _PUNCT = "，,。;；\n!！?？"
 
@@ -77,6 +80,8 @@ def _segment_after(text: str, trigger: re.Pattern | str, limit: int = 14) -> lis
 
 def extract_allergies(text: str, store: DataStore, answer_mode: bool = False) -> dict:
     """Returns {allergies, excluded_ingredients, mentioned}. Unknown severity defaults to severe (safe side)."""
+    if BARE_NO.fullmatch(text.strip()):
+        return {"allergies": [], "excluded_ingredients": [], "mentioned": True}
     allergies: list[dict] = []
     excluded: list[str] = []
     mentioned = bool(NO_ALLERGY.search(text))
@@ -205,10 +210,13 @@ def parse_target(text: str) -> tuple[int | None, str | None]:
 
 
 def parse_replace_hint(text: str, store: DataStore) -> str | None:
-    m = re.search(r"(?:换成|改成|替换成|replace.{0,20}with|change.{0,20}to|swap.{0,20}(?:for|with))\s*(.+?)(?:[，,。;；!！]|别|不要|并且|但|and don|$)", text, re.I)
+    m = re.search(r"(?:换成|改成|替换成|replace.{0,20}with|change.{0,20}to|swap.{0,20}(?:for|with))\s*(.+?)"
+                  r"(?:[，,。;；!！]|别|不要|并且|但|and don|$)", text, re.I)
     if not m:
         return None
     hint = m.group(1).strip()
+    # English tails ("..., keep it within budget") must not pollute the search hint
+    hint = re.split(r"[,;.]|\band\b|\bbut\b|\bkeep\b|\bmake sure\b|\bwithin\b", hint)[0].strip()
     _, ids = _scan_items(hint, store)
     extra = " ".join(f"{store.ingredients[i]['name_en']} {store.ingredients[i]['name_zh']}" for i in ids[:2])
     return f"{hint} {extra}".strip()

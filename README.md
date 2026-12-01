@@ -1,134 +1,152 @@
 # Smart Meal Planner & Grocery Assistant
 
-CA6123 Agentic AI 小组作业：一个**多智能体**的周菜单规划 + 购物清单助手，覆盖
-**Perceive → Reason → Action → Learn** 四阶段，带三处人在回路（HITL）与四检查点护栏。
+CA6123 Agentic AI group assignment: a **multi-agent** weekly meal planner and grocery-list
+assistant built around the four stages **Perceive → Reason → Action → Learn**, with three
+human-in-the-loop (HITL) checkpoints and four guardrail checkpoints.
 
-核心原则：**LLM 只提议，Python 裁决**——人数、预算、包装数、过敏原结论全部由确定性代码计算与复核，
-LLM 输出的数字不会被直接采信。
+Core principle: **the LLM only proposes, Python decides** — headcount, budget, pack counts and
+allergen verdicts are all computed and re-checked by deterministic code; numbers emitted by the
+LLM are never taken on trust.
 
 ```
-web/  ← 演示前端（静态页，零构建）        serve_web.py ← 桥接服务（唯一新增后端文件）
-  │                                            │
-  └──────────── http://127.0.0.1:8765 ─────────┘
-                                               │
-                          mp/ ← 后端引擎（21 个模块，未改动）
+web/  ← demo front end (static pages, zero build)     serve_web.py ← bridge service (the only new backend file)
+  │                                                         │
+  └─────────────── http://127.0.0.1:8765 ───────────────────┘
+                                                            │
+                                  mp/ ← backend engine (21 modules, untouched)
 ```
 
-## 快速开始
+## Quick start
 
 ```powershell
-# 1) 依赖（Python 3.11+）
-pip install -r requirements.txt            # 可选：google-genai（真实 Gemini）、chromadb、fastapi、uvicorn、pytest
+# 1) Dependencies (Python 3.11+)
+pip install -r requirements.txt            # optional: google-genai (real Gemini), chromadb, fastapi, uvicorn, pytest
 
-# 2)（可选）把 key 放进 .env，取消静默离线
-#    GOOGLE_API_KEY=...    ← 参考 .env.example
+# 2) (Optional) put the key in .env to leave silent offline mode
+#    GOOGLE_API_KEY=...    ← see .env.example
 
-# 3) 起前端 + 后端
+# 3) Start the front end + backend
 python serve_web.py                        # → http://127.0.0.1:8765/
 ```
 
-浏览器打开后顶栏出现绿色 `live` 徽章，就是真的在跑 `mp/` 引擎；没有徽章说明后端没起来，
-页面自动退回内置演示数据（不会白屏）。
+When the page opens, a green `live` badge in the top bar means it is really running the `mp/`
+engine; without the badge the backend is not up and the page falls back to its built-in demo
+data (it never goes blank).
 
-### 只跑后端
+### Backend only
 
 ```powershell
-python -m mp.cli                           # 交互式对话
-python -m mp.cli --input "两个人吃一周，预算 S$60，不吃花生" --backend offline
-python -m pytest -q                        # 39 个用例
-python -m eval.run_eval                    # 20 golden + 10 safety 评测
+python -m mp.cli                           # interactive conversation
+python -m mp.cli --input "Two people for one week, budget S$60, no peanut" --backend offline
+python -m pytest -q                        # 43 test cases
+python -m eval.run_eval                    # 20 golden + 10 safety cases
 ```
 
-### 在 Google Colab 里跑
+The planner accepts both Chinese and English input; the example above is the canonical S1 request.
 
-上传 zip 解压后：`!pip install -q pydantic scikit-learn requests` → 左侧 🔑 Secrets 里加
-`GOOGLE_API_KEY` → 运行 `notebooks/colab_demo.ipynb`（本地 VS Code 里同一份 notebook 也能直接跑，
-它会自动找包根、读 `.env`）。
+### Running in Google Colab
 
-## 目录
+Upload and unzip the archive, then: `!pip install -q pydantic scikit-learn requests` → add
+`GOOGLE_API_KEY` under 🔑 Secrets in the left sidebar → run `notebooks/colab_demo.ipynb` (the same
+notebook also runs directly in local VS Code, where it locates the package root and reads `.env`
+automatically).
 
-| 路径 | 内容 |
+## Layout
+
+| Path | Contents |
 | --- | --- |
-| `mp/` | 后端引擎：`orchestrator`（路由/重规划/HITL/Learn）、`agents`（三个子智能体）、`planner`（确定性裁决）、`tools`（检索/过敏原/换算/价格 + CP2/CP3）、`guardrails`（CP1/CP4）、`llm`（Gemini / 离线适配）、`memory`、`price_service` |
-| `data/` | 79 种食材、65 道菜、78 条价格、过敏原映射（`data/build_data.py` 可重新生成） |
-| `eval/` | 20 条 golden + 10 条安全用例与评测脚本 |
-| `tests/` | 39 个 pytest 用例 |
-| `notebooks/` | `colab_demo.ipynb`：Colab / 本地双模，S1–S5 逐格演示 |
-| `web/` | **演示前端**：`index.html` + `assets/{css,js}` + `design-system/`，细节见 [web/README.md](web/README.md) |
-| `serve_web.py` | **桥接服务**：把 `Session.run` 的结果翻成前端契约，并托管 `web/` |
-| `interop/` | **MCP 互操作层**（bonus）：stdio JSON-RPC server + client + 运行时替换，`mp/` 不改 |
-| `env_boot.py` | 本地读 `.env`（标准库实现，无第三方依赖） |
+| `mp/` | Backend engine: `orchestrator` (routing / replanning / HITL / Learn), `agents` (three sub-agents), `planner` (deterministic arbitration), `tools` (retrieval / allergens / unit conversion / prices + CP2/CP3), `guardrails` (CP1/CP4), `llm` (Gemini / offline adapters), `memory`, `price_service` |
+| `data/` | 79 ingredients, 65 dishes, 78 price entries, allergen mapping (`data/build_data.py` regenerates them) |
+| `eval/` | 20 golden + 10 safety cases and the evaluation runner |
+| `tests/` | 39 pytest cases |
+| `notebooks/` | `colab_demo.ipynb`: Colab / local dual mode, walking through S1–S5 cell by cell |
+| `web/` | **Demo front end**: `index.html` + `assets/{css,js}` + `design-system/`, see [web/README.md](web/README.md) |
+| `serve_web.py` | **Bridge service**: turns `Session.run` results into the front-end contract and serves `web/` |
+| `interop/` | **MCP interop layer** (bonus): stdio JSON-RPC server + client + runtime swap, with `mp/` untouched |
+| `env_boot.py` | Local `.env` loader (standard library only, no third-party dependency) |
 
-## 前端
+## Front end
 
-`web/` 是静态单页：同一份代码既能用内置演示数据（双击 `index.html`），也能连真实引擎
-（`python serve_web.py`）。三个区块对应四阶段的三处可见产出：
+`web/` is a static single page: the same code can run on built-in demo data (double-click
+`index.html`) or against the real engine (`python serve_web.py`). The three panels map to the three
+visible outputs of the four stages:
 
-| 区块 | 对应 | 看到什么 |
+| Panel | Maps to | What you see |
 | --- | --- | --- |
-| 对话 + 需求确认卡 | Perceive / HITL-1 | 一句话需求 → 后端解析出的约束卡（人数/天数/预算/忌口/单餐上限） |
-| 周计划 | Reason 结果 | 7 天 × 午晚餐，菜卡带时长、难度、过敏原；状态条常驻「过敏原 0 泄漏 / 预算 / 约束」 |
-| 购物清单 | Action 结果 | 按超市六区折叠，**整包价 vs 折算价**双口径，超预算弹 HITL-3 三选一 |
+| Conversation + requirement card | Perceive / HITL-1 | One sentence of need → the constraint card parsed by the backend (people / days / budget / avoid list / per-meal cap) |
+| Weekly plan | Reason output | 7 days × lunch and dinner; each dish card carries duration, difficulty and allergens; a status strip always shows "allergen leaks 0 / budget / constraints" |
+| Shopping list | Action output | Folded by the six supermarket zones, with **full-pack price vs. consumed-value price** side by side; going over budget raises HITL-3 with three options |
 
-每条回复底部有一行**实测账单**（后端名、llm 调用次数、工具次数、尝试轮数、status），
-数字来自 `traces/*.jsonl`，可以直接当演示证据。
+Every reply ends with a **measured ledger** line (backend, LLM calls, tool calls, attempts, status).
+The numbers come from `traces/*.jsonl` and can be used directly as demo evidence.
 
-五个场景 chip（S1 标准 / S2 低预算 / S3 严重过敏 / S4 局部修改 / S5 越界请求）在两种模式下都能点。
+Five scenario chips (S1 standard / S2 low budget / S3 severe allergy / S4 partial change /
+S5 out-of-scope request) are clickable in both modes.
 
-## MCP 互操作（bonus 4）
+## MCP interop (bonus 4)
 
-工具层可以整层搬到独立的 MCP 进程里跑，**`mp/` 一行不改**：`interop/patch_runtime.py`
-在运行时把 `ToolRunner` 换成 `McpToolRunner`，编排器、三个子智能体、测试导入的名字都不变。
+The whole tool layer can move into a separate MCP process while **not a single line of `mp/`
+changes**: at runtime `interop/patch_runtime.py` swaps `ToolRunner` for `McpToolRunner`, so the
+orchestrator, the three sub-agents and the names the tests import stay identical.
 
 ```powershell
-python -m interop.demo_mcp --list                    # tools/list：4 个只读工具
-python -m interop.demo_mcp --call search_recipes -q "快手 面" -k 3
-python -m interop.demo_mcp --run-s1                  # S1 整条链路，工具全部走 MCP
-python -m interop.demo_mcp --parity                  # 本地 vs MCP 并排对比
-python -m interop.selftest_guardrails                # 证明 CP2/CP3 没下沉
+python -m interop.demo_mcp --list                    # tools/list: 4 read-only tools
+python -m interop.demo_mcp --call search_recipes -q "quick noodle" -k 3
+python -m interop.demo_mcp --run-s1                  # the full S1 chain, every tool served over MCP
+python -m interop.demo_mcp --parity                  # local vs MCP, side by side
+python -m interop.selftest_guardrails                # proves CP2/CP3 did not move out
 ```
 
-实测（同一条 S1）：本地 `done / 14 餐 / 整包 59.20 / llm 4 / 工具 12`；
-MCP `done / 14 餐 / 整包 59.20 / llm 4 / 工具 12`，`trace` 里 12 条 `tool_call` 事件带 `reason="mcp"`。
-**结果完全一致，只有传输方式变了**——这就是「协议是接缝、不是重写」的证据。
+Measured on the same S1: locally `done / 14 meals / packs 59.20 / llm 4 / tools 12`; over MCP
+`done / 14 meals / packs 59.20 / llm 4 / tools 12`, and all 12 `tool_call` events in the `trace`
+carry `reason="mcp"`. **The outcome is identical; only the transport changed** — that is the
+evidence for "a protocol is a seam, not a rewrite".
 
-设计边界（写进报告和视频）：
+Design boundary (for the report and the video):
 
-| 位置 | 归属 | 理由 |
+| Where | Owner | Why |
 | --- | --- | --- |
-| CP2 工具白名单 / 调用预算 / schema 校验 | 编排进程 | MCP server 被替换也不能绕过策略 |
-| CP3 价格异常 / 过敏覆盖校验 | 编排进程 | 同上 |
-| `save_preference`（写偏好） | 编排进程 | 写操作必须在 HITL 之后（PRD 10.4 最小权限） |
-| 四个只读工具的实际能力 | MCP server | 可被任何 MCP host 复用 |
+| CP2 tool whitelist / call budget / schema validation | Orchestrator process | Replacing the MCP server still cannot bypass the policy |
+| CP3 price anomaly / allergen coverage checks | Orchestrator process | Same reason |
+| `save_preference` (writes a preference) | Orchestrator process | Writes must happen after HITL (PRD 10.4 least privilege) |
+| The actual capability of the four read-only tools | MCP server | Reusable by any MCP host |
 
-`interop/` 文件：`mcp_server.py`（stdio JSON-RPC 2.0，3 个方法）、`mcp_client.py`（子进程 + 读线程超时）、
-`mcp_tools.py`（`ToolRunner` 子类，CP2/CP3 留在本地）、`patch_runtime.py`、`demo_mcp.py`、`selftest_guardrails.py`。
+`interop/` files: `mcp_server.py` (stdio JSON-RPC 2.0, 3 methods), `mcp_client.py` (subprocess +
+reader thread with timeout), `mcp_tools.py` (`ToolRunner` subclass, CP2/CP3 stay local),
+`patch_runtime.py`, `demo_mcp.py`, `selftest_guardrails.py`.
 
-想在前端里看到它：`MP_TOOLS=mcp python serve_web.py`，顶栏 chip 会显示「工具 MCP」，
-页面上的方案、价格、状态条全部来自 MCP 往返结果。
+To see it in the front end: `MP_TOOLS=mcp python serve_web.py` — the top-bar chip then reads
+"tool MCP", and plans, prices and the status strip all come from the MCP round trip.
 
-## 配置
+## Configuration
 
-| 环境变量 | 默认 | 说明 |
+| Environment variable | Default | Description |
 | --- | --- | --- |
-| `GOOGLE_API_KEY` / `GEMINI_API_KEY` | 空 | 没有就用离线规则后端（功能完整、确定可复现） |
-| `LLM_BACKEND` | `auto` | `auto` / `gemini` / `offline`；`auto` 在有 key 时用 Gemini |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | 换模型不改代码 |
-| `RETRIEVAL_BACKEND` | 自动 | `chroma` / `tfidf` / `overlap` |
+| `GOOGLE_API_KEY` / `GEMINI_API_KEY` | empty | Without one, the offline rule backend is used (fully functional, deterministic, reproducible) |
+| `LLM_BACKEND` | `auto` | `auto` / `gemini` / `offline`; `auto` uses Gemini when a key is present |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Change models without touching code |
+| `RETRIEVAL_BACKEND` | automatic | `chroma` / `tfidf` / `overlap` |
 
-`serve_web.py --backend gemini` 会**强制**走 Gemini：缺 key 或缺包时直接报错，而不是静默降级
-（`auto` 模式下缺包是静默退回离线的，调试时容易误判）。
+`serve_web.py --backend gemini` **forces** Gemini: a missing key or package is a hard error instead
+of a silent downgrade (in `auto` mode a missing package silently falls back to offline, which is
+easy to misread while debugging).
 
-## 与 PRD 的差异（请在报告中如实说明）
+## Differences from the PRD (please report these honestly)
 
-- **未使用 LangGraph**：编排用手写状态机（相同的节点 / 重试 / HITL 语义）；`config.use_langgraph` 是死开关。
-- 价格服务默认用标准库 HTTP 服务；装了 fastapi 时可用 `create_fastapi_app`（未实测）。
-- 基础调料（盐糖油酱油醋等）**默认假设家中已有、不计入预算**，在确认卡中显示，可用 `常备=否` 关闭。
-- 价格与菜谱为**自编样本数据**（非真实超市价），输出中均标注“估算”。
-- 已知缺陷：`_modify`（局部换菜）路径不复跑 CP4 校验，因此换菜后总价可能越过预算
-  （前端会如实标红，不静默通过）。
+- **LangGraph is not used**: orchestration is a hand-written state machine (same node / retry / HITL
+  semantics); `config.use_langgraph` is a dead switch.
+- The price service defaults to the standard-library HTTP server; with fastapi installed,
+  `create_fastapi_app` is available (not exercised in tests).
+- Basic seasonings (salt, sugar, oil, soy sauce, vinegar, ...) are **assumed to be in the pantry and
+  excluded from the budget**; they are shown on the confirmation card and can be excluded by
+  declining the pantry assumption.
+- Prices and recipes are **synthetic sample data** (not real supermarket prices); every output
+  labels them as estimates.
+- Known defect: the `_modify` (single-dish swap) path does not re-run the CP4 check, so the total
+  can exceed the budget after a swap (the front end shows it in red rather than silently passing).
 
-## 文档
+## Documentation
 
-仓库外（同目录 `Assignment/`）还有课程交付文档：PRD v2.0（docx/pdf/md）、代码分析报告、
-作业解读与排期。仓库内只保留可运行的代码与前端。
+Outside the repository (in the same `Assignment/` directory) there are the course deliverables:
+PRD v2.0 (docx/pdf/md), the code analysis report, and the assignment breakdown and schedule. The
+repository itself keeps only runnable code and the front end.

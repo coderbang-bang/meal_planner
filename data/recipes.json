@@ -4,7 +4,7 @@
  "items": [
   {
    "id": "r001",
-   "name_zh": "番茄炒蛋",
+   "name_zh": "Tomato Scrambled Eggs",
    "name_en": "Tomato Scrambled Eggs",
    "cuisine": "chinese",
    "servings": 2,
@@ -25,7 +25,7 @@
     {
      "id": "egg",
      "qty": 4.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "spring_onion",
@@ -54,9 +54,9 @@
     }
    ],
    "steps": [
-    "准备食材：番茄、鸡蛋、葱、食用油 等",
-    "按 番茄炒蛋 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: tomato, egg, spring onion and cooking oil",
+    "Cook Tomato Scrambled Eggs the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg"
@@ -69,7 +69,7 @@
   },
   {
    "id": "r002",
-   "name_zh": "蒜蓉炒菜心",
+   "name_zh": "Garlic Choy Sum",
    "name_en": "Garlic Choy Sum",
    "cuisine": "chinese",
    "servings": 2,
@@ -109,9 +109,9 @@
     }
    ],
    "steps": [
-    "准备食材：菜心、大蒜、食用油、酱油 等",
-    "按 蒜蓉炒菜心 的常规做法烹制约 12 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: choy sum, garlic, cooking oil and soy sauce",
+    "Cook Garlic Choy Sum the usual way for ~12 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -126,7 +126,7 @@
   },
   {
    "id": "r003",
-   "name_zh": "麻婆豆腐",
+   "name_zh": "Mapo Tofu",
    "name_en": "Mapo Tofu",
    "cuisine": "chinese",
    "servings": 2,
@@ -180,9 +180,9 @@
     }
    ],
    "steps": [
-    "准备食材：豆腐、猪肉末、辣椒酱、大蒜 等",
-    "按 麻婆豆腐 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: tofu, minced pork, chilli sauce and garlic",
+    "Cook Mapo Tofu the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -197,7 +197,7 @@
   },
   {
    "id": "r004",
-   "name_zh": "海南鸡饭",
+   "name_zh": "Hainanese Chicken Rice",
    "name_en": "Hainanese Chicken Rice",
    "cuisine": "singapore",
    "servings": 2,
@@ -246,7 +246,7 @@
     {
      "id": "chicken_stock",
      "qty": 1.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "chilli_sauce",
@@ -255,9 +255,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、白米、姜、大蒜 等",
-    "按 海南鸡饭 的常规做法烹制约 45 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, rice, ginger and garlic",
+    "Cook Hainanese Chicken Rice the usual way for ~45 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "sesame",
@@ -274,7 +274,7 @@
   },
   {
    "id": "r005",
-   "name_zh": "鸡蛋炒饭",
+   "name_zh": "Egg Fried Rice",
    "name_en": "Egg Fried Rice",
    "cuisine": "chinese",
    "servings": 2,
@@ -295,7 +295,7 @@
     {
      "id": "egg",
      "qty": 3.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "spring_onion",
@@ -319,9 +319,9 @@
     }
    ],
    "steps": [
-    "准备食材：白米、鸡蛋、葱、食用油 等",
-    "按 鸡蛋炒饭 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice, egg, spring onion and cooking oil",
+    "Cook Egg Fried Rice the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -338,7 +338,7 @@
   },
   {
    "id": "r006",
-   "name_zh": "叻沙",
+   "name_zh": "Laksa",
    "name_en": "Laksa",
    "cuisine": "singapore",
    "servings": 2,
@@ -381,9 +381,9 @@
     }
    ],
    "steps": [
-    "准备食材：米粉、叻沙酱、椰浆、虾 等",
-    "按 叻沙 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice vermicelli, laksa paste, coconut milk and prawn",
+    "Cook Laksa the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -398,7 +398,7 @@
   },
   {
    "id": "r007",
-   "name_zh": "咖喱鸡",
+   "name_zh": "Chicken Curry",
    "name_en": "Chicken Curry",
    "cuisine": "singapore",
    "servings": 2,
@@ -442,9 +442,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、土豆、洋葱、咖喱酱 等",
-    "按 咖喱鸡 的常规做法烹制约 40 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, potato, onion and curry paste",
+    "Cook Chicken Curry the usual way for ~40 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "tree_nut"
@@ -457,7 +457,7 @@
   },
   {
    "id": "r008",
-   "name_zh": "沙爹鸡盖饭",
+   "name_zh": "Chicken Satay Rice",
    "name_en": "Chicken Satay Rice",
    "cuisine": "singapore",
    "servings": 2,
@@ -500,9 +500,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、沙爹酱、黄瓜、洋葱 等",
-    "按 沙爹鸡盖饭 的常规做法烹制约 35 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, satay sauce, cucumber and onion",
+    "Cook Chicken Satay Rice the usual way for ~35 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "peanut"
@@ -515,7 +515,7 @@
   },
   {
    "id": "r009",
-   "name_zh": "福建炒虾面",
+   "name_zh": "Hokkien Mee",
    "name_en": "Hokkien Mee",
    "cuisine": "singapore",
    "servings": 2,
@@ -544,7 +544,7 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "cabbage",
@@ -568,9 +568,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋面、虾、鱿鱼、鸡蛋 等",
-    "按 福建炒虾面 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg noodles, prawn, squid and egg",
+    "Cook Hokkien Mee the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -589,7 +589,7 @@
   },
   {
    "id": "r010",
-   "name_zh": "炒米粉",
+   "name_zh": "Fried Bee Hoon",
    "name_en": "Fried Bee Hoon",
    "cuisine": "singapore",
    "servings": 2,
@@ -608,7 +608,7 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "cabbage",
@@ -637,9 +637,9 @@
     }
    ],
    "steps": [
-    "准备食材：米粉、鸡蛋、包菜、胡萝卜 等",
-    "按 炒米粉 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice vermicelli, egg, cabbage and carrot",
+    "Cook Fried Bee Hoon the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -658,7 +658,7 @@
   },
   {
    "id": "r011",
-   "name_zh": "炒粿条",
+   "name_zh": "Char Kway Teow",
    "name_en": "Char Kway Teow",
    "cuisine": "singapore",
    "servings": 2,
@@ -677,7 +677,7 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "bean_sprout",
@@ -716,9 +716,9 @@
     }
    ],
    "steps": [
-    "准备食材：河粉、鸡蛋、豆芽、鱼饼 等",
-    "按 炒粿条 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: flat rice noodles, egg, bean sprouts and fish cake",
+    "Cook Char Kway Teow the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -737,7 +737,7 @@
   },
   {
    "id": "r012",
-   "name_zh": "肉骨茶",
+   "name_zh": "Bak Kut Teh",
    "name_en": "Bak Kut Teh",
    "cuisine": "singapore",
    "servings": 2,
@@ -781,9 +781,9 @@
     }
    ],
    "steps": [
-    "准备食材：五花肉、大蒜、胡椒粉、酱油 等",
-    "按 肉骨茶 的常规做法烹制约 45 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: pork belly, garlic, pepper and soy sauce",
+    "Cook Bak Kut Teh the usual way for ~45 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -798,7 +798,7 @@
   },
   {
    "id": "r013",
-   "name_zh": "咖喱蔬菜",
+   "name_zh": "Vegetable Curry",
    "name_en": "Vegetable Curry",
    "cuisine": "indian",
    "servings": 2,
@@ -848,9 +848,9 @@
     }
    ],
    "steps": [
-    "准备食材：土豆、胡萝卜、南瓜、咖喱酱 等",
-    "按 咖喱蔬菜 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: potato, carrot, pumpkin and curry paste",
+    "Cook Vegetable Curry the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "tree_nut"
@@ -863,7 +863,7 @@
   },
   {
    "id": "r014",
-   "name_zh": "扁豆汤",
+   "name_zh": "Dal Soup",
    "name_en": "Dal Soup",
    "cuisine": "indian",
    "servings": 2,
@@ -912,9 +912,9 @@
     }
    ],
    "steps": [
-    "准备食材：扁豆、番茄、洋葱、大蒜 等",
-    "按 扁豆汤 的常规做法烹制约 35 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: lentils, tomato, onion and garlic",
+    "Cook Dal Soup the usual way for ~35 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [],
    "allergen_levels": {},
@@ -923,7 +923,7 @@
   },
   {
    "id": "r015",
-   "name_zh": "鹰嘴豆咖喱",
+   "name_zh": "Chickpea Curry",
    "name_en": "Chickpea Curry",
    "cuisine": "indian",
    "servings": 2,
@@ -968,9 +968,9 @@
     }
    ],
    "steps": [
-    "准备食材：鹰嘴豆、番茄、洋葱、咖喱粉 等",
-    "按 鹰嘴豆咖喱 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chickpeas, tomato, onion and curry powder",
+    "Cook Chickpea Curry the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [],
    "allergen_levels": {},
@@ -979,7 +979,7 @@
   },
   {
    "id": "r016",
-   "name_zh": "蒜蓉空心菜",
+   "name_zh": "Garlic Kangkong",
    "name_en": "Garlic Kangkong",
    "cuisine": "chinese",
    "servings": 2,
@@ -1024,9 +1024,9 @@
     }
    ],
    "steps": [
-    "准备食材：空心菜、大蒜、辣椒、食用油 等",
-    "按 蒜蓉空心菜 的常规做法烹制约 10 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: kangkong, garlic, chilli and cooking oil",
+    "Cook Garlic Kangkong the usual way for ~10 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -1041,7 +1041,7 @@
   },
   {
    "id": "r017",
-   "name_zh": "参峇茄子",
+   "name_zh": "Sambal Eggplant",
    "name_en": "Sambal Eggplant",
    "cuisine": "malay",
    "servings": 2,
@@ -1094,9 +1094,9 @@
     }
    ],
    "steps": [
-    "准备食材：茄子、虾酱、辣椒、洋葱 等",
-    "按 参峇茄子 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: eggplant, shrimp paste, chilli and onion",
+    "Cook Sambal Eggplant the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean"
@@ -1109,7 +1109,7 @@
   },
   {
    "id": "r018",
-   "name_zh": "椰浆饭配煎蛋",
+   "name_zh": "Nasi Lemak with Egg",
    "name_en": "Nasi Lemak with Egg",
    "cuisine": "malay",
    "servings": 2,
@@ -1133,7 +1133,7 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "anchovy",
@@ -1157,9 +1157,9 @@
     }
    ],
    "steps": [
-    "准备食材：白米、椰浆、鸡蛋、江鱼仔 等",
-    "按 椰浆饭配煎蛋 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice, coconut milk, egg and ikan bilis",
+    "Cook Nasi Lemak with Egg the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -1176,7 +1176,7 @@
   },
   {
    "id": "r019",
-   "name_zh": "鸡蛋面汤",
+   "name_zh": "Egg Noodle Soup",
    "name_en": "Egg Noodle Soup",
    "cuisine": "chinese",
    "servings": 2,
@@ -1201,12 +1201,12 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "chicken_stock",
      "qty": 1.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "spring_onion",
@@ -1225,9 +1225,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋面、小白菜、鸡蛋、鸡汤块 等",
-    "按 鸡蛋面汤 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg noodles, bok choy, egg and chicken stock cube",
+    "Cook Egg Noodle Soup the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -1246,7 +1246,7 @@
   },
   {
    "id": "r020",
-   "name_zh": "鱼片粥",
+   "name_zh": "Fish Slice Porridge",
    "name_en": "Fish Slice Porridge",
    "cuisine": "chinese",
    "servings": 2,
@@ -1294,9 +1294,9 @@
     }
    ],
    "steps": [
-    "准备食材：白米、鱼片、姜、葱 等",
-    "按 鱼片粥 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice, fish fillet, ginger and spring onion",
+    "Cook Fish Slice Porridge the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "fish",
@@ -1311,7 +1311,7 @@
   },
   {
    "id": "r021",
-   "name_zh": "清蒸鱼配饭",
+   "name_zh": "Steamed Fish with Rice",
    "name_en": "Steamed Fish with Rice",
    "cuisine": "chinese",
    "servings": 2,
@@ -1360,9 +1360,9 @@
     }
    ],
    "steps": [
-    "准备食材：鱼片、姜、葱、酱油 等",
-    "按 清蒸鱼配饭 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: fish fillet, ginger, spring onion and soy sauce",
+    "Cook Steamed Fish with Rice the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "fish",
@@ -1379,7 +1379,7 @@
   },
   {
    "id": "r022",
-   "name_zh": "姜葱鸡",
+   "name_zh": "Ginger Scallion Chicken",
    "name_en": "Ginger Scallion Chicken",
    "cuisine": "chinese",
    "servings": 2,
@@ -1427,9 +1427,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、姜、葱、酱油 等",
-    "按 姜葱鸡 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, ginger, spring onion and soy sauce",
+    "Cook Ginger Scallion Chicken the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -1444,7 +1444,7 @@
   },
   {
    "id": "r023",
-   "name_zh": "宫保鸡丁",
+   "name_zh": "Kung Pao Chicken",
    "name_en": "Kung Pao Chicken",
    "cuisine": "chinese",
    "servings": 2,
@@ -1502,9 +1502,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡胸肉、花生、辣椒、黄瓜 等",
-    "按 宫保鸡丁 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken breast, peanut, chilli and cucumber",
+    "Cook Kung Pao Chicken the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "peanut",
@@ -1521,7 +1521,7 @@
   },
   {
    "id": "r024",
-   "name_zh": "西兰花炒鸡胸",
+   "name_zh": "Broccoli Chicken Stir-fry",
    "name_en": "Broccoli Chicken Stir-fry",
    "cuisine": "chinese",
    "servings": 2,
@@ -1565,9 +1565,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡胸肉、西兰花、大蒜、蚝油 等",
-    "按 西兰花炒鸡胸 的常规做法烹制约 18 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken breast, broccoli, garlic and oyster sauce",
+    "Cook Broccoli Chicken Stir-fry the usual way for ~18 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "wheat"
@@ -1580,7 +1580,7 @@
   },
   {
    "id": "r025",
-   "name_zh": "黑椒牛肉",
+   "name_zh": "Black Pepper Beef",
    "name_en": "Black Pepper Beef",
    "cuisine": "chinese",
    "servings": 2,
@@ -1629,9 +1629,9 @@
     }
    ],
    "steps": [
-    "准备食材：牛肉片、洋葱、胡椒粉、酱油 等",
-    "按 黑椒牛肉 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: beef slices, onion, pepper and soy sauce",
+    "Cook Black Pepper Beef the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -1646,7 +1646,7 @@
   },
   {
    "id": "r026",
-   "name_zh": "肉末茄子",
+   "name_zh": "Minced Pork Eggplant",
    "name_en": "Minced Pork Eggplant",
    "cuisine": "chinese",
    "servings": 2,
@@ -1694,9 +1694,9 @@
     }
    ],
    "steps": [
-    "准备食材：茄子、猪肉末、大蒜、酱油 等",
-    "按 肉末茄子 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: eggplant, minced pork, garlic and soy sauce",
+    "Cook Minced Pork Eggplant the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -1711,7 +1711,7 @@
   },
   {
    "id": "r027",
-   "name_zh": "葱油拌面",
+   "name_zh": "Scallion Oil Noodles",
    "name_en": "Scallion Oil Noodles",
    "cuisine": "chinese",
    "servings": 2,
@@ -1755,9 +1755,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋面、葱、酱油、老抽 等",
-    "按 葱油拌面 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg noodles, spring onion, soy sauce and dark soy sauce",
+    "Cook Scallion Oil Noodles the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -1774,7 +1774,7 @@
   },
   {
    "id": "r028",
-   "name_zh": "番茄鸡蛋面",
+   "name_zh": "Tomato Egg Noodles",
    "name_en": "Tomato Egg Noodles",
    "cuisine": "chinese",
    "servings": 2,
@@ -1800,7 +1800,7 @@
     {
      "id": "egg",
      "qty": 3.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "spring_onion",
@@ -1819,9 +1819,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋面、番茄、鸡蛋、葱 等",
-    "按 番茄鸡蛋面 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg noodles, tomato, egg and spring onion",
+    "Cook Tomato Egg Noodles the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -1836,7 +1836,7 @@
   },
   {
    "id": "r029",
-   "name_zh": "香煎三文鱼配饭",
+   "name_zh": "Pan-seared Salmon",
    "name_en": "Pan-seared Salmon",
    "cuisine": "western",
    "servings": 2,
@@ -1861,7 +1861,7 @@
     {
      "id": "lemon",
      "qty": 1.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "butter",
@@ -1885,9 +1885,9 @@
     }
    ],
    "steps": [
-    "准备食材：三文鱼、西兰花、柠檬、黄油 等",
-    "按 香煎三文鱼配饭 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: salmon, broccoli, lemon and butter",
+    "Cook Pan-seared Salmon the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "fish",
@@ -1902,7 +1902,7 @@
   },
   {
    "id": "r030",
-   "name_zh": "肉酱意面",
+   "name_zh": "Spaghetti Bolognese",
    "name_en": "Spaghetti Bolognese",
    "cuisine": "western",
    "servings": 2,
@@ -1950,9 +1950,9 @@
     }
    ],
    "steps": [
-    "准备食材：意面、牛肉末、番茄、洋葱 等",
-    "按 肉酱意面 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: spaghetti, minced beef, tomato and onion",
+    "Cook Spaghetti Bolognese the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "wheat"
@@ -1965,7 +1965,7 @@
   },
   {
    "id": "r031",
-   "name_zh": "奶油蘑菇意面",
+   "name_zh": "Creamy Mushroom Pasta",
    "name_en": "Creamy Mushroom Pasta",
    "cuisine": "western",
    "servings": 2,
@@ -2010,9 +2010,9 @@
     }
    ],
    "steps": [
-    "准备食材：意面、蘑菇、牛奶、黄油 等",
-    "按 奶油蘑菇意面 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: spaghetti, mushroom, milk and butter",
+    "Cook Creamy Mushroom Pasta the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "milk",
@@ -2027,7 +2027,7 @@
   },
   {
    "id": "r032",
-   "name_zh": "芝士鸡蛋三明治",
+   "name_zh": "Egg Cheese Sandwich",
    "name_en": "Egg Cheese Sandwich",
    "cuisine": "western",
    "servings": 2,
@@ -2047,7 +2047,7 @@
     {
      "id": "egg",
      "qty": 3.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "cheese",
@@ -2071,9 +2071,9 @@
     }
    ],
    "steps": [
-    "准备食材：面包、鸡蛋、芝士、黄油 等",
-    "按 芝士鸡蛋三明治 的常规做法烹制约 10 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: bread, egg, cheese and butter",
+    "Cook Egg Cheese Sandwich the usual way for ~10 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -2090,7 +2090,7 @@
   },
   {
    "id": "r033",
-   "name_zh": "蔬菜蛋饼",
+   "name_zh": "Veggie Omelette",
    "name_en": "Veggie Omelette",
    "cuisine": "western",
    "servings": 2,
@@ -2106,7 +2106,7 @@
     {
      "id": "egg",
      "qty": 5.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "onion",
@@ -2140,9 +2140,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋、洋葱、番茄、菠菜 等",
-    "按 蔬菜蛋饼 的常规做法烹制约 12 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg, onion, tomato and spinach",
+    "Cook Veggie Omelette the usual way for ~12 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -2159,7 +2159,7 @@
   },
   {
    "id": "r034",
-   "name_zh": "煎蛋盖饭",
+   "name_zh": "Fried Egg Rice Bowl",
    "name_en": "Fried Egg Rice Bowl",
    "cuisine": "chinese",
    "servings": 2,
@@ -2180,7 +2180,7 @@
     {
      "id": "egg",
      "qty": 4.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "soy_sauce",
@@ -2204,9 +2204,9 @@
     }
    ],
    "steps": [
-    "准备食材：白米、鸡蛋、酱油、葱 等",
-    "按 煎蛋盖饭 的常规做法烹制约 10 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice, egg, soy sauce and spring onion",
+    "Cook Fried Egg Rice Bowl the usual way for ~10 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -2223,7 +2223,7 @@
   },
   {
    "id": "r035",
-   "name_zh": "豆腐蔬菜汤",
+   "name_zh": "Tofu Vegetable Soup",
    "name_en": "Tofu Vegetable Soup",
    "cuisine": "chinese",
    "servings": 2,
@@ -2274,9 +2274,9 @@
     }
    ],
    "steps": [
-    "准备食材：豆腐、白菜、蘑菇、姜 等",
-    "按 豆腐蔬菜汤 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: tofu, napa cabbage, mushroom and ginger",
+    "Cook Tofu Vegetable Soup the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "sesame",
@@ -2293,7 +2293,7 @@
   },
   {
    "id": "r036",
-   "name_zh": "酱烧豆腐",
+   "name_zh": "Braised Tofu",
    "name_en": "Braised Tofu",
    "cuisine": "chinese",
    "servings": 2,
@@ -2349,9 +2349,9 @@
     }
    ],
    "steps": [
-    "准备食材：豆腐、酱油、老抽、大蒜 等",
-    "按 酱烧豆腐 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: tofu, soy sauce, dark soy sauce and garlic",
+    "Cook Braised Tofu the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -2366,7 +2366,7 @@
   },
   {
    "id": "r037",
-   "name_zh": "豆干炒芥兰",
+   "name_zh": "Kailan with Firm Tofu",
    "name_en": "Kailan with Firm Tofu",
    "cuisine": "chinese",
    "servings": 2,
@@ -2411,9 +2411,9 @@
     }
    ],
    "steps": [
-    "准备食材：芥兰、豆干、大蒜、酱油 等",
-    "按 豆干炒芥兰 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: kai lan, firm tofu, garlic and soy sauce",
+    "Cook Kailan with Firm Tofu the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -2428,7 +2428,7 @@
   },
   {
    "id": "r038",
-   "name_zh": "南瓜浓汤",
+   "name_zh": "Pumpkin Soup",
    "name_en": "Pumpkin Soup",
    "cuisine": "western",
    "servings": 2,
@@ -2472,9 +2472,9 @@
     }
    ],
    "steps": [
-    "准备食材：南瓜、洋葱、牛奶、黄油 等",
-    "按 南瓜浓汤 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: pumpkin, onion, milk and butter",
+    "Cook Pumpkin Soup the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "milk",
@@ -2489,7 +2489,7 @@
   },
   {
    "id": "r039",
-   "name_zh": "土豆炖鸡",
+   "name_zh": "Braised Chicken Potato",
    "name_en": "Braised Chicken Potato",
    "cuisine": "chinese",
    "servings": 2,
@@ -2542,9 +2542,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、土豆、胡萝卜、酱油 等",
-    "按 土豆炖鸡 的常规做法烹制约 40 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, potato, carrot and soy sauce",
+    "Cook Braised Chicken Potato the usual way for ~40 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -2559,7 +2559,7 @@
   },
   {
    "id": "r040",
-   "name_zh": "红烧肉",
+   "name_zh": "Braised Pork Belly",
    "name_en": "Braised Pork Belly",
    "cuisine": "chinese",
    "servings": 2,
@@ -2602,9 +2602,9 @@
     }
    ],
    "steps": [
-    "准备食材：五花肉、酱油、老抽、糖 等",
-    "按 红烧肉 的常规做法烹制约 60 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: pork belly, soy sauce, dark soy sauce and sugar",
+    "Cook Braised Pork Belly the usual way for ~60 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -2619,7 +2619,7 @@
   },
   {
    "id": "r041",
-   "name_zh": "白灼虾配饭",
+   "name_zh": "Poached Prawns",
    "name_en": "Poached Prawns",
    "cuisine": "chinese",
    "servings": 2,
@@ -2658,9 +2658,9 @@
     }
    ],
    "steps": [
-    "准备食材：虾、姜、酱油、菜心 等",
-    "按 白灼虾配饭 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: prawn, ginger, soy sauce and choy sum",
+    "Cook Poached Prawns the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -2677,7 +2677,7 @@
   },
   {
    "id": "r042",
-   "name_zh": "蒜蓉虾",
+   "name_zh": "Garlic Prawns",
    "name_en": "Garlic Prawns",
    "cuisine": "chinese",
    "servings": 2,
@@ -2721,9 +2721,9 @@
     }
    ],
    "steps": [
-    "准备食材：虾、大蒜、黄油、辣椒 等",
-    "按 蒜蓉虾 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: prawn, garlic, butter and chilli",
+    "Cook Garlic Prawns the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -2738,7 +2738,7 @@
   },
   {
    "id": "r043",
-   "name_zh": "咖喱鱼片",
+   "name_zh": "Fish Curry",
    "name_en": "Fish Curry",
    "cuisine": "singapore",
    "servings": 2,
@@ -2782,9 +2782,9 @@
     }
    ],
    "steps": [
-    "准备食材：鱼片、咖喱酱、椰浆、秋葵 等",
-    "按 咖喱鱼片 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: fish fillet, curry paste, coconut milk and okra",
+    "Cook Fish Curry the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "fish",
@@ -2799,7 +2799,7 @@
   },
   {
    "id": "r044",
-   "name_zh": "酸辣鱿鱼",
+   "name_zh": "Spicy Squid",
    "name_en": "Spicy Squid",
    "cuisine": "chinese",
    "servings": 2,
@@ -2853,9 +2853,9 @@
     }
    ],
    "steps": [
-    "准备食材：鱿鱼、辣椒、大蒜、洋葱 等",
-    "按 酸辣鱿鱼 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: squid, chilli, garlic and onion",
+    "Cook Spicy Squid the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -2870,7 +2870,7 @@
   },
   {
    "id": "r045",
-   "name_zh": "江鱼仔炒饭",
+   "name_zh": "Ikan Bilis Fried Rice",
    "name_en": "Ikan Bilis Fried Rice",
    "cuisine": "malay",
    "servings": 2,
@@ -2895,7 +2895,7 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "long_bean",
@@ -2919,9 +2919,9 @@
     }
    ],
    "steps": [
-    "准备食材：白米、江鱼仔、鸡蛋、长豆 等",
-    "按 江鱼仔炒饭 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice, ikan bilis, egg and long bean",
+    "Cook Ikan Bilis Fried Rice the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -2940,7 +2940,7 @@
   },
   {
    "id": "r046",
-   "name_zh": "虾米炒包菜",
+   "name_zh": "Dried Shrimp Cabbage",
    "name_en": "Dried Shrimp Cabbage",
    "cuisine": "chinese",
    "servings": 2,
@@ -2984,9 +2984,9 @@
     }
    ],
    "steps": [
-    "准备食材：包菜、虾米、大蒜、食用油 等",
-    "按 虾米炒包菜 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: cabbage, dried shrimp, garlic and cooking oil",
+    "Cook Dried Shrimp Cabbage the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -3003,7 +3003,7 @@
   },
   {
    "id": "r047",
-   "name_zh": "鱼露鸡翅",
+   "name_zh": "Fish Sauce Chicken Wings",
    "name_en": "Fish Sauce Chicken Wings",
    "cuisine": "thai",
    "servings": 2,
@@ -3041,9 +3041,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡翅、鱼露、糖、大蒜 等",
-    "按 鱼露鸡翅 的常规做法烹制约 40 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken wings, fish sauce, sugar and garlic",
+    "Cook Fish Sauce Chicken Wings the usual way for ~40 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -3058,7 +3058,7 @@
   },
   {
    "id": "r048",
-   "name_zh": "泰式炒河粉",
+   "name_zh": "Pad Thai Style Noodles",
    "name_en": "Pad Thai Style Noodles",
    "cuisine": "thai",
    "servings": 2,
@@ -3076,7 +3076,7 @@
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "tau_kwa",
@@ -3111,13 +3111,13 @@
     {
      "id": "lemon",
      "qty": 1.0,
-     "unit": "个"
+     "unit": "pcs"
     }
    ],
    "steps": [
-    "准备食材：河粉、鸡蛋、豆干、豆芽 等",
-    "按 泰式炒河粉 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: flat rice noodles, egg, firm tofu and bean sprouts",
+    "Cook Pad Thai Style Noodles the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -3138,7 +3138,7 @@
   },
   {
    "id": "r049",
-   "name_zh": "柠檬鸡胸沙拉",
+   "name_zh": "Lemon Chicken Salad",
    "name_en": "Lemon Chicken Salad",
    "cuisine": "western",
    "servings": 2,
@@ -3167,7 +3167,7 @@
     {
      "id": "lemon",
      "qty": 1.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "cooking_oil",
@@ -3186,9 +3186,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡胸肉、黄瓜、番茄、柠檬 等",
-    "按 柠檬鸡胸沙拉 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken breast, cucumber, tomato and lemon",
+    "Cook Lemon Chicken Salad the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "milk",
@@ -3203,7 +3203,7 @@
   },
   {
    "id": "r050",
-   "name_zh": "杂菜炒面",
+   "name_zh": "Vegetable Mee",
    "name_en": "Vegetable Mee",
    "cuisine": "chinese",
    "servings": 2,
@@ -3253,9 +3253,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋面、包菜、胡萝卜、豆芽 等",
-    "按 杂菜炒面 的常规做法烹制约 18 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg noodles, cabbage, carrot and bean sprouts",
+    "Cook Vegetable Mee the usual way for ~18 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3272,7 +3272,7 @@
   },
   {
    "id": "r051",
-   "name_zh": "鱼饼米粉汤",
+   "name_zh": "Fishcake Bee Hoon Soup",
    "name_en": "Fishcake Bee Hoon Soup",
    "cuisine": "singapore",
    "servings": 2,
@@ -3302,7 +3302,7 @@
     {
      "id": "chicken_stock",
      "qty": 1.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "ginger",
@@ -3316,9 +3316,9 @@
     }
    ],
    "steps": [
-    "准备食材：米粉、鱼饼、菜心、鸡汤块 等",
-    "按 鱼饼米粉汤 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice vermicelli, fish cake, choy sum and chicken stock cube",
+    "Cook Fishcake Bee Hoon Soup the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "fish",
@@ -3333,7 +3333,7 @@
   },
   {
    "id": "r052",
-   "name_zh": "肉末蒸蛋",
+   "name_zh": "Steamed Egg with Pork",
    "name_en": "Steamed Egg with Pork",
    "cuisine": "chinese",
    "servings": 2,
@@ -3349,7 +3349,7 @@
     {
      "id": "egg",
      "qty": 4.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "minced_pork",
@@ -3378,9 +3378,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋、猪肉末、酱油、葱 等",
-    "按 肉末蒸蛋 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg, minced pork, soy sauce and spring onion",
+    "Cook Steamed Egg with Pork the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3399,7 +3399,7 @@
   },
   {
    "id": "r053",
-   "name_zh": "菠菜炒蛋",
+   "name_zh": "Spinach Egg Stir-fry",
    "name_en": "Spinach Egg Stir-fry",
    "cuisine": "chinese",
    "servings": 2,
@@ -3421,7 +3421,7 @@
     {
      "id": "egg",
      "qty": 3.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "garlic",
@@ -3445,9 +3445,9 @@
     }
    ],
    "steps": [
-    "准备食材：菠菜、鸡蛋、大蒜、食用油 等",
-    "按 菠菜炒蛋 的常规做法烹制约 10 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: spinach, egg, garlic and cooking oil",
+    "Cook Spinach Egg Stir-fry the usual way for ~10 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg"
@@ -3460,7 +3460,7 @@
   },
   {
    "id": "r054",
-   "name_zh": "玉米蛋汤",
+   "name_zh": "Corn Egg Soup",
    "name_en": "Corn Egg Soup",
    "cuisine": "chinese",
    "servings": 2,
@@ -3476,12 +3476,12 @@
     {
      "id": "corn",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "egg",
      "qty": 2.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "spring_onion",
@@ -3505,9 +3505,9 @@
     }
    ],
    "steps": [
-    "准备食材：玉米、鸡蛋、葱、麻油 等",
-    "按 玉米蛋汤 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: corn, egg, spring onion and sesame oil",
+    "Cook Corn Egg Soup the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3522,7 +3522,7 @@
   },
   {
    "id": "r055",
-   "name_zh": "香菇滑鸡粥",
+   "name_zh": "Chicken Mushroom Porridge",
    "name_en": "Chicken Mushroom Porridge",
    "cuisine": "chinese",
    "servings": 2,
@@ -3570,9 +3570,9 @@
     }
    ],
    "steps": [
-    "准备食材：白米、鸡胸肉、蘑菇、姜 等",
-    "按 香菇滑鸡粥 的常规做法烹制约 35 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: rice, chicken breast, mushroom and ginger",
+    "Cook Chicken Mushroom Porridge the usual way for ~35 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "sesame",
@@ -3589,7 +3589,7 @@
   },
   {
    "id": "r056",
-   "name_zh": "土豆洋葱煎蛋",
+   "name_zh": "Potato Onion Omelette",
    "name_en": "Potato Onion Omelette",
    "cuisine": "western",
    "servings": 2,
@@ -3614,7 +3614,7 @@
     {
      "id": "egg",
      "qty": 4.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "cooking_oil",
@@ -3633,9 +3633,9 @@
     }
    ],
    "steps": [
-    "准备食材：土豆、洋葱、鸡蛋、食用油 等",
-    "按 土豆洋葱煎蛋 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: potato, onion, egg and cooking oil",
+    "Cook Potato Onion Omelette the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3652,7 +3652,7 @@
   },
   {
    "id": "r057",
-   "name_zh": "葱爆牛肉饭",
+   "name_zh": "Beef Scallion Rice",
    "name_en": "Beef Scallion Rice",
    "cuisine": "chinese",
    "servings": 2,
@@ -3701,9 +3701,9 @@
     }
    ],
    "steps": [
-    "准备食材：牛肉片、葱、洋葱、酱油 等",
-    "按 葱爆牛肉饭 的常规做法烹制约 18 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: beef slices, spring onion, onion and soy sauce",
+    "Cook Beef Scallion Rice the usual way for ~18 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -3718,7 +3718,7 @@
   },
   {
    "id": "r058",
-   "name_zh": "照烧鸡腿饭",
+   "name_zh": "Teriyaki Chicken Rice",
    "name_en": "Teriyaki Chicken Rice",
    "cuisine": "japanese",
    "servings": 2,
@@ -3766,9 +3766,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、酱油、糖、姜 等",
-    "按 照烧鸡腿饭 的常规做法烹制约 25 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, soy sauce, sugar and ginger",
+    "Cook Teriyaki Chicken Rice the usual way for ~25 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",
@@ -3783,7 +3783,7 @@
   },
   {
    "id": "r059",
-   "name_zh": "亲子丼",
+   "name_zh": "Oyakodon",
    "name_en": "Oyakodon",
    "cuisine": "japanese",
    "servings": 2,
@@ -3804,7 +3804,7 @@
     {
      "id": "egg",
      "qty": 4.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "onion",
@@ -3828,9 +3828,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、鸡蛋、洋葱、酱油 等",
-    "按 亲子丼 的常规做法烹制约 20 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, egg, onion and soy sauce",
+    "Cook Oyakodon the usual way for ~20 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3847,7 +3847,7 @@
   },
   {
    "id": "r060",
-   "name_zh": "豆芽炒蛋",
+   "name_zh": "Bean Sprout Omelette",
    "name_en": "Bean Sprout Omelette",
    "cuisine": "chinese",
    "servings": 2,
@@ -3869,7 +3869,7 @@
     {
      "id": "egg",
      "qty": 3.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "garlic",
@@ -3893,9 +3893,9 @@
     }
    ],
    "steps": [
-    "准备食材：豆芽、鸡蛋、大蒜、食用油 等",
-    "按 豆芽炒蛋 的常规做法烹制约 12 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: bean sprouts, egg, garlic and cooking oil",
+    "Cook Bean Sprout Omelette the usual way for ~12 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3912,7 +3912,7 @@
   },
   {
    "id": "r061",
-   "name_zh": "凉拌黄瓜面",
+   "name_zh": "Cucumber Cold Noodles",
    "name_en": "Cucumber Cold Noodles",
    "cuisine": "chinese",
    "servings": 2,
@@ -3962,9 +3962,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡蛋面、黄瓜、麻油、酱油 等",
-    "按 凉拌黄瓜面 的常规做法烹制约 15 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: egg noodles, cucumber, sesame oil and soy sauce",
+    "Cook Cucumber Cold Noodles the usual way for ~15 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -3983,7 +3983,7 @@
   },
   {
    "id": "r062",
-   "name_zh": "洋葱炒蛋",
+   "name_zh": "Onion Eggs",
    "name_en": "Onion Eggs",
    "cuisine": "chinese",
    "servings": 2,
@@ -4005,7 +4005,7 @@
     {
      "id": "egg",
      "qty": 4.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "soy_sauce",
@@ -4024,9 +4024,9 @@
     }
    ],
    "steps": [
-    "准备食材：洋葱、鸡蛋、酱油、食用油 等",
-    "按 洋葱炒蛋 的常规做法烹制约 10 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: onion, egg, soy sauce and cooking oil",
+    "Cook Onion Eggs the usual way for ~10 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -4043,7 +4043,7 @@
   },
   {
    "id": "r063",
-   "name_zh": "泰式香茅鸡",
+   "name_zh": "Lemongrass Chicken",
    "name_en": "Lemongrass Chicken",
    "cuisine": "thai",
    "servings": 2,
@@ -4086,9 +4086,9 @@
     }
    ],
    "steps": [
-    "准备食材：鸡腿肉、香茅、鱼露、辣椒 等",
-    "按 泰式香茅鸡 的常规做法烹制约 30 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: chicken thigh, lemongrass, fish sauce and chilli",
+    "Cook Lemongrass Chicken the usual way for ~30 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "crustacean",
@@ -4103,7 +4103,7 @@
   },
   {
    "id": "r064",
-   "name_zh": "豆腐炒蛋",
+   "name_zh": "Tofu Scramble",
    "name_en": "Tofu Scramble",
    "cuisine": "chinese",
    "servings": 2,
@@ -4125,7 +4125,7 @@
     {
      "id": "egg",
      "qty": 3.0,
-     "unit": "个"
+     "unit": "pcs"
     },
     {
      "id": "spring_onion",
@@ -4149,9 +4149,9 @@
     }
    ],
    "steps": [
-    "准备食材：豆腐、鸡蛋、葱、酱油 等",
-    "按 豆腐炒蛋 的常规做法烹制约 12 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: tofu, egg, spring onion and soy sauce",
+    "Cook Tofu Scramble the usual way for ~12 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "egg",
@@ -4168,7 +4168,7 @@
   },
   {
    "id": "r065",
-   "name_zh": "蒜香炒长豆",
+   "name_zh": "Garlic Long Beans",
    "name_en": "Garlic Long Beans",
    "cuisine": "chinese",
    "servings": 2,
@@ -4213,9 +4213,9 @@
     }
    ],
    "steps": [
-    "准备食材：长豆、大蒜、酱油、食用油 等",
-    "按 蒜香炒长豆 的常规做法烹制约 12 分钟",
-    "装盘趁热食用"
+    "Prep the ingredients: long bean, garlic, soy sauce and cooking oil",
+    "Cook Garlic Long Beans the usual way for ~12 minutes",
+    "Plate and serve hot"
    ],
    "allergens": [
     "soy",

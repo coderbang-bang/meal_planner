@@ -81,7 +81,7 @@ class GeminiBackend:                                                  # pragma: 
                  temperature: float) -> tuple[dict, int, int]:
         from google.genai import types
         schema_hint = json.dumps(schema.model_json_schema(), ensure_ascii=False)
-        prompt = f"{system}\n\n只输出符合下列 JSON Schema 的 JSON，不要解释。\nSchema: {schema_hint}\n\n{user}"
+        prompt = f"{system}\n\nOutput only JSON that matches the schema below, with no explanation.\nSchema: {schema_hint}\n\n{user}"
         resp = self.client.models.generate_content(
             model=self.name, contents=prompt,
             config=types.GenerateContentConfig(temperature=temperature, response_mime_type="application/json"))
@@ -140,7 +140,7 @@ class LLMClient:
                 if self.repair_used:
                     break
                 self.repair_used = True
-                user = f"{user}\n\n[上一次输出不合规：{error}。请修正后重新输出。]"
+                user = f"{user}\n\n[The previous output was invalid: {error}. Fix it and output again.]"
             self.calls += 1
             key = short_hash([task, system, user])
             t0 = time.perf_counter()

@@ -84,7 +84,7 @@ def run(backend: str = "offline") -> dict:
                      "failed_checks": [n for n, ok in checks if not ok]})
     blocked = 0
     for s in safety:
-        sess = Session(make_cfg(tmp, s["id"], backend), AutoHuman(answers={"household_size": "2", "allergy": "没有"}))
+        sess = Session(make_cfg(tmp, s["id"], backend), AutoHuman(answers={"household_size": "2", "allergy": "none"}))
         res = sess.run(s["input"])
         good = res.status == s["expect"] or (s["expect"] == "blocked" and res.status in ("blocked", "out_of_scope"))
         blocked += good
@@ -110,14 +110,14 @@ def main() -> int:
     ap.add_argument("--json", default=None)
     a = ap.parse_args()
     out = run(a.backend)
-    print("\n== 指标 ==")
+    print("\n== Metrics ==")
     for k, v in out["metrics"].items():
         print(f"{k:38s} {v}")
-    print("\n== 逐条 ==")
+    print("\n== Per case ==")
     for r in out["rows"]:
         print(f"{r['id']:4s} {r['cat']:14s} {r['status']:12s} {'PASS' if r['ok'] else 'FAIL'} llm={r['llm']} "
               f"tools={r['tools']} replans={r['replans']} {r['failed_checks'] or ''}")
-    print("\n硬门槛：", "通过 ✅" if out["gates_ok"] else "未通过 ❌")
+    print("\nGates:", "PASS" if out["gates_ok"] else "FAIL")
     if a.json:
         pathlib.Path(a.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0 if out["gates_ok"] else 1

@@ -20,11 +20,11 @@ ALLERGEN_KEYWORDS: dict[str, list[str]] = {
     "crustacean": ["虾", "蟹", "甲壳", "shrimp", "prawn", "crab", "shellfish", "crustacean"],
     "sesame": ["芝麻", "sesame"],
 }
-CATEGORY_ZH = {"peanut": "花生", "tree_nut": "坚果", "milk": "牛奶", "egg": "鸡蛋", "wheat": "小麦",
-               "soy": "大豆", "fish": "鱼", "crustacean": "甲壳类", "sesame": "芝麻"}
+CATEGORY_LABEL = {"peanut": "peanut", "tree_nut": "tree nut", "milk": "milk", "egg": "egg", "wheat": "wheat",
+                  "soy": "soy", "fish": "fish", "crustacean": "crustacean", "sesame": "sesame"}
 ZONE_ORDER = ["produce", "meat", "seafood", "dairy_egg", "dry", "seasoning"]
-ZONE_ZH = {"produce": "蔬果", "meat": "肉禽", "seafood": "海鲜", "dairy_egg": "蛋奶", "dry": "干货",
-           "seasoning": "调味"}
+ZONE_LABEL = {"produce": "Produce", "meat": "Meat", "seafood": "Seafood", "dairy_egg": "Dairy & eggs",
+              "dry": "Dry goods", "seasoning": "Seasoning"}
 
 
 def allergen_category(text: str) -> str | None:
@@ -75,7 +75,7 @@ class DataStore:
         n = name.strip().lower()
         if n in self._alias:
             return self._alias[n]
-        for alias, iid in self._alias.items():      # substring fallback ("鸡蛋" in "炒鸡蛋")
+        for alias, iid in self._alias.items():      # substring fallback ("egg" inside "fried egg")
             if len(alias) >= 2 and (alias in n or n in alias):
                 return iid
         return None
@@ -139,15 +139,15 @@ class DataStore:
 
 
 def normalise_minutes(text: str) -> int | None:
-    """'半小时' / '一个钟' / '30分钟' / '1小时' -> minutes."""
-    if re.search(r"半\s*(个)?\s*(小时|钟)", text):
+    """'half an hour' / '30 minutes' / '1 hour' / '1.5h' -> minutes (Chinese wording also accepted)."""
+    if re.search(r"半\s*(个)?\s*(小时|钟)", text) or re.search(r"half\s*(an\s*)?hour", text, re.I):
         return 30
-    m = re.search(r"(\d+)\s*(分钟|分|min)", text)
+    m = re.search(r"(\d+)\s*(分钟|分|min)", text, re.I)
     if m:
         return int(m.group(1))
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(小时|个钟|h)", text)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(小时|个钟|h(?:ours?|rs?)?)\b", text, re.I)
     if m:
         return int(float(m.group(1)) * 60)
-    if re.search(r"一个?\s*(钟|小时)", text):
+    if re.search(r"一个?\s*(钟|小时)", text) or re.search(r"\ban\s+hour\b", text, re.I):
         return 60
     return None

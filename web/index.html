@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智能食谱规划与购物清单 · Smart Meal Planner</title>
-<meta name="description" content="CA6123 Agentic AI 小组作业的演示前端：对话确认需求、周计划、按超市分区的购物清单。">
+<title>Smart Meal Planner · Weekly Menus &amp; Shopping Lists</title>
+<meta name="description" content="Demo frontend for the CA6123 Agentic AI group project: confirm your requirements in chat, then get a weekly menu and a shopping list grouped by supermarket section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap">
@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<!-- ============ 图标精灵（Lucide 风格，禁止用 emoji 当图标） ============ -->
+<!-- ============ Icon sprite (Lucide-style — never use emoji as icons) ============ -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
@@ -38,96 +38,96 @@
   <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2h4v4l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3Z"/><path d="M8 13h8"/></symbol>
 </svg>
 
-<!-- ============================ 顶栏 ============================ -->
+<!-- ============================ Top bar ============================ -->
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-leaf"/></svg></span>
     <div class="brand-text">
-      <h1>智能食谱规划</h1>
-      <p>Smart Meal Planner · CA6123 Agentic AI</p>
+      <h1>Smart Meal Planner</h1>
+      <p>CA6123 Agentic AI</p>
     </div>
   </div>
 
-  <div class="runmeta" id="runmeta" aria-label="当前运行参数">
-    <span class="chip chip-quiet" id="chip-source">演示数据 · 未接后端</span>
-    <span class="chip" id="chip-household">— 人</span>
-    <span class="chip" id="chip-days">— 天</span>
-    <span class="chip" id="chip-budget">预算 —</span>
+  <div class="runmeta" id="runmeta" aria-label="Current run settings">
+    <span class="chip chip-quiet" id="chip-source">Demo data · not connected</span>
+    <span class="chip" id="chip-household">— people</span>
+    <span class="chip" id="chip-days">— days</span>
+    <span class="chip" id="chip-budget">Budget —</span>
     <span class="chip chip-quiet" id="chip-run">Run #—</span>
   </div>
 
   <div class="topbar-actions">
     <button class="btn btn-ghost" type="button" data-action="reset">
-      <svg class="icon"><use href="#i-refresh"/></svg>重新开始
+      <svg class="icon"><use href="#i-refresh"/></svg>Start over
     </button>
   </div>
 </header>
 
-<!-- ============================ 三栏工作区 ============================ -->
+<!-- ============================ Three-column workspace ============================ -->
 <main class="studio">
 
-  <!-- ---------- 左：对话 + 需求确认卡 ---------- -->
+  <!-- ---------- Left: chat + requirements card ---------- -->
   <section class="panel panel-chat" id="panel-chat" aria-labelledby="chat-title">
     <header class="panel-head">
       <div>
-        <h2 id="chat-title">对话</h2>
-        <p class="panel-sub">说一句需求，我会先复述成一张卡让你确认</p>
+        <h2 id="chat-title">Chat</h2>
+        <p class="panel-sub">Tell me what you need — I'll play it back as a card to confirm</p>
       </div>
-      <span class="pill" id="intent-pill">等待输入</span>
+      <span class="pill" id="intent-pill">Waiting for input</span>
     </header>
 
     <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text"></div>
 
     <div class="composer">
-      <div class="scenario-row" id="scenario-row" aria-label="演示场景"></div>
+      <div class="scenario-row" id="scenario-row" aria-label="Demo scenarios"></div>
       <form class="composer-form" id="composer-form" autocomplete="off">
-        <label class="sr-only" for="composer-input">输入你的用餐需求</label>
-        <textarea id="composer-input" rows="1" placeholder="例如：两个人吃一周，预算 S$60，不吃花生"
+        <label class="sr-only" for="composer-input">Describe your meal requirements</label>
+        <textarea id="composer-input" rows="1" placeholder="Two people for one week, budget S$60, no peanut."
           aria-describedby="composer-hint"></textarea>
-        <button class="btn btn-primary btn-send" type="submit" id="send-btn" aria-label="发送">
+        <button class="btn btn-primary btn-send" type="submit" id="send-btn" aria-label="Send">
           <svg class="icon"><use href="#i-send"/></svg>
         </button>
       </form>
-      <p class="hint" id="composer-hint">Enter 发送 · Shift+Enter 换行 · 所有数字由 Python 计算，模型只负责措辞</p>
+      <p class="hint" id="composer-hint">Enter to send · Shift+Enter for a new line · Python does the maths; the model only handles wording</p>
     </div>
   </section>
 
-  <!-- ---------- 中：周计划 ---------- -->
+  <!-- ---------- Middle: weekly plan ---------- -->
   <section class="panel panel-plan" id="panel-plan" aria-labelledby="plan-title">
     <header class="panel-head">
       <div>
-        <h2 id="plan-title">周计划</h2>
-        <p class="panel-sub" id="plan-sub">还没有方案</p>
+        <h2 id="plan-title">Weekly plan</h2>
+        <p class="panel-sub" id="plan-sub">No plan yet</p>
       </div>
       <div class="plan-actions">
         <button class="btn btn-ghost" type="button" data-action="reshuffle" disabled>
-          <svg class="icon"><use href="#i-swap"/></svg>重排
+          <svg class="icon"><use href="#i-swap"/></svg>Reshuffle
         </button>
       </div>
     </header>
 
     <div class="status-strip" id="status-strip" hidden>
-      <span class="status" data-key="allergen"><svg class="icon"><use href="#i-shield"/></svg><b>过敏原</b><span>—</span></span>
-      <span class="status" data-key="budget"><svg class="icon"><use href="#i-bolt"/></svg><b>预算</b><span>—</span></span>
-      <span class="status" data-key="constraint"><svg class="icon"><use href="#i-check"/></svg><b>约束</b><span>—</span></span>
+      <span class="status" data-key="allergen"><svg class="icon"><use href="#i-shield"/></svg><b>Allergens</b><span>—</span></span>
+      <span class="status" data-key="budget"><svg class="icon"><use href="#i-bolt"/></svg><b>Budget</b><span>—</span></span>
+      <span class="status" data-key="constraint"><svg class="icon"><use href="#i-check"/></svg><b>Constraints</b><span>—</span></span>
     </div>
 
     <div class="plan-body" id="plan-body">
       <div class="empty" id="plan-empty">
         <svg class="icon empty-icon"><use href="#i-calendar"/></svg>
-        <h3>这里会出现 7 天 × 餐次的菜单</h3>
-        <p>先在左侧说一句需求，确认需求卡后我会生成方案。</p>
-        <button class="btn btn-secondary" type="button" data-action="demo">载入 S1 示例</button>
+        <h3>Your 7-day menu will appear here</h3>
+        <p>Tell me what you need on the left, confirm the requirements card, and I'll build the plan.</p>
+        <button class="btn btn-secondary" type="button" data-action="demo">Load S1 example</button>
       </div>
     </div>
   </section>
 
-  <!-- ---------- 右：购物清单 ---------- -->
+  <!-- ---------- Right: shopping list ---------- -->
   <section class="panel panel-shop" id="panel-shop" aria-labelledby="shop-title">
     <header class="panel-head">
       <div>
-        <h2 id="shop-title">购物清单</h2>
-        <p class="panel-sub" id="shop-sub">按超市分区排列</p>
+        <h2 id="shop-title">Shopping list</h2>
+        <p class="panel-sub" id="shop-sub">Sorted by supermarket section</p>
       </div>
       <span class="pill" id="zone-pill" hidden>—</span>
     </header>
@@ -135,15 +135,15 @@
     <div class="budget-card" id="budget-card" hidden>
       <div class="budget-top">
         <div>
-          <span class="label">整包价（计入预算）</span>
+          <span class="label">Shelf-pack price (counts toward budget)</span>
           <strong id="total-pack">S$—</strong>
         </div>
         <div class="budget-right">
-          <span class="label">折算消耗</span>
+          <span class="label">Pro-rated use</span>
           <strong id="total-use">S$—</strong>
         </div>
       </div>
-      <div class="bar" role="img" id="budget-bar" aria-label="预算使用情况">
+      <div class="bar" role="img" id="budget-bar" aria-label="Budget usage">
         <span class="bar-fill" id="bar-fill" style="width:0%"></span>
         <span class="bar-mark" aria-hidden="true"></span>
       </div>
@@ -153,25 +153,25 @@
     <div class="shop-body" id="shop-body">
       <div class="empty" id="shop-empty">
         <svg class="icon empty-icon"><use href="#i-cart"/></svg>
-        <h3>清单还没生成</h3>
-        <p>方案生成后，这里按蔬果 / 肉类 / 海鲜 / 蛋奶 / 干货 / 调味分区，并给出整包价与折算价两个口径。</p>
+        <h3>No list yet</h3>
+        <p>Once the plan is ready, this list is grouped into produce / meat / seafood / dairy &amp; eggs / dry goods / seasoning, with both shelf-pack and pro-rated prices.</p>
       </div>
     </div>
   </section>
 </main>
 
-<!-- ============================ 移动端分区导航 ============================ -->
-<nav class="tabbar" aria-label="分区导航">
-  <button class="tab is-active" type="button" data-tab="panel-chat"><svg class="icon"><use href="#i-chat"/></svg><span>对话</span></button>
-  <button class="tab" type="button" data-tab="panel-plan"><svg class="icon"><use href="#i-calendar"/></svg><span>计划</span></button>
-  <button class="tab" type="button" data-tab="panel-shop"><svg class="icon"><use href="#i-cart"/></svg><span>清单</span></button>
+<!-- ============================ Mobile section navigation ============================ -->
+<nav class="tabbar" aria-label="Section navigation">
+  <button class="tab is-active" type="button" data-tab="panel-chat"><svg class="icon"><use href="#i-chat"/></svg><span>Chat</span></button>
+  <button class="tab" type="button" data-tab="panel-plan"><svg class="icon"><use href="#i-calendar"/></svg><span>Plan</span></button>
+  <button class="tab" type="button" data-tab="panel-shop"><svg class="icon"><use href="#i-cart"/></svg><span>List</span></button>
 </nav>
 
-<!-- ============================ 替换菜品浮层 ============================ -->
+<!-- ============================ Swap-dish popover ============================ -->
 <div class="popover" id="swap-popover" role="dialog" aria-modal="false" aria-labelledby="swap-title" hidden>
   <div class="popover-head">
-    <h3 id="swap-title">换一道</h3>
-    <button class="icon-btn" type="button" data-action="close-popover" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    <h3 id="swap-title">Swap dish</h3>
+    <button class="icon-btn" type="button" data-action="close-popover" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
   </div>
   <p class="popover-sub" id="swap-sub"></p>
   <ul class="swap-list" id="swap-list"></ul>

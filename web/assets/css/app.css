@@ -1,10 +1,10 @@
 /* =========================================================================
    Smart Meal Planner — app.css
-   设计系统：design-system/smart-meal-planner（Flat Design / Rubik + Nunito Sans）
-   规则：无重阴影、无渐变、无 3D；hover 只改颜色与透明度，不位移元素。
+   Design system: design-system/smart-meal-planner (Flat Design / Rubik + Nunito Sans)
+   Rules: no heavy shadows, no gradients, no 3D; hover changes color and opacity only, never moves elements.
    ========================================================================= */
 
-/* ---------------------------- 基础重置 ---------------------------- */
+/* ---------------------------- Base reset ---------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { height: 100%; }
@@ -46,7 +46,7 @@ svg { display: block; }
   border-radius: 6px;
 }
 
-/* ---------------------------- 通用件 ---------------------------- */
+/* ---------------------------- Shared components ---------------------------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: 38px; padding: 0 14px;
@@ -103,7 +103,7 @@ svg { display: block; }
 
 .hint { font-size: 11.5px; color: var(--color-muted-foreground, #475569); }
 
-/* ---------------------------- 顶栏 ---------------------------- */
+/* ---------------------------- Top bar ---------------------------- */
 .topbar {
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; gap: 16px;
@@ -129,7 +129,7 @@ svg { display: block; }
 
 .topbar-actions { display: flex; align-items: center; gap: 4px; }
 
-/* ---------------------------- 三栏布局 ---------------------------- */
+/* ---------------------------- Three-column layout ---------------------------- */
 .studio {
   display: grid;
   grid-template-columns: minmax(330px, 370px) minmax(0, 1fr) minmax(310px, 380px);
@@ -158,7 +158,7 @@ svg { display: block; }
 .panel-sub { font-size: 12px; color: var(--color-muted-foreground, #475569); margin-top: 1px; }
 .plan-actions { display: flex; gap: 6px; }
 
-/* ---------------------------- 聊天栏 ---------------------------- */
+/* ---------------------------- Chat panel ---------------------------- */
 .chat-log {
   flex: 1 1 auto; min-height: 0;
   overflow-y: auto; overscroll-behavior: contain;
@@ -194,7 +194,7 @@ svg { display: block; }
 .msg-system[data-tone="warn"] { border-left-color: var(--color-accent, #D97706); color: #92400E; background: #FFFBEB; }
 .msg-system[data-tone="bad"] { border-left-color: var(--color-destructive, #DC2626); color: #991B1B; background: #FEF2F2; }
 
-/* 打字指示 */
+/* Typing indicator */
 .typing { display: inline-flex; align-items: center; gap: 4px; height: 18px; }
 .typing i {
   width: 6px; height: 6px; border-radius: 50%;
@@ -205,7 +205,7 @@ svg { display: block; }
 .typing i:nth-child(3) { animation-delay: .28s; }
 @keyframes dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; } }
 
-/* ---------------------------- 需求确认卡 ---------------------------- */
+/* ---------------------------- Requirements card ---------------------------- */
 .req-card {
   border: 1px solid var(--color-border, #E1F2ED);
   border-radius: 14px;
@@ -213,10 +213,10 @@ svg { display: block; }
   padding: 11px 12px;
   display: flex; flex-direction: column; gap: 9px;
 }
-.req-head { display: flex; align-items: center; gap: 7px; }
+.req-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .req-head .icon { width: 15px; height: 15px; color: var(--color-primary, #059669); }
-.req-head h3 { font-size: 13.5px; font-weight: 600; }
-.req-head .pill { margin-left: auto; }
+.req-head h3 { font-size: 13.5px; font-weight: 600; flex: 1 1 auto; min-width: 0; word-break: normal; overflow-wrap: normal; }
+.req-head .pill { margin-left: auto; flex: 0 0 auto; }
 
 .req-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
 .req-field { min-width: 0; }
@@ -238,7 +238,7 @@ svg { display: block; }
 .req-actions { display: flex; gap: 7px; margin-top: 1px; }
 .req-actions .btn { flex: 1 1 auto; }
 
-/* 内联编辑态 */
+/* Inline edit state */
 .req-edit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .req-edit label { display: block; font-size: 10.5px; color: var(--color-muted-foreground, #475569); margin-bottom: 2px; }
 .req-edit input {
@@ -249,7 +249,7 @@ svg { display: block; }
 .req-edit input:focus-visible { outline: 2px solid var(--color-ring, #059669); outline-offset: 0; border-color: transparent; }
 .req-edit .span-2 { grid-column: 1 / -1; }
 
-/* ---------------------------- 进度步骤 ---------------------------- */
+/* ---------------------------- Progress steps ---------------------------- */
 .steps { display: flex; flex-direction: column; gap: 3px; }
 .step { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--color-muted-foreground, #475569); }
 .step .dot {
@@ -263,7 +263,7 @@ svg { display: block; }
 .step[data-state="active"] { color: var(--color-foreground, #0F172A); font-weight: 600; }
 .step[data-state="active"] .dot { border-color: var(--color-accent, #D97706); border-width: 3px; }
 
-/* blocked 卡（S5） */
+/* Blocked card (S5) */
 .blocked-card {
   border: 1px solid #FECACA; border-radius: 12px;
   background: #FEF2F2; padding: 10px 12px;
@@ -274,7 +274,7 @@ svg { display: block; }
 .blocked-card p { font-size: 12.5px; color: #7F1D1D; margin-top: 2px; }
 .blocked-card code { font-size: 11px; background: #FEE2E2; border-radius: 4px; padding: 1px 5px; }
 
-/* ---------------------------- 输入区 ---------------------------- */
+/* ---------------------------- Composer ---------------------------- */
 .composer {
   flex: 0 0 auto; min-width: 0;
   border-top: 1px solid var(--color-border, #E1F2ED);
@@ -312,7 +312,7 @@ svg { display: block; }
 .composer-form textarea::placeholder { color: var(--color-muted-foreground, #475569); opacity: .75; }
 .btn-send { width: 38px; height: 34px; padding: 0; border-radius: 9px; }
 
-/* ---------------------------- 计划栏 ---------------------------- */
+/* ---------------------------- Plan panel ---------------------------- */
 .status-strip {
   display: flex; flex-wrap: wrap; gap: 6px;
   padding: 8px 14px;
@@ -368,10 +368,13 @@ svg { display: block; }
 .meal-meta { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--color-muted-foreground, #475569); font-variant-numeric: tabular-nums; }
 .meal-meta .icon { width: 12px; height: 12px; }
 .meal-foot { display: flex; align-items: center; gap: 5px; margin-top: auto; }
+.meal-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; flex: 1 1 auto; }
+.meal-tags .tag { font-size: 10px; padding: 1px 6px; }
+.btn-swap { margin-left: auto; flex: 0 0 auto; white-space: nowrap; }
 .meal-foot .btn { margin-left: auto; }
 .meal-note { font-size: 10.5px; color: var(--color-accent, #D97706); font-weight: 600; }
 
-/* ---------------------------- 空状态 ---------------------------- */
+/* ---------------------------- Empty state ---------------------------- */
 .empty {
   height: 100%; min-height: 200px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
@@ -385,7 +388,7 @@ svg { display: block; }
 .empty p { font-size: 12.5px; color: var(--color-muted-foreground, #475569); max-width: 34ch; }
 .empty .btn { margin-top: 6px; }
 
-/* ---------------------------- 购物清单 ---------------------------- */
+/* ---------------------------- Shopping list ---------------------------- */
 .budget-card {
   flex: 0 0 auto;
   padding: 11px 14px 12px;
@@ -456,7 +459,7 @@ svg { display: block; }
 
 .shop-foot { padding: 10px 0 2px; }
 
-/* ---------------------------- 浮层 / 提示 ---------------------------- */
+/* ---------------------------- Popover / toast ---------------------------- */
 .popover {
   position: fixed; z-index: 60;
   width: 300px; max-width: calc(100vw - 20px);
@@ -493,7 +496,7 @@ svg { display: block; }
   font-size: 12.5px; box-shadow: 0 8px 20px rgba(15, 23, 42, .2);
 }
 
-/* ---------------------------- 移动端导航 ---------------------------- */
+/* ---------------------------- Mobile navigation ---------------------------- */
 .tabbar {
   display: none;
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -511,7 +514,7 @@ svg { display: block; }
 .tab .icon { width: 19px; height: 19px; }
 .tab.is-active { color: var(--color-primary, #059669); font-weight: 600; }
 
-/* ---------------------------- 响应式 ---------------------------- */
+/* ---------------------------- Responsive ---------------------------- */
 @media (max-width: 1560px) {
   .studio { grid-template-columns: minmax(310px, 340px) minmax(0, 1fr) minmax(290px, 340px); }
 }
@@ -542,7 +545,7 @@ svg { display: block; }
   .req-grid, .req-edit { grid-template-columns: minmax(0, 1fr); }
   .day-meals { grid-template-columns: minmax(0, 1fr); }
   .scenario { height: 24px; }
-  /* 窄屏清单行改为可换行布局：名称占一行，用量与价格在空间不足时换行，不会撑出面板 */
+  /* On narrow screens the shopping row wraps: the name takes one line, quantity and price wrap when space runs out, so they never overflow the panel */
   .item {
     display: flex; flex-wrap: wrap; align-items: center;
     gap: 2px 8px; padding: 6px 0;
@@ -550,7 +553,7 @@ svg { display: block; }
   .item input[type="checkbox"] { flex: 0 0 auto; }
   .item-name { flex: 0 1 auto; min-width: 0; }
   .item-qty { flex: 0 0 auto; }
-  /* 窄屏不逐行显示单价（预算卡与分区小计已给出金额），避免长行溢出 */
+  /* On narrow screens hide the per-row price (the budget card and zone subtotals already show amounts) to avoid long-line overflow */
   .item-cost { display: none; }
   .panel-head { overflow: hidden; }
   #zone-pill { display: none; }
@@ -560,12 +563,12 @@ svg { display: block; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
 
-/* 高对比模式下的可见性兜底 */
+/* Visibility fallback in high-contrast mode */
 @media (forced-colors: active) {
   .btn, .chip, .pill, .meal, .item { border: 1px solid ButtonText; }
 }
 
-/* ------------------------------------------------------------------ live 模式 */
+/* ------------------------------------------------------------------ live mode */
 .run-meta {
   margin: 0;
   font-size: 11px;

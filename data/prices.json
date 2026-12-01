@@ -194,7 +194,7 @@
   {
    "ingredient_id": "corn",
    "pack_qty": 3.0,
-   "pack_unit": "个",
+   "pack_unit": "pcs",
    "price": 2.0,
    "store": "NTUC FairPrice (sample)",
    "updated_at": "2026-11-28",
@@ -203,7 +203,7 @@
   {
    "ingredient_id": "lemon",
    "pack_qty": 4.0,
-   "pack_unit": "个",
+   "pack_unit": "pcs",
    "price": 2.0,
    "store": "NTUC FairPrice (sample)",
    "updated_at": "2026-11-28",
@@ -392,7 +392,7 @@
   {
    "ingredient_id": "egg",
    "pack_qty": 10.0,
-   "pack_unit": "个",
+   "pack_unit": "pcs",
    "price": 3.0,
    "store": "NTUC FairPrice (sample)",
    "updated_at": "2026-11-28",
@@ -662,7 +662,7 @@
   {
    "ingredient_id": "chicken_stock",
    "pack_qty": 12.0,
-   "pack_unit": "个",
+   "pack_unit": "pcs",
    "price": 2.5,
    "store": "NTUC FairPrice (sample)",
    "updated_at": "2026-11-28",

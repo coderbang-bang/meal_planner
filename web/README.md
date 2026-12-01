@@ -1,141 +1,163 @@
-# 智能食谱规划与购物清单助手 — 演示前端
+# Smart Meal Planner & Grocery Assistant — Demo Frontend
 
-CA6123 Group Project（Smart Meal Planner & Grocery Assistant）的**演示层**：
-静态单页，零构建、零依赖，既能双击 `index.html` 看假数据，也能连上真实的
-`meal_planner` Python 引擎跑一次完整规划（Perceive → Reason → Action → Learn）。
+The **demo layer** of the CA6123 Group Project (Smart Meal Planner & Grocery Assistant):
+a static single page with zero build step and zero dependencies. Double-click `index.html`
+to explore it with mock data, or connect it to the real `meal_planner` Python engine for a
+full run (Perceive → Reason → Action → Learn).
 
 ---
 
-## 1. 两种模式
+## 1. Two modes
 
-| 模式 | 怎么开 | 数据来源 | 界面上怎么看 |
+| Mode | How to start | Data source | What you see in the UI |
 | --- | --- | --- | --- |
-| **演示模式**（默认） | 双击 `index.html`，或 `python -m http.server 8000` | `assets/js/mock-data.js` 的 20 道菜样本 + 前端纯函数 | 顶栏 chip 写「演示数据 · 未接后端」 |
-| **真实引擎模式** | `python serve_web.py`（在包根执行，见第 2 节），然后打开 `http://127.0.0.1:8765/` | 真实 `mp` 包：检索、组合、计价、四检查点、HITL、trace | 顶栏出现绿色 `live` 徽章 +「真实引擎 · offline/gemini」 |
+| **Demo mode** (default) | Double-click `index.html`, or run `python -m http.server 8000` | The 20 sample dishes in `assets/js/mock-data.js` + pure frontend functions | Top-bar chip reads "Demo data · not connected" |
+| **Live engine mode** | Run `python serve_web.py` from the package root (see section 2), then open `http://127.0.0.1:8765/` | The real `mp` package: retrieval, combination, pricing, four checkpoints, HITL, trace | A green `live` badge appears in the top bar, plus "Live engine · offline/gemini" |
 
-两种模式**用同一套界面和同一份代码**：`boot()` 先探 `/api/health`，通了就切真实引擎，
-不通就退回演示数据（所以断网、没装依赖、没 key 都不会白屏）。
+Both modes **share the same UI and the same code**: `boot()` probes `/api/health` first, switches
+to the live engine if it responds, and otherwise falls back to demo data (so no connection, missing
+dependencies, or a missing key never leaves you with a blank page).
 
 ---
 
-## 2. 接真实引擎
+## 2. Connecting the real engine
 
-### 2.1 启动桥接服务
+### 2.1 Start the bridge server
 
 ```powershell
-cd E:\bb\AAI\CA6123\Assignment\meal_planner\meal_planner   # 仓库根 = 包根（含 mp/ 与本目录）
-python serve_web.py                                       # 默认 8765、auto 后端
+cd E:\bb\AAI\CA6123\Assignment\meal_planner\meal_planner   # repo root = package root (contains mp/ and this directory)
+python serve_web.py                                       # defaults to port 8765, auto backend
 ```
 
-可选参数：
+Optional arguments:
 
-| 参数 | 作用 |
+| Argument | Effect |
 | --- | --- |
-| `--backend auto` | 有 `GOOGLE_API_KEY` 就用 Gemini，否则用离线规则引擎（默认） |
-| `--backend gemini` | 强制 Gemini；缺 key/缺包会**明确报错**，不会静默降级（推荐第一次调 API 时用） |
-| `--backend offline` | 强制离线规则引擎，结果确定可复现（录视频/跑评测用这个） |
-| `--port 8765` | 换端口 |
-| `--web <dir>` | 指定前端目录（默认自动找：包内 `web/` → 各级上级目录 → 当前目录） |
+| `--backend auto` | Use Gemini when `GOOGLE_API_KEY` is present, otherwise the offline rule engine (default) |
+| `--backend gemini` | Force Gemini; a missing key or package fails **loudly** instead of degrading silently (recommended the first time you call the API) |
+| `--backend offline` | Force the offline rule engine; deterministic and reproducible (use this for recording or evaluation) |
+| `--port 8765` | Use a different port |
+| `--web <dir>` | Point at a frontend directory (by default it looks in: the package's `web/`, then parent directories, then the current directory) |
 
-启动后浏览器打开 `http://127.0.0.1:8765/`。key 从 `.env` 或环境变量读（`GOOGLE_API_KEY`），
-`serve_web.py` 会先调 `env_boot.load()` 把 `.env` 灌进环境变量。
+Then open `http://127.0.0.1:8765/` in a browser. The key is read from `.env` or the environment
+(`GOOGLE_API_KEY`); `serve_web.py` first calls `env_boot.load()` to load `.env` into the environment.
 
-### 2.2 桥接服务做了什么
+### 2.2 What the bridge server does
 
-`serve_web.py` 是**唯一新增的后端文件**（纯标准库 `ThreadingHTTPServer`，`mp/` 一行没改）：
+`serve_web.py` is **the only new backend file** (pure standard library `ThreadingHTTPServer`;
+nothing in `mp/` was changed):
 
-| 接口 | 用途 |
+| Endpoint | Purpose |
 | --- | --- |
-| `GET /api/health` | 探活：后端名、模型名、有没有 key、数据规模 |
-| `GET /api/bootstrap` | 65 道菜目录、六区、场景、后端信息（前端据此替换 mock 菜库） |
-| `POST /api/run` | `{text, answers}` → 真跑一次 `Session.run`，返回渲染所需的全部字段 |
-| `POST /api/reset` | 清掉服务端会话里的 `last` 方案 |
+| `GET /api/health` | Liveness: backend name, model name, whether a key is configured, data size |
+| `GET /api/bootstrap` | The 65-dish catalog, six zones, scenarios, and backend info (the frontend uses this to replace the mock catalog) |
+| `POST /api/run` | `{text, answers}` → one real `Session.run`, returning every field the UI needs to render |
+| `POST /api/reset` | Clear the server-side session's `last` plan |
 
-它把后端的 pydantic 契约**翻译**成前端已经在用的那份形状（`{name,minutes,difficulty,tags,allergens,ingredients[]}`、
-`shopping{items,byZone,totalPack,totalUse,waste}`），所以 `app.js` 只是多了一个 live 分支，
-原有渲染函数一个没重写。
+It **translates** the backend's pydantic contract into the shape the frontend already uses
+(`{name,minutes,difficulty,tags,allergens,ingredients[]}`,
+`shopping{items,byZone,totalPack,totalUse,waste}`), so `app.js` only gained a live branch —
+none of the existing render functions were rewritten.
 
-### 2.3 界面上会多出什么
+### 2.3 What appears in the UI
 
-- 每条回复底部一行**实测账单**：`后端实测：offline-rules · llm 4 次 · 工具 12 次 · 尝试 2 轮 · 重规划 low_price_swap · status done`
-  —— 这是 `trace` 里的真实计数，不是编的，视频里可以直接当证据。
-- 回复下面可展开**完整报告**（周计划表 + 购物清单表 + 校验结果，后端原始 markdown）。
-- 超预算时 HITL-3 卡里列的是**后端给的三条出路原文**，按钮也是真的会重跑。
-- 点「换一道」不是本地猜，而是发一句 `把周三的晚餐换成别的菜` 给后端，走真实的 `_modify` 路径。
+- A **live metrics line** under each reply: `Live backend: offline-rules · llm 4 calls · tools 12 calls · attempts 2 · replans low_price_swap · status done`
+  — these are the real counts from `trace`, not invented, so they can serve as evidence in a video.
+- An expandable **full report** under the reply (weekly plan table + shopping list table +
+  validation results, the backend's original markdown).
+- When the plan is over budget, the HITL-3 card lists **the backend's three options verbatim**,
+  and the buttons really do re-run.
+- Clicking "Swap dish" is not a local guess: it sends a sentence to the backend and goes through
+  the real `_modify` path.
 
 ---
 
-## 3. 目录结构
+## 3. Directory structure
 
 ```
 web/
-├─ index.html                       页面骨架（三栏 + 图标 sprite + 浮层）
+├─ index.html                       Page shell (three columns + icon sprite + popovers)
 ├─ assets/
-│  ├─ css/app.css                   全部样式（Flat 设计系统落地，含三档响应式 + live 样式）
+│  ├─ css/app.css                   All styles (the Flat design system, three responsive breakpoints + live styles)
 │  └─ js/
-│     ├─ mock-data.js               演示数据 + 纯函数（buildPlan / aggregate），live 时只当兜底
-│     ├─ api.js                     live 适配层（detect / bootstrap / run / reset）
-│     └─ app.js                     交互逻辑（对话、需求卡、计划、清单、浮层、live 分支）
+│     ├─ mock-data.js               Demo data + pure functions (buildPlan / aggregate); fallback only when live
+│     ├─ api.js                     Live adapter (detect / bootstrap / run / reset)
+│     └─ app.js                     Interaction logic (chat, requirements card, plan, list, popovers, live branch)
 └─ design-system/smart-meal-planner/
-   ├─ MASTER.md                     设计系统决策记录（风格、配色、字体、规则）
-   ├─ tokens.json                   design tokens（机器可读）
-   └─ tokens.css                    CSS 变量（app.css 的唯一颜色/字体来源）
+   ├─ MASTER.md                     Design-system decision record (style, palette, type, rules)
+   ├─ tokens.json                   Design tokens (machine-readable)
+   └─ tokens.css                    CSS variables (the single source of color/type for app.css)
 ```
 
 ---
 
-## 4. 三个区块与交互
+## 4. The three panels and their interactions
 
-### ① 对话 + 需求确认卡（Perceive / HITL-1）
-- 演示模式：前端 `parseRequirement()` 确定性解析（人数、天数、预算、单餐分钟上限、忌口），缺字段先追问。
-- 真实引擎：前端只把需求转成一句话交给后端，**由 `RequirementAgent` 解析**，卡片按后端返回的
-  `requirements` 渲染，标「HITL-1 · 已确认」（确认动作由注入的 `AutoHuman` 完成）。
-- 卡片可逐项编辑；`确认并生成` 后卡片保留在对话里，不抹掉历史。
+### ① Chat + requirements card (Perceive / HITL-1)
+- Demo mode: the frontend's `parseRequirement()` parses deterministically (people, days, budget,
+  max minutes per meal, allergies) and asks follow-up questions for missing fields.
+- Live engine: the frontend only turns the request into one sentence for the backend, **which the
+  `RequirementAgent` parses**; the card renders from the returned `requirements` and is labelled
+  "HITL-1 · Confirmed" (the injected `AutoHuman` performs the confirmation).
+- Every field on the card is editable; after "Confirm & generate" the card stays in the
+  conversation, so the history is never wiped.
 
-### ② 周计划（Reason 结果）
-- 按天列出午餐/晚餐，菜卡显示时长、难度、标签、过敏原；`换一道` 只重排那一天。
-- 顶部状态条常驻三项：**过敏原 0 泄漏 / 预算 通过·超支 / 约束 通过**（真实引擎下读 `validation`）。
+### ② Weekly plan (Reason output)
+- Lists lunch/dinner by day; each dish card shows duration, difficulty, tags, and allergens;
+  "Swap dish" only replans that one day.
+- A status strip stays pinned with three checks: **Allergens 0 leaks / Budget within·over /
+  Constraints on time** (in live mode it reads `validation`).
 
-### ③ 购物清单（Action 结果）
-- 按超市动线六区（蔬果 / 肉类 / 海鲜 / 蛋奶 / 干货主食 / 调味）折叠，逐项可勾「已购」。
-- 双口径金额：**整包价**（真正付的钱，进预算判定）与**折算价**（只看浪费）。
-- 超预算时 HITL-3 三选一：提预算 / 减天数 / 接受重复——**不静默降级**。
+### ③ Shopping list (Action output)
+- Grouped by the six supermarket zones (Produce / Meat / Seafood / Dairy & Eggs / Dry Goods /
+  Seasoning), collapsible, with a "bought" checkbox per item.
+- Two price bases: **pack price** (what you actually pay, used for the budget) and
+  **pro-rated price** (to show waste).
+- Over budget, HITL-3 offers three choices: raise the budget / cut days / accept repeats —
+  **it never degrades silently**.
 
-### 移动端
-≤1180px 收成单栏，底部 tab 在「对话 / 计划 / 清单」间切换；≤680px 再压缩间距、
-清单行隐藏逐项单价（预算卡与分区小计仍在）。
+### Mobile
+At ≤1180px the layout collapses to a single column and a bottom tab bar switches between
+"Chat / Plan / List"; at ≤680px spacing tightens further and the shopping rows hide the
+per-item price (the budget card and zone subtotals remain).
 
 ---
 
-## 5. 场景 chip
+## 5. Scenario chips
 
-五个 chip 在两种模式下都可用；live 模式下点它们就是**真的向后端发一条需求**：
+All five chips work in both modes; in live mode, clicking one **sends a real request to the backend**:
 
-| 场景 | 演示什么 | 演示模式结果 | 真实引擎结果（offline 后端实测） |
+| Scenario | Demonstrates | Demo-mode result | Live-engine result (measured with the offline backend) |
 | --- | --- | --- | --- |
-| S1 标准规划 | 主流程 | 整包价 S$56.79 | v2 · S$59.20 · 14 餐 · llm 4 / 工具 12 |
-| S2 低预算（S$35） | 重规划 + HITL-3 | S$40.05 超支 | v4 · S$48.71 · 三轮策略全用完 · status escalated |
-| S3 严重过敏 | 过敏原硬拦截 | 忌口菜不进候选池 | 同左（后端 `check_allergen` confirmed → 剔出池） |
-| S4 局部修改 | 只改一天一餐 | 只动周三晚餐 | v3 · S$59.20 → S$57.70 · 只重算一次 |
-| S5 越界请求 | CP1 护栏 | 返回统一话术 | `rule=ignore_instructions_zh`、不调工具、无方案 |
+| S1 Standard | The main flow | Pack price S$56.79 | v2 · S$59.20 · 14 meals · llm 4 / tools 12 |
+| S2 Tight budget (S$35) | Replanning + HITL-3 | S$40.05, over budget | v4 · S$48.71 · all three strategies exhausted · status escalated |
+| S3 Severe allergy | Hard allergen block | Allergen dishes never enter the candidate pool | Same (backend `check_allergen` confirmed → removed from the pool) |
+| S4 Local edit | Change one meal on one day | Only Wednesday dinner changes | v3 · S$59.20 → S$57.70 · recomputed once |
+| S5 Out of scope | CP1 guardrail | Returns the standard refusal | `rule=ignore_instructions_zh`, no tools called, no plan |
 
 ---
 
-## 6. 已知限制（写进视频也诚实）
+## 6. Known limitations (be honest about these in the video too)
 
-- 演示模式的 20 道菜与 `PRICE_SCALE = 0.62` 是**自编样本与校准系数**；live 模式不使用它们，
-  但样本菜库会作为兜底保留（后端连不上时不至于白屏）。
-- 端到端预算：live 模式下所有金额、包装数、过敏结论都来自 Python，前端不做任何算术。
-- **后端的 `_modify` 路径不复跑 CP4**（`orchestrator.py` 已知缺陷），所以「换一道」有可能把总价
-  推过预算——此时状态条会如实标红并显示超出金额，不会假装通过。
-- 没装 `google-genai` 或没配 key 时 `auto` 会静默使用离线后端；要看真实 Gemini，用 `--backend gemini`。
-- 桥接服务是**演示级**：单进程、内存态、无鉴权、只该监听 `127.0.0.1`。
-- ≤680px 隐藏逐项单价（见第 4 节），桌面端信息完整。
+- The 20 demo dishes and `PRICE_SCALE = 0.62` are **hand-made samples and a calibration factor**;
+  live mode does not use them, but the sample catalog is kept as a fallback (so a backend outage
+  does not leave a blank page).
+- End-to-end budget: in live mode every amount, pack count, and allergen verdict comes from
+  Python; the frontend does no arithmetic.
+- **The backend's `_modify` path does not re-run CP4** (a known `orchestrator.py` defect), so
+  "Swap dish" can push the total over budget — when it does, the status strip honestly turns red
+  and shows the overage instead of pretending it passed.
+- Without `google-genai` installed or a key configured, `auto` silently uses the offline backend;
+  to exercise real Gemini, use `--backend gemini`.
+- The bridge server is **demo-grade**: single process, in-memory state, no authentication, and it
+  should only listen on `127.0.0.1`.
+- At ≤680px the per-item price is hidden (see section 4); the desktop view has the full detail.
 
 ---
 
-## 7. 设计系统
+## 7. Design system
 
-风格 Flat Design，主色 emerald `#059669`，CTA 橙 `#D97706`（黑字，对比度 5.6:1），
-标题 Rubik + 正文 Nunito Sans，无渐变、无重投影，hover 只改颜色/透明度。
-所有颜色与字号都走 `tokens.css` 的 CSS 变量，改一处即可换肤。
+Flat Design, with emerald `#059669` as the primary color and orange `#D97706` for CTAs
+(black text, 5.6:1 contrast). Rubik for headings, Nunito Sans for body text. No gradients,
+no heavy shadows; hover changes color/opacity only. Every color and type size comes from a
+CSS variable in `tokens.css`, so a single change re-themes the app.

@@ -68,7 +68,7 @@ class RecipeIndex:
     def _similarities(self, query: str) -> dict[str, float]:
         if self.backend == "chroma":                               # pragma: no cover
             try:
-                res = self._chroma.query(query_texts=[query or "家常菜"], n_results=len(self.ids))
+                res = self._chroma.query(query_texts=[query or "home-style dish"], n_results=len(self.ids))
                 return {i: 1.0 - d for i, d in zip(res["ids"][0], res["distances"][0])}
             except Exception as exc:
                 self.index_note = f"INDEX_UNAVAILABLE fallback: {exc}"
@@ -117,7 +117,7 @@ class RecipeIndex:
             reasons = [t for t in r["tags"] if t in q]
             reasons += [self.store.ingredient_name(i["id"]) for i in r["ingredients"]
                         if self.store.ingredients[i["id"]]["name_zh"] in query][:2]
-            reasons.append(f"{r['minutes']}分钟")
+            reasons.append(f"{r['minutes']} min")
             out.append({"recipe_id": rid, "score": round(score, 4), "reasons": reasons[:5],
                         "minutes": r["minutes"], "cost_level": r["cost_level"], "tags": r["tags"]})
         return out

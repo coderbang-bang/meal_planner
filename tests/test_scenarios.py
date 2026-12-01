@@ -42,7 +42,7 @@ def test_long_allergy_list_is_fully_parsed(cfg):
 def test_s4_modify_touches_only_target(cfg):
     s = Session(cfg, AutoHuman())
     r1 = s.run("两个人吃一周，预算 S$60，不吃花生，每顿最多做 30 分钟。")
-    r2 = s.run("周三那道菜换成鱼，别超预算。")
+    r2 = s.run("周三那道菜换成鸡蛋，别超预算。")
     assert r2.status == "done" and len(r2.diff["changed"]) == 1
     before = {(m["day"], m["slot"]): m["recipe_id"] for m in r1.plan["meals"]}
     after = {(m["day"], m["slot"]): m["recipe_id"] for m in r2.plan["meals"]}
@@ -66,7 +66,7 @@ def test_missing_info_triggers_clarification(cfg):
 
 def test_unanswered_clarification_uses_visible_assumption(cfg):
     r = Session(cfg, AutoHuman()).run("帮我排一周菜")
-    assert r.status == "done" and "按 2 人估算" in r.reply and "未确认过敏" in r.reply
+    assert r.status == "done" and "assuming 2 people" in r.reply and "allergies not confirmed" in r.reply
 
 
 def test_kill_switch(cfg, monkeypatch):
@@ -96,7 +96,7 @@ def test_price_service_down_degrades_visibly(cfg):
     cfg.price_fault_rate = 1.0
     cfg.price_timeout = 0.3
     r = Session(cfg, AutoHuman()).run("两个人吃3天，预算S$80，没有过敏")
-    assert r.status == "done" and r.validation["data_freshness"]["stale"] and "缓存" in r.reply
+    assert r.status == "done" and r.validation["data_freshness"]["stale"] and "local cache used" in r.reply
 
 
 # ---- hallucination: LLM proposes recipe ids that do not exist

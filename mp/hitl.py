@@ -42,7 +42,7 @@ class AutoHuman(Human):
 
     def approve_plan(self, summary):
         self.log.append(("hitl2", self.plan_ok))
-        return {"decision": "approve" if self.plan_ok else "reject", "note": "" if self.plan_ok else "不满意"}
+        return {"decision": "approve" if self.plan_ok else "reject", "note": "" if self.plan_ok else "not satisfied"}
 
     def confirm_relax(self, question):
         self.log.append(("hitl3", self.relax_ok))
@@ -61,12 +61,17 @@ class CLIHuman(Human):                                              # pragma: no
         return self.ask(f"\n❓ {question}\n> ").strip() or None
 
     def confirm_constraints(self, card):
-        self.say("\n### 请确认以下需求（HITL-1）\n" + card["markdown"])
-        ans = self.ask("以上无误请回车；要修改请输入如 `人数=3 预算=50 过敏=花生,虾 时间=20 天数=5`：\n> ").strip()
+        self.say("\n### Please confirm the requirements (HITL-1)\n" + card["markdown"])
+        ans = self.ask("Press Enter if this is right; to change something type e.g. "
+                       "`people=3 budget=50 allergy=peanut,prawn time=20 days=5`:\n> ").strip()
         if not ans:
             return {"decision": "approve", "edits": {}}
-        mapping = {"人数": "household_size", "预算": "budget_amount", "过敏": "allergies", "时间": "max_cooking_minutes",
-                   "天数": "planning_days", "餐次": "meals_per_day", "忌口": "excluded", "素食": "vegetarian", "常备": "assume_pantry"}
+        mapping = {"people": "household_size", "budget": "budget_amount", "allergy": "allergies",
+                   "time": "max_cooking_minutes", "days": "planning_days", "meals": "meals_per_day",
+                   "avoid": "excluded", "vegetarian": "vegetarian", "pantry": "assume_pantry",
+                   "人数": "household_size", "预算": "budget_amount", "过敏": "allergies", "时间": "max_cooking_minutes",
+                   "天数": "planning_days", "餐次": "meals_per_day", "忌口": "excluded", "素食": "vegetarian",
+                   "常备": "assume_pantry"}
         edits = {}
         for tok in ans.split():
             if "=" in tok:
@@ -76,11 +81,11 @@ class CLIHuman(Human):                                              # pragma: no
         return {"decision": "edit", "edits": edits}
 
     def approve_plan(self, summary):
-        ans = self.ask("\n方案可以吗？(回车=通过 / n=不满意)\n> ").strip().lower()
+        ans = self.ask("\nIs the plan OK? (Enter = approve / n = not satisfied)\n> ").strip().lower()
         return {"decision": "reject" if ans.startswith("n") else "approve", "note": ans}
 
     def confirm_relax(self, question):
         return self.ask(f"\n⚠️ {question} (y/N)\n> ").strip().lower().startswith("y")
 
     def confirm_save_preference(self, description):
-        return self.ask(f"\n要把「{description}」保存为长期偏好吗？(y/N)\n> ").strip().lower().startswith("y")
+        return self.ask(f"\nSave \"{description}\" as a long-term preference? (y/N)\n> ").strip().lower().startswith("y")

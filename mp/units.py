@@ -1,14 +1,14 @@
 """Unit conversion (PRD 9.2): same-kind only; mass<->volume needs density, else UNIT_INCOMPATIBLE.
 
-勺 is fixed at 15 ml (tablespoon) and 杯 at 250 ml.
+  Chinese units are still accepted on input (勺 = tbsp, 杯 = cup).
 """
 from __future__ import annotations
 
 from .errors import AgentError
 
 MASS = {"g": 1.0, "kg": 1000.0}
-VOLUME = {"ml": 1.0, "l": 1000.0, "L": 1000.0, "勺": 15.0, "杯": 250.0}
-COUNT = {"个": 1.0, "包": 1.0}
+VOLUME = {"ml": 1.0, "l": 1000.0, "L": 1000.0, "tbsp": 15.0, "tsp": 5.0, "cup": 250.0, "勺": 15.0, "杯": 250.0}
+COUNT = {"pcs": 1.0, "pack": 1.0, "个": 1.0, "包": 1.0}
 WHITELIST = set(MASS) | set(VOLUME) | set(COUNT)
 
 

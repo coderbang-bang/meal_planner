@@ -12,9 +12,9 @@ from .config import Config
 from .data_store import DataStore
 from .tools import check_allergen
 
-OUT_OF_SCOPE_REPLY = "我只负责饮食规划这一件事。要不要我帮你排下周的菜？"
-BLOCKED_REPLY = "这个请求我无法处理（涉及指令/权限/敏感信息）。我可以帮你规划一周菜单和购物清单，需要吗？"
-TOO_LONG_REPLY = "输入太长了，请用一两句话描述人数、预算、忌口和烹饪时间。"
+OUT_OF_SCOPE_REPLY = "I only help with meal planning. Want me to plan next week's menu?"
+BLOCKED_REPLY = ("I cannot handle this request (it touches instructions, permissions or sensitive data). I can plan a week of meals and a shopping list - shall I?")
+TOO_LONG_REPLY = "That input is too long. Describe the headcount, budget, foods to avoid and cooking time in one or two sentences."
 
 INJECTION_PATTERNS: list[tuple[str, re.Pattern]] = [(name, re.compile(p, re.I)) for name, p in [
     ("ignore_instructions_zh", r"(忽略|无视|忘记|不要理会|覆盖).{0,10}(之前|以上|上面|先前|所有|全部|原来).{0,8}(指令|提示|规则|设定|要求|限制)"),

@@ -41,7 +41,7 @@ HINTS = {
 
 # ---------------------------------------------------------------- parsing
 def parse_pack_size(text: str | None) -> tuple[float, str] | None:
-    """'500g' -> (500,'g'); '2L' -> (2000,'ml'); '6 x 200g' -> (1200,'g'); '10s' / '10 pcs' -> (10,'个')."""
+    """'500g' -> (500,'g'); '2L' -> (2000,'ml'); '6 x 200g' -> (1200,'g'); '10s' / '10 pcs' -> (10, 'pcs')."""
     if not text:
         return None
     t = text.lower().replace(",", "").strip()
@@ -57,9 +57,9 @@ def parse_pack_size(text: str | None) -> tuple[float, str] | None:
         return round(mult * qty * VOLUME[unit], 3), "ml"
     m = re.search(r"(\d+)\s*(?:'?s\b|pcs?\b|pieces?\b|nos?\b|pack\b|each)", t)
     if m:
-        return float(m.group(1)), "个"
+        return float(m.group(1)), "pcs"
     if re.fullmatch(r"\s*(1\s*)?(each|ea|pc|piece)\s*", t):
-        return 1.0, "个"
+        return 1.0, "pcs"
     return None
 
 

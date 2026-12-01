@@ -22,7 +22,7 @@ from .tools import PriceClient, RecipeIndex, ToolRunner
 from .trace import Trace
 
 OUT_OF_SCOPE = gr.OUT_OF_SCOPE_REPLY
-STOPPED = "已停止。当前没有保存任何未确认的内容。"
+STOPPED = "Stopped. Nothing unconfirmed has been kept."
 
 
 @dataclass
@@ -86,7 +86,7 @@ class Session:
             res = self._run(user_input, trace, llm, tools)
             if llm.degraded_reason:                       # remember the downgrade for the rest of the session
                 self.backend = llm.backend
-                res.reply += ("\n\n> ⚠️ Gemini 调用失败，已自动改用离线规则后端完成本次请求："
+                res.reply += ("\n\n> Gemini call failed, so this request was completed by the offline rule backend: "
                               + llm.degraded_reason[:100])
             return res
         except GuardrailBlocked as exc:
@@ -94,7 +94,7 @@ class Session:
             return self._result("blocked", exc.user_message, trace, llm, tools, guardrail=exc.rule)
         except AgentError as exc:
             trace.emit("fatal", error_code=exc.code, reason=str(exc)[:80])
-            msg = {"ALLERGEN_MAP_MISSING": "过敏原映射数据缺失，为了安全我不会继续规划。"}.get(exc.code, f"处理失败（{exc.code}），请稍后重试。")
+            msg = {"ALLERGEN_MAP_MISSING": "Allergen mapping is missing - for safety I will not continue planning."}.get(exc.code, f"Request failed ({exc.code}), please try again later.")
             return self._result("failed", msg, trace, llm, tools)
         finally:
             prices.close()
@@ -110,7 +110,7 @@ class Session:
             return self._result("done", self.memory.show(), trace, llm, tools)
         if cmd in ("/forget", "忘记我的偏好"):
             self.memory.forget()
-            return self._result("done", "已清除所有偏好、拒绝记录与反思记录。", trace, llm, tools)
+            return self._result("done", "Cleared all saved preferences, rejections and reflections.", trace, llm, tools)
         if self._killed():
             return self._result("stopped", STOPPED, trace, llm, tools)
 
@@ -183,9 +183,9 @@ class Session:
                 ctx.max_repeat += 1
             recipe_agent.retrieve(ctx, hints)
             if not ctx.pool:
-                return self._result("failed", "没有任何菜谱同时满足你的约束，请放宽时间或饮食限制后重试。",
+                return self._result("failed", "No recipe satisfies all of your constraints; relax the time or diet limit and retry.",
                                     trace, llm, tools, requirements=req, attempts=attempts)
-            note = f"策略 {strategy}" if strategy else ""
+            note = f"strategy {strategy}" if strategy else ""
             meals, mode = recipe_agent.compose(ctx, fewshot, reflection, note)
             trace.emit("compose", decision=mode, attempt=attempts)
             plan = {"meals": meals, "version": attempts}
@@ -196,7 +196,7 @@ class Session:
                 trace.emit("guardrail", guardrail_hit="allergen_post_check")
                 blacklist |= {f["recipe_id"] for f in validation["allergen_confirmed"] if "recipe_id" in f}
                 if attempts >= self.cfg.max_replans + 1:
-                    return self._result("failed", "无法生成不含过敏原的方案，请调整需求。", trace, llm, tools,
+                    return self._result("failed", "Cannot build a plan free of your allergens; please adjust the request.", trace, llm, tools,
                                         requirements=req, attempts=attempts)
                 continue
             if validation["budget"]["ok"] and validation["constraints_ok"]:
@@ -209,11 +209,11 @@ class Session:
                                       failure_log)
             strategy = STRATEGIES[nxt]
             if nxt == 3:
-                why = (f"预算仍超 S${validation['budget']['over_by']:.2f}" if not validation["budget"]["ok"]
-                       else "在现有限制下找不到足够多样的菜")
+                why = (f"the budget is still exceeded by S${validation['budget']['over_by']:.2f}" if not validation["budget"]["ok"]
+                       else "no sufficiently varied dishes exist under the current limits")
                 ok = self.human.confirm_relax(
-                    f"{why}。是否允许把单餐时间上限放宽 5 分钟、"
-                    f"同一道菜最多重复 {self.cfg.max_repeat + 1} 次？")
+                    f"{why}. May I relax the per-meal time limit by 5 minutes and allow "
+                    f"the same dish up to {self.cfg.max_repeat + 1} times?")
                 trace.emit("hitl", node_name="HITL-3", decision="yes" if ok else "no")
                 if not ok:
                     failure_log.append({"code": "ESCALATED", "attempt": attempts})
@@ -252,7 +252,7 @@ class Session:
         recipe_agent.retrieve(ctx)
         if not ctx.pool:
             return None
-        meals, mode = recipe_agent.compose(ctx, fewshot, "", "用户拒绝了上一版，请换菜")
+        meals, mode = recipe_agent.compose(ctx, fewshot, "", "the user rejected the last version - propose different dishes")
         shopping = shop_agent.price(meals, req["household_size"], req.get("assume_pantry", True))
         validation = shop_agent.validate(req, meals, shopping, ctx)
         if validation["allergen_confirmed"]:
@@ -262,7 +262,7 @@ class Session:
     def _offer_preferences(self, req: dict, trace: Trace) -> None:
         """Only after an explicit yes does anything reach long-term memory (PRD 8.3)."""
         items = [{"kind": "allergy", "value": a["category"], "category": a["category"], "severity": a["severity"]}
-                 for a in req["allergies"] if a.get("raw") != "已保存偏好"]
+                 for a in req["allergies"] if a.get("raw") != "saved preference"]
         if req.get("vegetarian"):
             items.append({"kind": "diet", "value": "vegetarian"})
         if not items:
@@ -278,18 +278,21 @@ class Session:
         b = validation["budget"]
         cons = validation["constraint_violations"]
         need = round(b["total_pack_cost"] / (1 + self.cfg.budget_tolerance), 0)
-        options = [f"把预算提高到约 S${need:.0f}（当前最低可行方案 S${b['total_pack_cost']:.2f}）",
-                   "减少用餐人数或天数（例如减少 1-2 天）",
-                   "放宽限制：延长单餐时间、允许更多重复，或接受更多素食餐次"]
+        options = [f"raise the budget to about S${need:.0f} (the cheapest feasible plan costs S${b['total_pack_cost']:.2f})",
+                   "reduce the number of people or days (e.g. 1-2 days fewer)",
+                   "relax the limits: longer per-meal time, more repeats, or more vegetarian meals"]
         if b["ok"]:                                            # constraint (not budget) failure
-            options = ["放宽单餐烹饪时间上限", "减少天数或每天餐数，降低对菜品多样性的要求",
-                       "放宽饮食限制（如允许少量荤菜），过敏原限制不会被放宽"]
+            options = ["relax the per-meal cooking time limit",
+                       "reduce days or meals per day to lower the variety requirement",
+                       "relax the diet limit (e.g. allow a little meat) - allergen limits will not be relaxed"]
         summary = self._explain(req, plan, validation, llm, escalated=True)
         trace.emit("escalate", decision="3_options", attempt=attempts)
         self.memory.add_reflection("BUDGET_OVER", "all_strategies_failed", "none", tier)
-        reply = (f"{summary}\n\n### 预算无法满足\n已尝试 {len(replans)} 种重规划策略（{' → '.join(replans) or '无'}），"
-                 f"{'仍超出 S$%.2f' % b['over_by'] if not b['ok'] else '仍无法同时满足全部约束（' + ', '.join(cons[:3]) + '）'}。下面是目前**最接近**的方案，供你决定（未通过校验，不建议直接采用）：\n\n"
-                 + self._body(req, plan, shopping, validation) + "\n\n### 你可以选择\n"
+        reply = (f"{summary}\n\n### Budget cannot be met\nTried {len(replans)} replanning strategies "
+                 f"({' -> '.join(replans) or 'none'}), and"
+                 f"{('still over by S$%.2f' % b['over_by']) if not b['ok'] else ('still cannot satisfy every constraint (' + ', '.join(cons[:3]) + ')')}."
+                 " Below is the **closest** plan for you to decide on (it did not pass validation - do not use it as is):\n\n"
+                 + self._body(req, plan, shopping, validation) + "\n\n### Your options\n"
                  + "\n".join(f"{i}. {o}" for i, o in enumerate(options, 1)))
         self.last = {"req": req, "plan": plan, "shopping": shopping, "validation": validation}
         return self._result("escalated", reply, trace, llm, tools, plan=plan, shopping=shopping,
@@ -302,10 +305,11 @@ class Session:
         facts = {"people": req["household_size"], "days": req["planning_days"], "meals": len(plan["meals"]),
                  "total_pack_cost": b["total_pack_cost"], "budget": b["amount"], "within_budget": b["ok"],
                  "allergies_checked": bool(req["allergies"]), "assumptions": req["assumptions"]}
-        template = (f"为 {req['household_size']} 人规划了 {req['planning_days']} 天共 {len(plan['meals'])} 餐，"
-                    f"采购总价约 S${b['total_pack_cost']:.2f}"
-                    + (f"，{'在' if b['ok'] else '超出'}预算 S${b['amount']:.0f}" + ("内" if b["ok"] else "") if b["amount"] else "")
-                    + "；价格为样本数据的估算值。")
+        template = (f"Planned {len(plan['meals'])} meals over {req['planning_days']} days for "
+                    f"{req['household_size']} people; the basket costs about S${b['total_pack_cost']:.2f}"
+                    + ((f", which is {'within' if b['ok'] else 'over'} the S${b['amount']:.0f} budget")
+                       if b["amount"] else "")
+                    + ". Prices are estimates on sample data.")
         try:
             out = llm.generate("explain", ExplainOut, prompts.EXPLAIN_SYSTEM, prompts.explain_user(facts),
                                {"template": template})
@@ -323,18 +327,19 @@ class Session:
             return template
 
     def _body(self, req, plan, shopping, validation) -> str:
-        return (f"### 周计划\n{render.render_plan(self.store, plan, req['planning_days'])}\n\n"
-                f"### 购物清单（按超市区域）\n{render.render_shopping(self.store, shopping)}\n\n"
-                f"### 校验报告\n{render.render_validation(validation, req)}")
+        return (f"### Weekly plan\n{render.render_plan(self.store, plan, req['planning_days'])}\n\n"
+                f"### Shopping list (by supermarket zone)\n{render.render_shopping(self.store, shopping)}\n\n"
+                f"### Validation report\n{render.render_validation(validation, req)}")
 
     def _finish(self, req, plan, shopping, validation, summary, trace, llm, tools, attempts, replans, ctx) -> Result:
         issues = gr.cp4_check(self.store, req, plan, shopping, validation, summary)
         trace.emit("cp4", guardrail_hit=issues[0]["rule"] if issues else None, decision="blocked" if issues else "pass")
         if issues:
-            return self._result("failed", "最终检查未通过（" + issues[0]["rule"] + "），为安全起见不输出该方案。",
+            return self._result("failed", "Final check failed (" + issues[0]["rule"] + "); for safety the plan is withheld.",
                                 trace, llm, tools, requirements=req, attempts=attempts, guardrail="cp4")
-        note = f"\n\n> 经过 {len(replans)} 次重规划（{' → '.join(replans)}）后满足预算。" if replans else ""
-        assume = ("\n\n> ⚠️ 假设：" + "；".join(req["assumptions"])) if req["assumptions"] else ""
+        note = (f"\n\n> Met the budget after {len(replans)} replanning round(s) ({' -> '.join(replans)})."
+                if replans else "")
+        assume = ("\n\n> Assumptions: " + "; ".join(req["assumptions"])) if req["assumptions"] else ""
         reply = f"{summary}{note}{assume}\n\n" + self._body(req, plan, shopping, validation)
         self.last = {"req": req, "plan": plan, "shopping": shopping, "validation": validation}
         return self._result("done", reply, trace, llm, tools, plan=plan, shopping=shopping, validation=validation,
@@ -343,21 +348,23 @@ class Session:
     # ------------------------------------------------------------------ query / modify
     def _query(self, parsed, trace, llm, tools) -> Result:
         if not self.last:
-            return self._result("needs_input", "还没有生成过方案。告诉我人数、预算和忌口，我来帮你排一周菜。", trace, llm, tools)
+            return self._result("needs_input", "No plan yet. Tell me the headcount, budget and foods to avoid and I will plan the week.", trace, llm, tools)
         L = self.last
         if parsed.target_day:
             ms = [m for m in L["plan"]["meals"] if m["day"] == parsed.target_day]
-            txt = "；".join(f"{render.SLOT_ZH.get(m['slot'], m['slot'])}：{self.store.recipe_name(m['recipe_id'])}" for m in ms) or "该日没有安排"
+            txt = "; ".join(f"{render.SLOT_LABEL.get(m['slot'], m['slot'])}: {self.store.recipe_name(m['recipe_id'])}"
+                      for m in ms) or "nothing planned for that day"
             return self._result("done", f"{render.day_label(parsed.target_day, L['req']['planning_days'])}：{txt}",
                                 trace, llm, tools, plan=L["plan"])
         b = L["validation"]["budget"]
-        return self._result("done", f"当前方案采购总价 S${b['total_pack_cost']:.2f}（实际消耗 S${b['total_consumption_cost']:.2f}）。\n\n"
+        return self._result("done", f"The current plan costs S${b['total_pack_cost']:.2f} as a basket "
+                                  f"(S${b['total_consumption_cost']:.2f} actually consumed).\n\n"
                             + self._body(L["req"], L["plan"], L["shopping"], L["validation"]), trace, llm, tools,
                             plan=L["plan"], shopping=L["shopping"], validation=L["validation"])
 
     def _modify(self, parsed, trace, llm, tools) -> Result:
         if not self.last:
-            return self._result("needs_input", "还没有可修改的方案，请先让我生成一份。", trace, llm, tools)
+            return self._result("needs_input", "There is no plan to modify yet - let me generate one first.", trace, llm, tools)
         from .contracts import ComposeOut as _C
         L = self.last
         req, plan = L["req"], L["plan"]
@@ -365,14 +372,14 @@ class Session:
         day = parsed.target_day
         cand_idx = [i for i, m in enumerate(meals) if m["day"] == day and (not parsed.target_slot or m["slot"] == parsed.target_slot)]
         if not cand_idx:
-            return self._result("needs_input", "没找到要替换的那一餐，请说明是第几天的午餐还是晚餐。", trace, llm, tools)
+            return self._result("needs_input", "I could not tell which meal to swap - say which day and lunch or dinner.", trace, llm, tools)
         idx = cand_idx[-1]                                     # default: dinner
         recipe_agent = RecipeAgent(self.store, self.cfg, llm, tools, self.memory, trace)
         shop_agent = ShoppingAgent(self.store, self.cfg, tools, trace)
         vctx = recipe_agent.context(req)                       # clean context for validation
         ctx = recipe_agent.context(req)                        # search context: don't re-pick what is already planned
         ctx.blacklist |= {m["recipe_id"] for m in meals}
-        recipe_agent.retrieve(ctx, {"queries": [parsed.replace_hint or "家常菜"]})
+        recipe_agent.retrieve(ctx, {"queries": [parsed.replace_hint or "home-style dish"]})
         options = []
         before_total = L["validation"]["budget"]["total_pack_cost"]
         counts = {}
@@ -392,14 +399,14 @@ class Session:
             if len(options) >= 3:
                 break
         if not options:
-            return self._result("needs_input", "在预算与约束内没有合适的替换菜，试试换一个说法或放宽预算？",
+            return self._result("needs_input", "No suitable replacement within the budget and constraints - try other wording or a higher budget?",
                                 trace, llm, tools, plan=plan)
         ids = [o[0]["recipe_id"] for o in options]
         try:
             pick = llm.generate("partial", _C, prompts.COMPOSE_SYSTEM,
                                 prompts.partial_user(meals[idx], [o[0] for o in options], self.store, parsed.replace_hint or ""),
                                 {"partial_choice": [{"day": meals[idx]["day"], "slot": meals[idx]["slot"],
-                                                     "recipe_id": ids[0], "reason": "最符合替换意图且在预算内"}]},
+                                                     "recipe_id": ids[0], "reason": "best match for the swap within budget"}]},
                                 validator=lambda o: (_ for _ in ()).throw(ValueError("bad id")) if o.meals[0].recipe_id not in ids else None)
             chosen = pick.meals[0].recipe_id
         except AgentError:
@@ -411,7 +418,7 @@ class Session:
         new_plan = {"meals": trial, "version": plan["version"] + 1}
         trace.emit("partial_replan", decision=chosen, reason=f"{len(trial) - 1} meals untouched")
         self.last = {"req": req, "plan": new_plan, "shopping": sh, "validation": val}
-        reply = "已替换，其余餐次保持不变：\n\n" + render.render_diff(self.store, diff, req["planning_days"]) + \
-                "\n\n### 更新后的校验\n" + render.render_validation(val, req)
+        reply = "Swapped. The other meals are unchanged:\n\n" + render.render_diff(self.store, diff, req["planning_days"]) + \
+                "\n\n### Validation after the swap\n" + render.render_validation(val, req)
         return self._result("done", reply, trace, llm, tools, plan=new_plan, shopping=sh, validation=val,
                             requirements=req, diff=diff)

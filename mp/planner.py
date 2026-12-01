@@ -163,8 +163,8 @@ def compose_deterministic(ctx: PlanContext) -> list[dict]:
         meat_used += 1 if is_meat_meal(ctx.store, rid) else 0
         if c["minutes"] <= QUICK_MINUTES:
             day_has_quick[day] = True
-        reason = "；".join(c["reasons"][:3]) or "候选池中综合得分最高"
-        meals.append({"day": day, "slot": slot, "recipe_id": rid, "reason": f"选择：{reason}"})
+        reason = "; ".join(c["reasons"][:3]) or "highest combined score in the candidate pool"
+        meals.append({"day": day, "slot": slot, "recipe_id": rid, "reason": f"pick: {reason}"})
         last = rid
     return meals
 
@@ -193,7 +193,8 @@ def repair(meals: list[dict], ctx: PlanContext, rounds: int = 2) -> tuple[list[d
                     continue
                 if v["rule"] == "meat_cap" and is_meat_meal(ctx.store, rid):
                     continue
-                meals[idx] = {**meals[idx], "recipe_id": rid, "reason": f"自动修复（{v['rule']}）：改选 {c['reasons'][-1]} 的候选"}
+                meals[idx] = {**meals[idx], "recipe_id": rid,
+                              "reason": f"auto-repair ({v['rule']}): switched to {c['reasons'][-1]}"}
                 break
     return meals, violations(meals, ctx)
 
@@ -213,7 +214,7 @@ def apply_strategy(ctx: PlanContext, strategy: str, n_meals: int) -> dict:
     if strategy in ("low_price_swap", "portion_cut", "constraint_relax"):
         ctx.prefer_cheap = True
         hints["max_cost_level"] = 2
-        hints["queries"] = ["蛋 豆腐 蔬菜 egg tofu vegetable", "面 米粉 饭 noodle rice"]
+        hints["queries"] = ["egg tofu vegetable", "noodle rice"]
     if strategy in ("portion_cut", "constraint_relax"):
         ctx.meat_cap = max(1, round(n_meals * 0.25))
         hints["max_cost_level"] = 1

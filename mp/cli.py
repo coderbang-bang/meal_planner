@@ -10,14 +10,14 @@ from .orchestrator import Session
 
 def run_chat(cfg: Config | None = None, ask=input, say=print) -> None:
     sess = Session(cfg or Config(), CLIHuman(ask, say))
-    say("🍽️ Smart Meal Planner（输入 /stop 停止，/memory 查看记忆，/forget 清除记忆，空行退出）")
-    say(f"LLM 后端：{sess.cfg.llm_backend}（无 API key 时自动使用离线规则后端）")
+    say("🍽️ Smart Meal Planner ( /stop to stop, /memory to view memory, /forget to clear it, empty line to quit )")
+    say(f"LLM backend: {sess.cfg.llm_backend} (offline rule backend is used when no API key is set)")
     while True:
-        text = ask("\n你：").strip()
+        text = ask("\nYou: ").strip()
         if not text:
             break
         res = sess.run(text)
-        say(f"\n{res.reply}\n\n— 状态 {res.status} · LLM {res.llm_calls} 次 · 工具 {res.tool_calls} 次 · run {res.run_id}")
+        say(f"\n{res.reply}\n\n- status {res.status} · LLM {res.llm_calls} calls · tools {res.tool_calls} calls · run {res.run_id}")
         if res.status == "stopped":
             break
 
@@ -32,7 +32,7 @@ def main() -> None:
         cfg.llm_backend = a.backend
     if a.input:
         from .hitl import AutoHuman
-        res = Session(cfg, AutoHuman(answers={"household_size": "2", "allergy": "没有", "budget_amount": "不限"})).run(a.input)
+        res = Session(cfg, AutoHuman(answers={"household_size": "2", "allergy": "none", "budget_amount": "no limit"})).run(a.input)
         print(res.reply)
     else:
         run_chat(cfg)
