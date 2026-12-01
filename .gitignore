@@ -1,0 +1,21 @@
+# ---- 本地密钥：永远不进 git ----
+.env
+.env.*
+!.env.example
+
+# ---- mp.config.ensure_dirs() 运行时写出的数据 ----
+traces/
+memory/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# ---- 系统/编辑器 ----
+.DS_Store
+Thumbs.db
+.vscode/
