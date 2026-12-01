@@ -25,7 +25,7 @@ dependencies, or a missing key never leaves you with a blank page).
 ### 2.1 Start the bridge server
 
 ```powershell
-cd E:\bb\AAI\CA6123\Assignment\meal_planner\meal_planner   # repo root = package root (contains mp/ and this directory)
+cd <repo-root>                                            # the folder that contains mp/ and web/
 python serve_web.py                                       # defaults to port 8765, auto backend
 ```
 
