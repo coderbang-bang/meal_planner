@@ -27,7 +27,7 @@ Then pick one entry point (all three go through the same engine):
 
 ```bash
 # a) one-off question in the terminal
-python -m mp.cli --backend offline --input "Two people for one week, budget S$60, no peanut, 30 minutes per meal at most."
+python -m mp.cli --backend offline --input 'Two people for one week, budget S$60, no peanut, 30 minutes per meal at most.'
 
 # b) the web UI  ->  open http://127.0.0.1:8765/
 python serve_web.py --backend offline
@@ -36,6 +36,10 @@ python serve_web.py --backend offline
 python -m pip install jupyter nbclient
 jupyter notebook notebooks/colab_demo.ipynb
 ```
+
+> **PowerShell users:** keep the prompt in **single** quotes. In `"…S$60…"` PowerShell treats
+> `$60` as a variable and deletes it, so the budget silently disappears and the plan comes back
+> unbudgeted. cmd.exe and bash are fine with double quotes.
 
 `--backend offline` means "use the built-in rule engine, no API calls". Drop the flag
 (or pass `--backend gemini`) to let it use Gemini when a key is available — see §3.
@@ -112,6 +116,10 @@ The web UI shows the same fact in the top bar (`Live engine · offline` / `· ge
 | `memory/` | preferences, rejections, reflections (the Learn phase) | yes — deleting resets "what the agent learned" |
 
 Both are gitignored. A fresh unzip starts with neither.
+
+Because `memory/` feeds the "learn" step, two machines can produce slightly different but
+equally valid plans for the same prompt (e.g. S1 ≈ S$47.81 on a fresh copy, ≈ S$59.30 after a
+few demo runs). Delete `memory/` before a rehearsal if you want the numbers you wrote on the slide.
 
 ## 6. Troubleshooting
 

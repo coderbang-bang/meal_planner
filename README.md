@@ -18,8 +18,11 @@ web/  ← demo front end (static pages, zero build)     serve_web.py ← bridge 
 
 ## Quick start
 
+See **[SETUP.md](SETUP.md)** for the per-OS walkthrough (venv, key, troubleshooting).
+Short version:
+
 ```powershell
-# 1) Dependencies (Python 3.11+)
+# 1) Dependencies (Python 3.10+ recommended)
 pip install -r requirements.txt            # optional: google-genai (real Gemini), chromadb, fastapi, uvicorn, pytest
 
 # 2) (Optional) put the key in .env to leave silent offline mode
@@ -29,6 +32,9 @@ pip install -r requirements.txt            # optional: google-genai (real Gemini
 python serve_web.py                        # → http://127.0.0.1:8765/
 ```
 
+> PowerShell note: wrap prompts in **single** quotes — `"…S$60…"` loses `$60`
+> (PowerShell reads it as a variable), which silently drops the budget.
+
 When the page opens, a green `live` badge in the top bar means it is really running the `mp/`
 engine; without the badge the backend is not up and the page falls back to its built-in demo
 data (it never goes blank).
@@ -37,7 +43,7 @@ data (it never goes blank).
 
 ```powershell
 python -m mp.cli                           # interactive conversation
-python -m mp.cli --input "Two people for one week, budget S$60, no peanut" --backend offline
+python -m mp.cli --input 'Two people for one week, budget S$60, no peanut' --backend offline
 python -m pytest -q                        # 43 test cases
 python -m eval.run_eval                    # 20 golden + 10 safety cases
 ```
