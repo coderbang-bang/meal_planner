@@ -16,6 +16,7 @@
     live: false,
     backend: "",
     model: "",
+    tools: "local",
     hasKey: false,
     error: ""
   };
@@ -36,6 +37,7 @@
       state.live = true;
       state.backend = h.backend || "auto";
       state.model = h.model || "";
+      state.tools = h.tools || "local";
       state.hasKey = !!h.has_key;
       return true;
     }).catch(function (err) {

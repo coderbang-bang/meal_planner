@@ -125,6 +125,7 @@
     $("#chip-budget").textContent = req ? "预算 " + money(req.budget) : "预算 —";
     $("#chip-run").textContent = state.live
       ? "后端 " + ((API.state.backend || "auto")) + (API.state.hasKey ? "" : " · 无 key")
+        + (API.state.tools === "mcp" ? " · 工具 MCP" : "")
       : "Run #" + state.runNo;
   }
 

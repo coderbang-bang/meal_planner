@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 import pathlib
 import sys
 import threading
@@ -192,6 +193,13 @@ class Bridge:
         if backend:
             self.cfg.llm_backend = backend
         self.cfg.ensure_dirs()
+        # optional: serve the tool layer over MCP (env MP_TOOLS=mcp). mp/ is untouched;
+        # interop.patch_runtime swaps one class at runtime.
+        self.tools_backend = os.environ.get("MP_TOOLS", "local").strip().lower()
+        if self.tools_backend == "mcp":
+            from interop.patch_runtime import enable_mcp
+
+            enable_mcp()
         self.store = DataStore(self.cfg.data_dir)
         self.payload = Payload(self.store)
         self.lock = threading.Lock()
@@ -219,6 +227,7 @@ class Bridge:
             "backend": self.cfg.llm_backend,
             "model": self.cfg.gemini_model,
             "has_key": bool(find_api_key()),
+            "tools": self.tools_backend,
             "web": str(self.web_dir),
             "data": {"recipes": len(self.store.recipes), "ingredients": len(self.store.ingredients),
                      "prices": len(self.store.prices), "updated_at": self.store.prices_updated_at},
@@ -233,6 +242,7 @@ class Bridge:
                 for z in ZONE_ORDER if z in ZONE_META],
             "slots": SLOTS, "days": DAYS, "scenarios": SCENARIOS,
             "backend": self.cfg.llm_backend, "model": self.cfg.gemini_model,
+            "tools": self.tools_backend,
             "defaults": DEFAULTS,
         }
 
@@ -256,8 +266,20 @@ class Bridge:
             return
         base = {"household_size": "2", "allergy": "没有", "budget_amount": "60"}
         edits: dict = {}
+
+        def as_text(v):
+            """The parser works on text; JSON numbers must become strings."""
+            if isinstance(v, bool):
+                return "1" if v else "0"
+            if isinstance(v, float) and v.is_integer():
+                return str(int(v))
+            return str(v).strip()
+
         for k, v in (answers or {}).items():
             if v in (None, "", []):
+                continue
+            v = as_text(v)
+            if not v:
                 continue
             if k in ("household_size", "planning_days", "meals_per_day", "max_cooking_minutes"):
                 edits[k] = v

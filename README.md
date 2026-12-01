@@ -56,6 +56,7 @@ python -m eval.run_eval                    # 20 golden + 10 safety 评测
 | `notebooks/` | `colab_demo.ipynb`：Colab / 本地双模，S1–S5 逐格演示 |
 | `web/` | **演示前端**：`index.html` + `assets/{css,js}` + `design-system/`，细节见 [web/README.md](web/README.md) |
 | `serve_web.py` | **桥接服务**：把 `Session.run` 的结果翻成前端契约，并托管 `web/` |
+| `interop/` | **MCP 互操作层**（bonus）：stdio JSON-RPC server + client + 运行时替换，`mp/` 不改 |
 | `env_boot.py` | 本地读 `.env`（标准库实现，无第三方依赖） |
 
 ## 前端
@@ -73,6 +74,38 @@ python -m eval.run_eval                    # 20 golden + 10 safety 评测
 数字来自 `traces/*.jsonl`，可以直接当演示证据。
 
 五个场景 chip（S1 标准 / S2 低预算 / S3 严重过敏 / S4 局部修改 / S5 越界请求）在两种模式下都能点。
+
+## MCP 互操作（bonus 4）
+
+工具层可以整层搬到独立的 MCP 进程里跑，**`mp/` 一行不改**：`interop/patch_runtime.py`
+在运行时把 `ToolRunner` 换成 `McpToolRunner`，编排器、三个子智能体、测试导入的名字都不变。
+
+```powershell
+python -m interop.demo_mcp --list                    # tools/list：4 个只读工具
+python -m interop.demo_mcp --call search_recipes -q "快手 面" -k 3
+python -m interop.demo_mcp --run-s1                  # S1 整条链路，工具全部走 MCP
+python -m interop.demo_mcp --parity                  # 本地 vs MCP 并排对比
+python -m interop.selftest_guardrails                # 证明 CP2/CP3 没下沉
+```
+
+实测（同一条 S1）：本地 `done / 14 餐 / 整包 59.20 / llm 4 / 工具 12`；
+MCP `done / 14 餐 / 整包 59.20 / llm 4 / 工具 12`，`trace` 里 12 条 `tool_call` 事件带 `reason="mcp"`。
+**结果完全一致，只有传输方式变了**——这就是「协议是接缝、不是重写」的证据。
+
+设计边界（写进报告和视频）：
+
+| 位置 | 归属 | 理由 |
+| --- | --- | --- |
+| CP2 工具白名单 / 调用预算 / schema 校验 | 编排进程 | MCP server 被替换也不能绕过策略 |
+| CP3 价格异常 / 过敏覆盖校验 | 编排进程 | 同上 |
+| `save_preference`（写偏好） | 编排进程 | 写操作必须在 HITL 之后（PRD 10.4 最小权限） |
+| 四个只读工具的实际能力 | MCP server | 可被任何 MCP host 复用 |
+
+`interop/` 文件：`mcp_server.py`（stdio JSON-RPC 2.0，3 个方法）、`mcp_client.py`（子进程 + 读线程超时）、
+`mcp_tools.py`（`ToolRunner` 子类，CP2/CP3 留在本地）、`patch_runtime.py`、`demo_mcp.py`、`selftest_guardrails.py`。
+
+想在前端里看到它：`MP_TOOLS=mcp python serve_web.py`，顶栏 chip 会显示「工具 MCP」，
+页面上的方案、价格、状态条全部来自 MCP 往返结果。
 
 ## 配置
 
